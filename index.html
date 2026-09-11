@@ -482,7 +482,7 @@
                             </div>
                             <div class="layout-item" data-area="sidebar">
                                 <span class="layout-label">Sidebar</span>
-                                <span class="layout-desc">Shows your folders and files, like Finder/File Explorer.</span>
+                                <span class="layout-desc">Shows your folders and files, like <span class="os-text" data-mac="Finder" data-windows="File Explorer">Finder</span>.</span>
                             </div>
                             <div class="layout-item" data-area="editor">
                                 <span class="layout-label">Editor Area</span>
@@ -638,6 +638,7 @@
                                 <strong>Success:</strong> You see "Python 3.12.x" or higher (a fresh install today shows "Python 3.14.x")
                             </div>
                         </div>
+                        <p class="code-note os-specific windows">If typing <code>python</code> opens the Microsoft Store instead, Python isn't on your PATH yet — close and reopen VS Code, and if it persists see "python is not recognized" in the Troubleshooting tab. (<code>py --version</code> works either way.)</p>
 
                         <details class="troubleshoot-accordion os-specific mac">
                             <summary><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="vertical-align: -2px; margin-right: 4px;"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>Still showing an old version (3.9 or 3.10)?</summary>
@@ -755,7 +756,7 @@
 
                         <p>Open this folder in VS Code:</p>
                         <ol>
-                            <li>Click <strong>File → Open Folder</strong> (or <kbd>Cmd</kbd>+<kbd>O</kbd> on Mac / <kbd>Ctrl</kbd>+<kbd>K</kbd> <kbd>Ctrl</kbd>+<kbd>O</kbd> on Windows)</li>
+                            <li>Click <strong>File → Open Folder</strong> (shortcut: <kbd class="os-text" data-mac="Cmd+O" data-windows="Ctrl+K, then Ctrl+O">Cmd+O</kbd>)</li>
                             <li>Navigate to <strong class="os-text" data-mac="your home folder (the one with your username, under Macintosh HD → Users) → projects" data-windows="This PC → C: → Users → your username → projects">your home folder (the one with your username, under Macintosh HD → Users) → projects</strong></li>
                             <li>Click <strong>Open</strong></li>
                         </ol>
@@ -907,7 +908,7 @@
                         <details class="troubleshoot-accordion">
                             <summary>Alternative installation method (npm)</summary>
                             <div class="accordion-content">
-                                <p>If the native installer is blocked on your machine, npm is the fallback. It needs <strong>Node.js</strong> first — <span class="os-specific mac"><code>brew install node</code></span><span class="os-specific windows">download the LTS installer from <a href="https://nodejs.org/" target="_blank">nodejs.org</a>, accept the defaults, then close and reopen VS Code</span>. Note: npm installs don't auto-update.</p>
+                                <p>If the native installer is blocked on your machine, npm is the fallback. It needs <strong>Node.js</strong> first: <span class="os-text" data-mac="run brew install node in the terminal" data-windows="download the LTS installer from nodejs.org, accept the defaults, then close and reopen VS Code">run brew install node in the terminal</span>. Note: npm installs don't auto-update.</p>
                                 <div class="code-block">
                                     <div class="code-header">
                                         <span class="code-label">Terminal</span>
@@ -943,7 +944,7 @@
                         <details class="troubleshoot-accordion">
                             <summary><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="vertical-align: -2px; margin-right: 4px;"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>Troubleshooting</summary>
                             <div class="accordion-content">
-                                <p><strong>"claude: command not found"</strong> - The install didn't add Claude to your PATH.</p>
+                                <p><strong class="os-text" data-mac="&quot;claude: command not found&quot;" data-windows="&quot;The term 'claude' is not recognized&quot;">"claude: command not found"</strong> - Your terminal can't find Claude on its PATH.</p>
                                 <div class="os-specific mac">
                                     <p>Run this, then restart terminal again:</p>
                                     <div class="code-block">
@@ -1165,7 +1166,7 @@
                         <div class="callout callout-tip">
                             <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
                             <div class="callout-content">
-                                <strong>Switching mid-session:</strong> Type <code>/effort xhigh</code> inside Claude for a hard debugging or design problem (or <code>/effort max</code> for a one-off that really matters), then <code>/effort high</code> to return to normal. Both <code>/model</code> and <code>/effort</code> remember your choice for future sessions. <a href="#tab-tips" class="inline-link" onclick="document.querySelector('[data-tab=tips]').click(); return false;">More quality tuning tips →</a>
+                                <strong>Switching mid-session:</strong> Type <code>/effort xhigh</code> inside Claude for a hard debugging or design problem (or <code>/effort max</code> for a one-off that really matters), then <code>/effort high</code> to return to normal. <code>/model</code> and <code>/effort</code> remember your choice for future sessions — except <code>max</code>, which applies to the current session only. <a href="#tab-tips" class="inline-link" onclick="document.querySelector('[data-tab=tips]').click(); return false;">More quality tuning tips →</a>
                             </div>
                         </div>
 
@@ -1193,17 +1194,17 @@
                                 </tr>
                                 <tr>
                                     <td><strong>Accept Edits</strong><br><code>⏵⏵ accept edits on</code></td>
-                                    <td>File edits and simple file commands; asks before other commands</td>
+                                    <td>File edits and everyday file commands — create, move, copy, <em>and delete</em>; asks before other commands</td>
                                     <td>Iterating on code you're reviewing as it lands</td>
                                 </tr>
                                 <tr>
                                     <td><strong>Plan</strong><br><code>⏸ plan mode on</code></td>
-                                    <td>Reads and analysis only — proposes a plan you approve before anything changes</td>
+                                    <td>Reads and explores (it may run read-only commands) — no edits until you approve its plan</td>
                                     <td>Any multi-file, ambiguous, or risky task</td>
                                 </tr>
                             </tbody>
                         </table>
-                        <p>From Auto, one <kbd>Shift</kbd>+<kbd>Tab</kbd> press takes you to Manual; the cycle then runs Manual → Accept Edits → Plan and back. You can also run a single request in Plan mode by typing <code>/plan</code> in front of it.</p>
+                        <p>From Auto, one <kbd>Shift</kbd>+<kbd>Tab</kbd> press takes you to Manual; the cycle then runs Manual → Accept Edits → Plan → Auto. You can also run a single request in Plan mode by typing <code>/plan</code> in front of it.</p>
 
                         <div class="callout callout-warning">
                             <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
@@ -1215,7 +1216,7 @@
                         <div class="callout callout-tip">
                             <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
                             <div class="callout-content">
-                                <strong>Made a wrong turn?</strong> Press <kbd>Esc</kbd> twice (or type <code>/rewind</code>) to roll back Claude's file edits and the conversation to an earlier point. It only undoes edits Claude made directly — not the side effects of commands it ran (a script that wrote to a database, for example). That's what Git is for.
+                                <strong>Made a wrong turn?</strong> Press <kbd>Esc</kbd> twice with the input box empty (or type <code>/rewind</code>) and pick the message to roll back to — Claude Code saves a checkpoint of your files before every message you send. It only restores edits Claude made directly — not the side effects of commands it ran (a script that wrote to a database, say), and not edits made by helper agents. That's what Git is for.
                             </div>
                         </div>
 
@@ -1545,6 +1546,7 @@
                                     <pre><code>Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser</code></pre>
                                 </div>
                                 <p>Then try activating again.</p>
+                                <p style="margin-top: 8px;"><strong>Still blocked?</strong> On some company laptops a group policy overrides this and the command silently changes nothing. Type <code>Get-ExecutionPolicy -List</code>; if <code>MachinePolicy</code> or <code>UserPolicy</code> isn't <code>Undefined</code>, either ask IT to allow <code>RemoteSigned</code> for your account, or open a <strong>Command Prompt</strong> terminal (dropdown next to <code>+</code>) and activate with <code>venv\Scripts\activate.bat</code> instead.</p>
                             </div>
                         </details>
                     </div>
@@ -1733,7 +1735,7 @@
                 <div class="callout callout-warning">
                     <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
                     <div class="callout-content">
-                        <strong>This phase is not optional.</strong> GitHub is your undo button. Claude will make changes to your files—sometimes many at once. Without version control, a mistake could mean losing hours of work. With GitHub, you can always roll back.
+                        <strong>This phase is not optional.</strong> GitHub is your deep undo button. <kbd>Esc</kbd> <kbd>Esc</kbd> rewinds Claude's last few edits; Git rewinds everything else — including what a script did, and anything a helper agent changed. Claude will make changes to your files, sometimes many at once. Without version control, a mistake could mean losing hours of work. With GitHub, you can always roll back.
                     </div>
                 </div>
 
@@ -2372,7 +2374,7 @@ with the Q3 file. What's different and how do I fix it?</code></pre>
                     <h3>Plan Mode, Helper Agents &amp; Skills</h3>
                     <p><strong>What it is:</strong> Level 1 treats Claude as one assistant you talk to. Three built-in features turn it into something closer to a small team you direct — and they're the reason the guide's tagline says "workforce."</p>
 
-                    <p><strong>Plan mode — the gate before the work.</strong> Press <kbd>Shift</kbd>+<kbd>Tab</kbd> until the status bar reads <code>⏸ plan mode on</code>, or start a request with <code>/plan</code>. Claude reads, investigates, and writes a plan; nothing changes until you approve it. It's the mechanical version of "state your approach before writing code." Use it for anything multi-file, ambiguous, or expensive to get wrong — it's the single best habit for a non-engineer, because you review the <em>plan</em> in plain English instead of reviewing code after the fact.</p>
+                    <p><strong>Plan mode — the gate before the work.</strong> Press <kbd>Shift</kbd>+<kbd>Tab</kbd> until the status bar reads <code>⏸ plan mode on</code>, or start a request with <code>/plan</code>. Claude reads, investigates (it may run commands to explore), and writes a plan; it makes no edits until you approve. It's the mechanical version of "state your approach before writing code." Use it for anything multi-file, ambiguous, or expensive to get wrong — it's the single best habit for a non-engineer, because you review the <em>plan</em> in plain English instead of reviewing code after the fact.</p>
 
                     <p><strong>Helper agents (subagents) — parallel hands.</strong> For big or multi-part tasks Claude spins up separate copies of itself, each with a fresh context, to research, review, or build pieces in parallel. You don't set anything up; you'll see it happen. Two things worth knowing: their clutter stays out of your conversation (which is why long tasks stay coherent), and they cost more quota than a single thread. Ask for it when it fits: "Use a separate agent to review this for bugs while you keep building."</p>
 
@@ -2409,7 +2411,7 @@ before you tell me it's done. Save it under .claude/skills/.</code></pre>
                     <ol class="step-list">
                         <li>In your browser, open <a href="https://claude.ai/customize/connectors" target="_blank">claude.ai → Customize → Connectors</a> and connect the service (you'll sign in to it and approve what Claude may see)</li>
                         <li>Back in the terminal, connectors you've enabled appear in Claude Code automatically because you signed in with the same account</li>
-                        <li>Type <code>/mcp</code> inside Claude to see what's connected and switch any of them off for this session</li>
+                        <li>Type <code>/mcp</code> inside Claude to see what's connected and switch any of them off for this project</li>
                         <li>Then just ask: "Find the Q3 forecast in Drive and compare it to the actuals in this spreadsheet"</li>
                     </ol>
                     <p>Anything without a ready-made connector (a company database, an internal API) can be added as an MCP server — ask Claude: "Set up an MCP server for our Azure SQL database, read-only."</p>
@@ -3489,7 +3491,7 @@ base.html with:
                             </div>
                             <div class="tip-card">
                                 <h4>Guardrails That Always Apply</h4>
-                                <p>An <code>allow</code> / <code>deny</code> list in settings.json works in every mode — including Auto. Deny the commands you never want run (force-pushes, recursive deletes, <code>sudo</code>) and Claude can't run them even when it isn't asking you.</p>
+                                <p>A <code>deny</code> list in settings.json applies in every mode — including Auto. Deny the commands you never want run (force-pushes, recursive deletes, <code>sudo</code>) and Claude can't run them even when it isn't asking you. (<code>allow</code> rules matter in Manual and Accept Edits; in Auto mode, broad ones like <code>Bash(python:*)</code> are set aside and the safety checks decide instead.)</p>
                             </div>
                         </div>
 
@@ -3927,7 +3929,7 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                                 </tr>
                                 <tr>
                                     <td><kbd>Esc</kbd> <kbd>Esc</kbd></td>
-                                    <td>Rewind — roll back edits and/or conversation</td>
+                                    <td>Rewind — roll back edits and/or conversation (input box must be empty)</td>
                                     <td></td>
                                 </tr>
                                 <tr>
@@ -4044,7 +4046,7 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Checkpoint / Rewind</strong></summary>
-                                <p>Claude Code snapshots your files before each edit. <code>/rewind</code> (or <kbd>Esc</kbd> <kbd>Esc</kbd>) rolls back to an earlier snapshot — files, conversation, or both. It doesn't undo what a command Claude ran did to a database or an external service.</p>
+                                <p>Claude Code saves a snapshot of your files before every message you send. <code>/rewind</code> (or <kbd>Esc</kbd> <kbd>Esc</kbd> with the input box empty) rolls back to one — files, conversation, or both. It doesn't undo what a command Claude ran did to a database or an external service, or edits made by helper agents.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>CLI</strong></summary>
@@ -4112,11 +4114,11 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Permission mode</strong></summary>
-                                <p>What Claude may do without asking you first. <strong>Auto</strong> (the default on Pro/Max) acts with background safety checks; <strong>Manual</strong> asks before every edit or command; <strong>Accept Edits</strong> auto-approves file edits only; <strong>Plan</strong> proposes before it touches anything. <kbd>Shift</kbd>+<kbd>Tab</kbd> switches.</p>
+                                <p>What Claude may do without asking you first. <strong>Auto</strong> (the default on Pro/Max) acts with background safety checks; <strong>Manual</strong> asks before every edit or command; <strong>Accept Edits</strong> auto-approves file edits and everyday file commands (including deletes); <strong>Plan</strong> proposes before it touches anything. <kbd>Shift</kbd>+<kbd>Tab</kbd> switches.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Plan mode</strong></summary>
-                                <p>A permission mode where Claude reads and analyzes but changes nothing until you approve its plan. The safest way to start any multi-file, ambiguous, or risky task.</p>
+                                <p>A permission mode where Claude reads and explores but makes no edits until you approve its plan. The safest way to start any multi-file, ambiguous, or risky task.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>PRD (Product Requirements Document)</strong></summary>
@@ -4145,6 +4147,10 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                             <details class="glossary-item">
                                 <summary><strong>Terminal</strong></summary>
                                 <p>Text-based interface for typing commands to your computer.</p>
+                            </details>
+                            <details class="glossary-item">
+                                <summary><strong>Usage limits (quota)</strong></summary>
+                                <p>Every plan meters how much Claude you can use: a rolling five-hour window plus a weekly cap. Longer conversations, higher effort, bigger models, and helper agents all use more. When you hit the window it tells you when it resets; Sonnet and lower effort stretch it.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Venv (Virtual Environment)</strong></summary>
@@ -4182,9 +4188,9 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                                 <div class="troubleshoot-content">
                                     <p>This is normal! AI isn't perfect. In order of how much it undoes:</p>
                                     <ul>
-                                        <li>Press <kbd>Esc</kbd> <kbd>Esc</kbd> (or type <code>/rewind</code>) and pick a point to roll back to — files, conversation, or both</li>
+                                        <li>Press <kbd>Esc</kbd> <kbd>Esc</kbd> with the input box empty (or type <code>/rewind</code>) and pick the message to roll back to — files, conversation, or both</li>
                                         <li>Or just tell Claude: "That's not right. Undo that change." / "That broke something. Here's the error: [paste]. Fix it." / "Try a different approach."</li>
-                                        <li>If a command Claude ran changed something outside the project (a database, a file elsewhere), rewind can't reach it — that's what your Git history is for (<code>git checkout -- .</code> restores committed files)</li>
+                                        <li>If a command Claude ran changed something outside the project (a database, a file elsewhere), or a helper agent made the edit, rewind can't reach it — that's what your Git history is for (<code>git checkout -- .</code> restores committed files)</li>
                                     </ul>
                                 </div>
                             </details>

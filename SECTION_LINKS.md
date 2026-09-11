@@ -2,7 +2,7 @@
 
 Base URL: `https://sjmoorad1.github.io/scottAI_guide/`
 
-Generated 2026-09-11 from index.html headings. Regenerate after any restructure.
+Generated 2026-09-11 from index.html headings. Regenerate after any restructure. Phase 1 numbers differ by OS (Windows skips Homebrew); links work in both views.
 
 ---
 
@@ -48,16 +48,16 @@ https://sjmoorad1.github.io/scottAI_guide/#step-1-1
 **1.2: Learn the VS Code Layout**
 https://sjmoorad1.github.io/scottAI_guide/#step-1-2
 
-**1.3: Install Homebrew**
+**1.3: Install Homebrew (Mac only — no Windows step)**
 https://sjmoorad1.github.io/scottAI_guide/#step-1-3-mac
 
-**1.4: Install Python**
+**1.4 Mac / 1.3 Windows: Install Python**
 https://sjmoorad1.github.io/scottAI_guide/#step-1-4
 
-**1.5: Install Git**
+**1.5 Mac / 1.4 Windows: Install Git**
 https://sjmoorad1.github.io/scottAI_guide/#step-1-5
 
-**1.6: Create Projects Folder**
+**1.6 Mac / 1.5 Windows: Create Projects Folder**
 https://sjmoorad1.github.io/scottAI_guide/#step-1-6
 
 ---
