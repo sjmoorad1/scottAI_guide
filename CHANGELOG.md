@@ -33,7 +33,7 @@ User-facing changes to the Agentic AI Setup Guide. Internal fixes (typos, CSS tw
 ## 2026-07-01
 
 ### Added
-- [Overview] !"The 'Where This Goes' showcase now shows real app screenshots instead of placeholders" Replaced the three placeholder tiles (Trading Operations, Production Tracking, Market Analytics) with real screenshots — BHM bid-optimization tool, Katz roast/production dashboard, and ALH hotel market analytics. Sensitive financials masked (fake numbers) and the RevPAR chart blurred; the basis table cropped out of the BHM shot.
+- [Overview] !"The 'Where This Goes' showcase now shows real app screenshots instead of placeholders" Replaced the three placeholder tiles (Trading Operations, Production Tracking, Market Analytics) with real, anonymized screenshots — logos and identifying text masked, sensitive figures replaced with fake numbers, one chart blurred.
 
 ## 2026-06-30
 
