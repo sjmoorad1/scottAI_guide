@@ -1,208 +1,219 @@
 # Agentic AI Setup Guide - Section Links
 
-Base URL: `https://ascendnxt.com/ai-guide/index.html`
+Base URL: `https://sjmoorad1.github.io/scottAI_guide/`
+
+Generated 2026-09-11 from index.html headings. Regenerate after any restructure.
 
 ---
 
 ## Main Sections
 
 **Overview**
-https://ascendnxt.com/ai-guide/index.html#overview
+https://sjmoorad1.github.io/scottAI_guide/#overview
 
-**Phase 1: Install Your Tools**
-https://ascendnxt.com/ai-guide/index.html#phase1
+**Phase 1: Installs**
+https://sjmoorad1.github.io/scottAI_guide/#phase1
 
-**Phase 2: Learn Claude**
-https://ascendnxt.com/ai-guide/index.html#phase2
+**Phase 2: Claude CLI**
+https://sjmoorad1.github.io/scottAI_guide/#phase2
 
-**Phase 3: Set Up Your First Project**
-https://ascendnxt.com/ai-guide/index.html#phase3
+**Phase 3: Project Setup**
+https://sjmoorad1.github.io/scottAI_guide/#phase3
 
-**Phase 4: Connect to GitHub**
-https://ascendnxt.com/ai-guide/index.html#phase4
+**Phase 4: GitHub**
+https://sjmoorad1.github.io/scottAI_guide/#phase4
 
-**Phase 5: Your AI Workflow**
-https://ascendnxt.com/ai-guide/index.html#workflow
+**Phase 5: You're Ready**
+https://sjmoorad1.github.io/scottAI_guide/#workflow
 
-**Tips & Best Practices**
-https://ascendnxt.com/ai-guide/index.html#tab-tips
+**Level 2: Leveling Up**
+https://sjmoorad1.github.io/scottAI_guide/#advanced
+
+**Level 3: Building Real Apps**
+https://sjmoorad1.github.io/scottAI_guide/#level3
 
 **Reference**
-https://ascendnxt.com/ai-guide/index.html#reference
+https://sjmoorad1.github.io/scottAI_guide/#reference
+
+**Tips & Best Practices**
+https://sjmoorad1.github.io/scottAI_guide/#tab-tips
 
 ---
 
 ## Phase 1 Steps
 
-**1.1 Check Your Starting Point**
-https://ascendnxt.com/ai-guide/index.html#step-1-1
+**1.1: Install VS Code**
+https://sjmoorad1.github.io/scottAI_guide/#step-1-1
 
-**1.2 Install Homebrew (Mac)**
-https://ascendnxt.com/ai-guide/index.html#step-1-2
+**1.2: Learn the VS Code Layout**
+https://sjmoorad1.github.io/scottAI_guide/#step-1-2
 
-**1.3 Install Node.js (Mac)**
-https://ascendnxt.com/ai-guide/index.html#step-1-3-mac
+**1.3: Install Homebrew**
+https://sjmoorad1.github.io/scottAI_guide/#step-1-3-mac
 
-**1.4 Install Claude CLI**
-https://ascendnxt.com/ai-guide/index.html#step-1-4
+**1.4: Install Python**
+https://sjmoorad1.github.io/scottAI_guide/#step-1-4
 
-**1.5 Authenticate Claude**
-https://ascendnxt.com/ai-guide/index.html#step-1-5
+**1.5: Install Git**
+https://sjmoorad1.github.io/scottAI_guide/#step-1-5
 
-**1.6 Install VS Code**
-https://ascendnxt.com/ai-guide/index.html#step-1-6
+**1.6: Create Projects Folder**
+https://sjmoorad1.github.io/scottAI_guide/#step-1-6
 
 ---
 
 ## Phase 2 Steps
 
-**2.1 Open Claude**
-https://ascendnxt.com/ai-guide/index.html#step-2-1
+**2.1: Install Claude CLI**
+https://sjmoorad1.github.io/scottAI_guide/#step-2-1
 
-**2.2 Basic Conversations**
-https://ascendnxt.com/ai-guide/index.html#step-2-2
+**2.2: Create Anthropic Account**
+https://sjmoorad1.github.io/scottAI_guide/#step-2-2
 
-**2.3 Working with Files**
-https://ascendnxt.com/ai-guide/index.html#step-2-3
+**2.3: Authenticate Claude**
+https://sjmoorad1.github.io/scottAI_guide/#step-2-3
 
-**2.4 Escape & Slash Commands**
-https://ascendnxt.com/ai-guide/index.html#step-2-4
+**2.4: Configure Claude**
+https://sjmoorad1.github.io/scottAI_guide/#step-2-4
 
-**2.5 Running Terminal Commands**
-https://ascendnxt.com/ai-guide/index.html#step-2-5
+**2.5: Your First Claude Session**
+https://sjmoorad1.github.io/scottAI_guide/#step-2-5
 
 ---
 
 ## Phase 3 Steps
 
-**3.1 Create Project Folder**
-https://ascendnxt.com/ai-guide/index.html#step-3-1
+**3.1: Create Virtual Environment**
+https://sjmoorad1.github.io/scottAI_guide/#step-3-1
 
-**3.2 Download Config Files**
-https://ascendnxt.com/ai-guide/index.html#step-3-2
+**3.2: Create .claude Configuration**
+https://sjmoorad1.github.io/scottAI_guide/#step-3-2
 
 ---
 
 ## Phase 4 Steps
 
-**4.1 GitHub Account**
-https://ascendnxt.com/ai-guide/index.html#step-4-1
+**4.1: Create GitHub Account**
+https://sjmoorad1.github.io/scottAI_guide/#step-4-1
 
-**4.2 Install Git & GitHub CLI**
-https://ascendnxt.com/ai-guide/index.html#step-4-2
+**4.2: Install GitHub CLI**
+https://sjmoorad1.github.io/scottAI_guide/#step-4-2
 
-**4.3 Initialize & Push**
-https://ascendnxt.com/ai-guide/index.html#step-4-3
+**4.3: Save to GitHub**
+https://sjmoorad1.github.io/scottAI_guide/#step-4-3
 
 ---
 
 ## Phase 5 Subsections
 
 **From Theory to Reality**
-https://ascendnxt.com/ai-guide/index.html#theory-to-reality
+https://sjmoorad1.github.io/scottAI_guide/#theory-to-reality
+
+**Returning to Your Project**
+https://sjmoorad1.github.io/scottAI_guide/#returning
 
 ---
 
 ## Level 2: Leveling Up
 
-**Level 2 (top)**
-https://ascendnxt.com/ai-guide/index.html#advanced
-
 **Prompt Engineering for Better Results**
-https://ascendnxt.com/ai-guide/index.html#advanced-prompting
+https://sjmoorad1.github.io/scottAI_guide/#advanced-prompting
 
 **Teaching Claude About Your Project**
-https://ascendnxt.com/ai-guide/index.html#advanced-claude-md
+https://sjmoorad1.github.io/scottAI_guide/#advanced-claude-md
 
 **Keeping Long Sessions Sharp**
-https://ascendnxt.com/ai-guide/index.html#advanced-session-hygiene
+https://sjmoorad1.github.io/scottAI_guide/#advanced-session-hygiene
 
 **Debugging with Claude**
-https://ascendnxt.com/ai-guide/index.html#advanced-debugging
+https://sjmoorad1.github.io/scottAI_guide/#advanced-debugging
+
+**Plan Mode, Helper Agents & Skills**
+https://sjmoorad1.github.io/scottAI_guide/#advanced-workforce
+
+**Connecting Your Tools (Connectors & MCP)**
+https://sjmoorad1.github.io/scottAI_guide/#advanced-connectors
 
 **Working with SQLite Databases**
-https://ascendnxt.com/ai-guide/index.html#advanced-sqlite
+https://sjmoorad1.github.io/scottAI_guide/#advanced-sqlite
 
 **Connecting to SQL Server / Azure SQL**
-https://ascendnxt.com/ai-guide/index.html#advanced-sqlserver
+https://sjmoorad1.github.io/scottAI_guide/#advanced-sqlserver
 
 **Managing API Keys & Secrets**
-https://ascendnxt.com/ai-guide/index.html#advanced-api-keys
+https://sjmoorad1.github.io/scottAI_guide/#advanced-api-keys
 
 **Working with Large Files**
-https://ascendnxt.com/ai-guide/index.html#advanced-large-files
+https://sjmoorad1.github.io/scottAI_guide/#advanced-large-files
 
 **Working with APIs**
-https://ascendnxt.com/ai-guide/index.html#advanced-apis
+https://sjmoorad1.github.io/scottAI_guide/#advanced-apis
 
 **Accessing Claude from Anywhere**
-https://ascendnxt.com/ai-guide/index.html#advanced-remote
+https://sjmoorad1.github.io/scottAI_guide/#advanced-remote
 
 ---
 
 ## Level 3: Building Real Apps
 
-**Level 3 (top)**
-https://ascendnxt.com/ai-guide/index.html#level3
-
 **Your First Web App**
-https://ascendnxt.com/ai-guide/index.html#level3-webapp
+https://sjmoorad1.github.io/scottAI_guide/#level3-webapp
 
 **Databases Beyond SQLite**
-https://ascendnxt.com/ai-guide/index.html#level3-databases
+https://sjmoorad1.github.io/scottAI_guide/#level3-databases
 
 **Deploying to the Cloud**
-https://ascendnxt.com/ai-guide/index.html#level3-deploy
+https://sjmoorad1.github.io/scottAI_guide/#level3-deploy
 
 **Authentication & Security**
-https://ascendnxt.com/ai-guide/index.html#level3-auth
+https://sjmoorad1.github.io/scottAI_guide/#level3-auth
 
 **CI/CD with GitHub Actions**
-https://ascendnxt.com/ai-guide/index.html#level3-cicd
+https://sjmoorad1.github.io/scottAI_guide/#level3-cicd
 
 **Testing & Mechanical Guards**
-https://ascendnxt.com/ai-guide/index.html#level3-guards
+https://sjmoorad1.github.io/scottAI_guide/#level3-guards
 
 **Modern UI Patterns**
-https://ascendnxt.com/ai-guide/index.html#level3-ui
+https://sjmoorad1.github.io/scottAI_guide/#level3-ui
 
 ---
 
 ## Reference Tabs
 
 **Commands**
-https://ascendnxt.com/ai-guide/index.html#tab-commands
+https://sjmoorad1.github.io/scottAI_guide/#tab-commands
 
 **PRD Template**
-https://ascendnxt.com/ai-guide/index.html#tab-prd
+https://sjmoorad1.github.io/scottAI_guide/#tab-prd
 
 **Glossary**
-https://ascendnxt.com/ai-guide/index.html#tab-glossary
+https://sjmoorad1.github.io/scottAI_guide/#tab-glossary
 
 **Troubleshooting**
-https://ascendnxt.com/ai-guide/index.html#tab-troubleshoot
+https://sjmoorad1.github.io/scottAI_guide/#tab-troubleshoot
 
 **Resources**
-https://ascendnxt.com/ai-guide/index.html#tab-resources
+https://sjmoorad1.github.io/scottAI_guide/#tab-resources
 
 ---
 
 ## Overview Examples (Expandable)
 
 **Data Analysis**
-https://ascendnxt.com/ai-guide/index.html#example-analysis
+https://sjmoorad1.github.io/scottAI_guide/#example-analysis
 
 **Automation**
-https://ascendnxt.com/ai-guide/index.html#example-automation
+https://sjmoorad1.github.io/scottAI_guide/#example-automation
 
-**Documentation**
-https://ascendnxt.com/ai-guide/index.html#example-docs
+**Document Processing**
+https://sjmoorad1.github.io/scottAI_guide/#example-docs
 
-**Code Generation**
-https://ascendnxt.com/ai-guide/index.html#example-code
+**Tool Building**
+https://sjmoorad1.github.io/scottAI_guide/#example-code
 
-**Research**
-https://ascendnxt.com/ai-guide/index.html#example-research
+**Research & Review**
+https://sjmoorad1.github.io/scottAI_guide/#example-research
 
-**Debugging**
-https://ascendnxt.com/ai-guide/index.html#example-debug
+**Problem Solving**
+https://sjmoorad1.github.io/scottAI_guide/#example-debug

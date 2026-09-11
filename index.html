@@ -150,16 +150,23 @@
                             </tr>
                             <tr>
                                 <td><strong>Desktop App</strong></td>
-                                <td>Visual diffs, live previews, background tasks, remote access from your phone</td>
+                                <td>Three tabs — Chat, Cowork (Claude works on your files and apps, no terminal), Code (the CLI engine with a visual interface: diffs, previews, parallel sessions)</td>
                                 <td>Your machine</td>
                             </tr>
                             <tr>
                                 <td><strong>Web</strong></td>
-                                <td>Delegate tasks from any browser — runs in the cloud while you're away (preview)</td>
+                                <td>Delegate tasks from any browser — runs in the cloud while you're away (research preview)</td>
                                 <td>Cloud (clones your GitHub repo)</td>
                             </tr>
                         </tbody>
                     </table>
+
+                    <div class="callout callout-info">
+                        <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-info"/></svg>
+                        <div class="callout-content">
+                            <strong>Which should you start with?</strong> This guide sets up the <em>CLI</em>: it's the ceiling — everything here (scripting, deployment, remote access, automation) lives in the CLI first. If you never touch code and just want Claude working on your spreadsheets and documents, the Desktop app's <em>Cowork</em> tab is a gentler front door, and you can graduate to the CLI later. It isn't either/or: both run the same engine and share your settings, rules, and connections. Once the CLI is set up, type <code>/desktop</code> in any session to continue it in the Desktop app.
+                        </div>
+                    </div>
 
                     <p style="margin-bottom: var(--space-xs);"><strong>Other Claude Tools</strong></p>
                     <p style="font-size: 0.9375rem; color: var(--text-secondary); margin-bottom: var(--space-sm);">These are useful companions, but they can't build or deploy apps:</p>
@@ -335,17 +342,17 @@
                         <div class="workflow-arrow">→</div>
                         <div class="workflow-step">
                             <span class="step-number">2</span>
-                            <span class="step-text">Claude reads files</span>
+                            <span class="step-text">Claude reads files & plans</span>
                         </div>
                         <div class="workflow-arrow">→</div>
                         <div class="workflow-step">
                             <span class="step-number">3</span>
-                            <span class="step-text">Claude does the work</span>
+                            <span class="step-text">Claude does the work (asking when it should)</span>
                         </div>
                         <div class="workflow-arrow">→</div>
                         <div class="workflow-step">
                             <span class="step-number">4</span>
-                            <span class="step-text">Claude runs it</span>
+                            <span class="step-text">Claude runs & checks it</span>
                         </div>
                         <div class="workflow-arrow">→</div>
                         <div class="workflow-step">
@@ -356,7 +363,7 @@
                 </div>
 
                 <div class="content-block">
-                    <h3>The Five Components You'll Set Up</h3>
+                    <h3>The Four Components You'll Set Up</h3>
                     <div class="component-list">
                         <div class="component-item">
                             <div class="component-icon">
@@ -378,20 +385,11 @@
                         </div>
                         <div class="component-item">
                             <div class="component-icon">
-                                <img src="images/nodejs-icon.svg" alt="Node.js" class="component-logo">
-                            </div>
-                            <div class="component-info">
-                                <h4>Node.js</h4>
-                                <p><strong>The runtime.</strong> A platform that Claude CLI runs on. Like Python, you won't interact with it directly—but it needs to be installed.</p>
-                            </div>
-                        </div>
-                        <div class="component-item">
-                            <div class="component-icon">
                                 <img src="images/claude-icon.svg" alt="Claude" class="component-logo invert-dark">
                             </div>
                             <div class="component-info">
                                 <h4>Claude CLI</h4>
-                                <p><strong>Your AI partner.</strong> The command-line interface for Claude. You describe what you want, Claude reads your files, writes code, runs it, and delivers results.</p>
+                                <p><strong>Your AI partner.</strong> The command-line interface for Claude. You describe what you want, Claude reads your files, writes code, runs it, and delivers results. One installer, updates itself.</p>
                             </div>
                         </div>
                         <div class="component-item">
@@ -569,7 +567,7 @@
                         <div class="success-box">
                             <span class="success-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></span>
                             <div class="success-content">
-                                <strong>Success:</strong> You see "Homebrew 5.x.x"
+                                <strong>Success:</strong> You see "Homebrew 6.x.x" (or newer)
                             </div>
                         </div>
 
@@ -609,7 +607,7 @@
                         <div class="os-specific windows">
                             <ol class="step-list">
                                 <li>Go to: <a href="https://www.python.org/downloads/" target="_blank">python.org/downloads</a></li>
-                                <li>Click the yellow "Download Python 3.x.x" button</li>
+                                <li>Click the yellow "Download Python 3.x.x" button (if you're offered a choice, pick the standard 64-bit installer)</li>
                                 <li>Run the downloaded installer</li>
                                 <li><strong>CRITICAL:</strong> Check "Add Python to PATH" at the bottom!</li>
                                 <li>Click "Install Now"</li>
@@ -637,7 +635,7 @@
                         <div class="success-box">
                             <span class="success-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></span>
                             <div class="success-content">
-                                <strong>Success:</strong> You see "Python 3.12.x" or higher (e.g., "Python 3.13.x")
+                                <strong>Success:</strong> You see "Python 3.12.x" or higher (a fresh install today shows "Python 3.14.x")
                             </div>
                         </div>
 
@@ -732,14 +730,21 @@
                         <div class="code-block">
                             <div class="code-header">
                                 <span class="code-label">Terminal</span>
-                                <button class="copy-btn" data-copy-mac="mkdir -p ~/Documents/projects" data-copy-windows="mkdir $env:USERPROFILE\Documents\projects">
+                                <button class="copy-btn" data-copy-mac="mkdir -p ~/projects" data-copy-windows="mkdir $env:USERPROFILE\projects">
                                     <span class="copy-text">Copy</span>
                                     <span class="copied-text">Copied!</span>
                                 </button>
                             </div>
-                            <pre><code class="os-text" data-mac="mkdir -p ~/Documents/projects" data-windows="mkdir $env:USERPROFILE\Documents\projects">mkdir -p ~/Documents/projects</code></pre>
+                            <pre><code class="os-text" data-mac="mkdir -p ~/projects" data-windows="mkdir $env:USERPROFILE\projects">mkdir -p ~/projects</code></pre>
                         </div>
-                        <p class="code-note"><code>mkdir</code> = "make directory" (creates a new folder)</p>
+                        <p class="code-note"><code>mkdir</code> = "make directory" (creates a new folder). This puts <code>projects</code> directly in your home folder — <span class="os-text" data-mac="/Users/yourname/projects" data-windows="C:\Users\yourname\projects">/Users/yourname/projects</span>.</p>
+
+                        <div class="callout callout-warning">
+                            <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
+                            <div class="callout-content">
+                                <strong>Why not Documents?</strong> On most company laptops Documents is synced to <span class="os-text" data-mac="iCloud Drive" data-windows="OneDrive">iCloud Drive</span>, and the "Documents" you see in <span class="os-text" data-mac="Finder" data-windows="File Explorer">Finder</span> may not be the same folder the terminal calls Documents. Sync also chokes on the thousands of small files a project creates. Keeping projects in your home folder avoids both problems; GitHub (Phase 4) is your backup.
+                            </div>
+                        </div>
 
                         <div class="callout callout-tip">
                             <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
@@ -751,7 +756,7 @@
                         <p>Open this folder in VS Code:</p>
                         <ol>
                             <li>Click <strong>File → Open Folder</strong> (or <kbd>Cmd</kbd>+<kbd>O</kbd> on Mac / <kbd>Ctrl</kbd>+<kbd>K</kbd> <kbd>Ctrl</kbd>+<kbd>O</kbd> on Windows)</li>
-                            <li>Navigate to <strong class="os-text" data-mac="Documents → projects" data-windows="Documents → projects">Documents → projects</strong></li>
+                            <li>Navigate to <strong class="os-text" data-mac="your home folder (the one with your username, under Macintosh HD → Users) → projects" data-windows="This PC → C: → Users → your username → projects">your home folder (the one with your username, under Macintosh HD → Users) → projects</strong></li>
                             <li>Click <strong>Open</strong></li>
                         </ol>
 
@@ -803,7 +808,7 @@
                     </div>
                 </div>
 
-                <p class="section-intro">Install Claude CLI and have your first AI-assisted session.</p>
+                <p class="section-intro">Install Claude CLI, create your account, set it up the way you want it, and have your first AI-assisted session.</p>
 
                 <div class="callout callout-info os-specific windows">
                     <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-info"/></svg>
@@ -812,72 +817,17 @@
                     </div>
                 </div>
 
-                <!-- Step 2.1: Node.js -->
+                <!-- Step 2.1: Install Claude CLI -->
                 <div class="step" id="step-2-1">
                     <div class="step-header">
                         <label class="step-checkbox">
                             <input type="checkbox" data-step="2-1">
                             <span class="checkmark"></span>
                         </label>
-                        <h3>Step 2.1: Install Node.js</h3>
+                        <h3>Step 2.1: Install Claude CLI</h3>
                     </div>
                     <div class="step-content">
-                        <p>Claude CLI is built with Node.js, so we need to install it first.</p>
-
-                        <div class="os-specific mac">
-                            <div class="code-block">
-                                <div class="code-header">
-                                    <span class="code-label">Terminal</span>
-                                    <button class="copy-btn" data-copy="brew install node">
-                                        <span class="copy-text">Copy</span>
-                                        <span class="copied-text">Copied!</span>
-                                    </button>
-                                </div>
-                                <pre><code>brew install node</code></pre>
-                            </div>
-                        </div>
-
-                        <div class="os-specific windows">
-                            <ol class="step-list">
-                                <li>Go to: <a href="https://nodejs.org/" target="_blank">nodejs.org</a></li>
-                                <li>Click the LTS (Long Term Support) version</li>
-                                <li>Run installer, accept defaults</li>
-                                <li>Close and reopen VS Code</li>
-                            </ol>
-                        </div>
-
-                        <p>Verify:</p>
-                        <div class="code-block">
-                            <div class="code-header">
-                                <span class="code-label">Terminal</span>
-                                <button class="copy-btn" data-copy="node --version">
-                                    <span class="copy-text">Copy</span>
-                                    <span class="copied-text">Copied!</span>
-                                </button>
-                            </div>
-                            <pre><code>node --version</code></pre>
-                        </div>
-
-                        <div class="success-box">
-                            <span class="success-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></span>
-                            <div class="success-content">
-                                <strong>Success:</strong> You see "v22.x.x" or higher (e.g., "v24.x.x")
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Step 2.2: Install Claude CLI -->
-                <div class="step" id="step-2-2">
-                    <div class="step-header">
-                        <label class="step-checkbox">
-                            <input type="checkbox" data-step="2-2">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3>Step 2.2: Install Claude CLI</h3>
-                    </div>
-                    <div class="step-content">
-                        <p>Install Claude CLI globally:</p>
+                        <p>Install Claude CLI with the official installer. It puts a single program on your computer and keeps itself up to date automatically — nothing else to install first.</p>
 
                         <div class="os-specific mac">
                             <div class="code-block">
@@ -931,13 +881,9 @@
                             <p><strong>First, confirm you're in PowerShell</strong> (not Command Prompt):</p>
                             <ol class="step-list" style="margin-bottom: 16px;">
                                 <li>Look at the top-right of your terminal panel in VS Code</li>
-                                <li>Click the dropdown arrow (next to the <code>+</code> button)</li>
-                                <li>Select <strong>PowerShell</strong> if it's not already selected</li>
+                                <li>Click the small dropdown arrow (next to the <code>+</code> button)</li>
+                                <li>Select <strong>PowerShell</strong> if it's not already selected — the tab label at the right of the terminal panel should read "powershell" or "pwsh"</li>
                             </ol>
-                            <div class="screenshot">
-                                <img src="images/powershell-dropdown.png" alt="VS Code terminal dropdown showing PowerShell selected" class="screenshot-img">
-                                <p class="screenshot-caption">The terminal dropdown in VS Code — select PowerShell here</p>
-                            </div>
                             <p style="margin-top: 16px;">Now run the installer:</p>
                             <div class="code-block">
                                 <div class="code-header">
@@ -950,18 +896,10 @@
                                 <pre><code>irm https://claude.ai/install.ps1 | iex</code></pre>
                             </div>
 
-                            <div class="warning-box" style="margin-top: 16px;">
-                                <span class="warning-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg></span>
-                                <div class="warning-content">
-                                    <strong>Important:</strong> You'll likely see a message saying Claude isn't in your PATH. Add it now:
-                                    <ol style="margin: 8px 0 0 0; padding-left: 20px;">
-                                        <li>Press <kbd>Windows</kbd> key, type <strong>environment variables</strong>, press Enter</li>
-                                        <li>Click <strong>"Environment Variables..."</strong> button</li>
-                                        <li>Under "User variables," select <strong>Path</strong> → click <strong>Edit</strong></li>
-                                        <li>Click <strong>New</strong> → paste: <code>%USERPROFILE%\.local\bin</code></li>
-                                        <li>Click <strong>OK</strong> on all windows</li>
-                                        <li>Close and reopen VS Code completely</li>
-                                    </ol>
+                            <div class="callout callout-info" style="margin-top: 16px;">
+                                <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-info"/></svg>
+                                <div class="callout-content">
+                                    <strong>SmartScreen or "Windows protected your PC"?</strong> Corporate laptops sometimes flag the installer. Click <em>More info</em>, then <em>Run anyway</em>. If PowerShell refuses to run the command at all (a red "running scripts is disabled" message), see the <a href="#tab-troubleshoot" class="inline-link" onclick="document.querySelector('[data-tab=troubleshoot]').click(); return false;">Troubleshooting tab</a>.
                                 </div>
                             </div>
                         </div>
@@ -969,7 +907,7 @@
                         <details class="troubleshoot-accordion">
                             <summary>Alternative installation method (npm)</summary>
                             <div class="accordion-content">
-                                <p>If the native installer doesn't work, you can use npm as a fallback. Note: npm installs don't auto-update.</p>
+                                <p>If the native installer is blocked on your machine, npm is the fallback. It needs <strong>Node.js</strong> first — <span class="os-specific mac"><code>brew install node</code></span><span class="os-specific windows">download the LTS installer from <a href="https://nodejs.org/" target="_blank">nodejs.org</a>, accept the defaults, then close and reopen VS Code</span>. Note: npm installs don't auto-update.</p>
                                 <div class="code-block">
                                     <div class="code-header">
                                         <span class="code-label">Terminal</span>
@@ -983,7 +921,7 @@
                             </div>
                         </details>
 
-                        <p><strong>Restart your terminal</strong> (type <code>exit</code>, then open a fresh one with <kbd>Ctrl</kbd>+<kbd>`</kbd>), then verify:</p>
+                        <p><strong>Restart your terminal</strong> (type <code>exit</code>, then open a fresh one with <kbd>Ctrl</kbd>+<kbd>`</kbd>; on Windows, close and reopen VS Code completely so it picks up the new PATH), then verify:</p>
                         <div class="code-block">
                             <div class="code-header">
                                 <span class="code-label">Terminal</span>
@@ -1020,7 +958,7 @@
                                     </div>
                                 </div>
                                 <div class="os-specific windows">
-                                    <p>You need to add Claude to your PATH. Follow the steps in the warning box above, or run this in PowerShell:</p>
+                                    <p>The installer normally adds Claude to your PATH itself, so first make sure you closed and reopened VS Code completely. If it still isn't recognized, run this in PowerShell:</p>
                                     <div class="code-block">
                                         <div class="code-header">
                                             <span class="code-label">PowerShell</span>
@@ -1031,14 +969,136 @@
                                         </div>
                                         <pre><code>[Environment]::SetEnvironmentVariable('Path', $env:Path + ';' + $env:USERPROFILE + '\.local\bin', 'User')</code></pre>
                                     </div>
-                                    <p style="margin-top: 8px;">Then close and reopen VS Code completely.</p>
+                                    <p style="margin-top: 8px;">Then close and reopen VS Code completely. (Manual alternative: Windows key → type <strong>environment variables</strong> → Environment Variables… → under User variables edit <strong>Path</strong> → New → <code>%USERPROFILE%\.local\bin</code> → OK.)</p>
                                 </div>
                                 <p style="margin-top: 12px;"><strong>Still having issues?</strong> Run <code>claude doctor</code> to diagnose your installation.</p>
                             </div>
                         </details>
 
+                    </div>
+                </div>
+
+                <!-- Step 2.2: Anthropic Account -->
+                <div class="step" id="step-2-2">
+                    <div class="step-header">
+                        <label class="step-checkbox">
+                            <input type="checkbox" data-step="2-2">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3>Step 2.2: Create Anthropic Account</h3>
+                    </div>
+                    <div class="step-content">
+                        <ol class="step-list">
+                            <li>Go to: <a href="https://claude.ai/" target="_blank">claude.ai</a></li>
+                            <li>Click "Sign Up" or "Get Started" and create an account</li>
+                            <li>Verify your email address</li>
+                            <li>Choose a subscription plan (see below)</li>
+                        </ol>
+
+                        <h4>Choose Your Plan</h4>
+                        <div class="plan-comparison">
+                            <div class="plan-card recommended">
+                                <span class="recommended-badge">Start Here</span>
+                                <h4>Pro Plan ($20/month)</h4>
+                                <ul>
+                                    <li>Plenty for getting started</li>
+                                    <li>Good for learning and lighter use</li>
+                                    <li>Upgrade anytime if you need more</li>
+                                </ul>
+                            </div>
+                            <div class="plan-card">
+                                <h4>Max Plan ($100 or $200/month)</h4>
+                                <ul>
+                                    <li>Two tiers: <strong>5&times;</strong> Pro's limits ($100) or <strong>20&times;</strong> ($200)</li>
+                                    <li>Much higher usage — best for heavy, daily building</li>
+                                    <li>Runs on a 5-hour rolling window + weekly cap (not truly unlimited)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="callout callout-tip">
+                            <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
+                            <div class="callout-content">
+                                <strong>Our recommendation:</strong> Start with Pro. You can always upgrade to Max later if you find yourself running out of usage regularly. Check <a href="https://claude.ai" target="_blank" class="inline-link">claude.ai</a> for current pricing.
+                            </div>
+                        </div>
+
+                        <div class="callout callout-warning">
+                            <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
+                            <div class="callout-content">
+                                <strong>Working with company data? Check one privacy setting.</strong> On Pro and Max accounts, Anthropic may use your conversations — including Claude Code sessions — to train future models when the model-training setting is on. Open <a href="https://claude.ai/settings/privacy" target="_blank" class="inline-link">claude.ai → Settings → Privacy</a> and turn it off before you start pasting spreadsheets and contracts into Claude.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2.3: Authenticate -->
+                <div class="step" id="step-2-3">
+                    <div class="step-header">
+                        <label class="step-checkbox">
+                            <input type="checkbox" data-step="2-3">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3>Step 2.3: Authenticate Claude</h3>
+                    </div>
+                    <div class="step-content">
+                        <p>Start Claude for the first time:</p>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-label">Terminal</span>
+                                <button class="copy-btn" data-copy="claude">
+                                    <span class="copy-text">Copy</span>
+                                    <span class="copied-text">Copied!</span>
+                                </button>
+                            </div>
+                            <pre><code>claude</code></pre>
+                        </div>
+
+                        <p>Follow the authentication prompts:</p>
+                        <ol class="step-list">
+                            <li>Press Enter when prompted</li>
+                            <li>A browser window opens—log in to your Anthropic account</li>
+                            <li>Click "Authorize"</li>
+                            <li>Return to VS Code</li>
+                        </ol>
+
+                        <div class="success-box">
+                            <span class="success-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></span>
+                            <div class="success-content">
+                                <strong>Success:</strong> You see a prompt waiting for your input, or a welcome message from Claude.
+                            </div>
+                        </div>
+
+                        <div class="callout-box info">
+                            <span class="callout-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></span>
+                            <div class="callout-content">
+                                <strong>Inside Claude vs. Terminal</strong><br>
+                                You're now <em>inside</em> Claude—your prompt shows <code>&gt;</code> waiting for your request. This is different from the regular terminal (which shows <code class="os-text" data-mac="$" data-windows="PS C:\>">$</code> or your system prompt).<br><br>
+                                <strong>Key difference:</strong>
+                                <ul style="margin: 8px 0 0 16px;">
+                                    <li><strong>Inside Claude:</strong> Talk naturally—"create a file", "run the tests", etc. Claude runs commands for you.</li>
+                                    <li><strong>Regular terminal:</strong> You type commands directly like <code>mkdir</code>, <code>cd</code>, <code>python</code>.</li>
+                                </ul>
+                                Type <code>/exit</code> to leave Claude and return to the regular terminal. Press <kbd>Esc</kbd> to stop Claude mid-task without leaving.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2.4: Configure Claude -->
+                <div class="step" id="step-2-4">
+                    <div class="step-header">
+                        <label class="step-checkbox">
+                            <input type="checkbox" data-step="2-4">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3>Step 2.4: Configure Claude</h3>
+                    </div>
+                    <div class="step-content">
+                        <p>Three settings shape every session: which model answers, how hard it thinks, and how much it does before checking with you. Set them once now.</p>
+
                         <h4 style="margin: 24px 0 12px 0;">Set Your Default Model</h4>
-                        <p>Claude offers multiple models. <strong>Opus</strong> is the most capable and gives the best results for real work. <strong>Sonnet</strong> is faster and uses less of your quota, but you'll notice the difference on harder tasks. We recommend Opus as your default. Setting it happens <em>inside</em> a Claude session: type <code>claude</code> in the terminal to start one, then run:</p>
+                        <p>Claude offers several models. <strong>Opus</strong> is the workhorse — strong results on real work at a sensible quota cost — and it's our recommended default. <strong>Sonnet</strong> is faster and cheaper on quota, but you'll notice the difference on harder tasks. Above both sits <strong>Fable</strong>, the most capable tier: reach for it on genuinely hard problems (it isn't the default on any plan and may draw on paid usage credits). Your plan sets the starting model — Pro starts on Sonnet, Max on Opus — so set your default explicitly. Setting it happens <em>inside</em> a Claude session. You're already in one from Step 2.3; if not, type <code>claude</code> in the terminal, then run:</p>
                         <div class="code-block">
                             <div class="code-header">
                                 <span class="code-label">Inside Claude</span>
@@ -1054,7 +1114,7 @@
                         <div class="callout callout-tip">
                             <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
                             <div class="callout-content">
-                                <strong>When to use Sonnet:</strong> If you're burning through your quota too quickly, switch to Sonnet for routine tasks — quick questions, simple edits, boilerplate code: <code>claude --model sonnet</code> (one session only, doesn't change your default). Using the alias (e.g. <code>sonnet</code>, <code>opus</code>) always resolves to the latest version. <a href="https://docs.anthropic.com/en/docs/about-claude/models" target="_blank" class="inline-link">Learn more about Claude's models →</a>
+                                <strong>Switching for one task:</strong> Burning through quota? <code>/model sonnet</code> for routine work — quick questions, simple edits, boilerplate. Stuck on something hard? <code>/model fable</code>, then back to <code>/model opus</code>. Using an alias (<code>sonnet</code>, <code>opus</code>, <code>fable</code>) always gets the latest version of that model. <a href="https://platform.claude.com/docs/en/models/overview" target="_blank" class="inline-link">Learn more about Claude's models →</a>
                             </div>
                         </div>
 
@@ -1105,12 +1165,62 @@
                         <div class="callout callout-tip">
                             <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
                             <div class="callout-content">
-                                <strong>Switching mid-session:</strong> Type <code>/effort max</code> inside Claude to bump effort for a difficult task, then <code>/effort high</code> to return to normal. <a href="#tab-tips" class="inline-link" onclick="document.querySelector('[data-tab=tips]').click(); return false;">More quality tuning tips →</a>
+                                <strong>Switching mid-session:</strong> Type <code>/effort xhigh</code> inside Claude for a hard debugging or design problem (or <code>/effort max</code> for a one-off that really matters), then <code>/effort high</code> to return to normal. Both <code>/model</code> and <code>/effort</code> remember your choice for future sessions. <a href="#tab-tips" class="inline-link" onclick="document.querySelector('[data-tab=tips]').click(); return false;">More quality tuning tips →</a>
+                            </div>
+                        </div>
+
+                        <h4 style="margin: 24px 0 12px 0;">How Claude Asks Permission</h4>
+                        <p>Claude Code has a <strong>permission mode</strong> that decides what it may do without checking with you first. On Pro and Max plans a new session starts in <strong>Auto mode</strong>: Claude keeps working without routine approval prompts, and a separate safety model (the "classifier") reviews each action in the background, blocking anything that goes beyond what you asked, touches unfamiliar systems, or looks driven by something Claude read rather than by you. You'll see <code>⏵⏵ auto mode on</code> in the status bar, and a one-time notice the first time it happens.</p>
+                        <p>Press <kbd>Shift</kbd>+<kbd>Tab</kbd> to change mode at any time. The four you'll use:</p>
+                        <table class="info-table" style="margin-bottom: var(--space-md);">
+                            <thead>
+                                <tr>
+                                    <th style="text-align: left;">Mode</th>
+                                    <th style="text-align: left;">What Claude does without asking</th>
+                                    <th style="text-align: left;">Use it when</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Auto</strong><br><code>⏵⏵ auto mode on</code></td>
+                                    <td>Everything, with background safety checks</td>
+                                    <td>Long tasks where you trust the direction</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Manual</strong><br><code>⏸ manual mode on</code></td>
+                                    <td>Reads only — asks before every edit or command</td>
+                                    <td>Sensitive work, or when you want to see each step</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Accept Edits</strong><br><code>⏵⏵ accept edits on</code></td>
+                                    <td>File edits and simple file commands; asks before other commands</td>
+                                    <td>Iterating on code you're reviewing as it lands</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Plan</strong><br><code>⏸ plan mode on</code></td>
+                                    <td>Reads and analysis only — proposes a plan you approve before anything changes</td>
+                                    <td>Any multi-file, ambiguous, or risky task</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>From Auto, one <kbd>Shift</kbd>+<kbd>Tab</kbd> press takes you to Manual; the cycle then runs Manual → Accept Edits → Plan and back. You can also run a single request in Plan mode by typing <code>/plan</code> in front of it.</p>
+
+                        <div class="callout callout-warning">
+                            <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
+                            <div class="callout-content">
+                                <strong>Auto mode is not a safety guarantee.</strong> Anthropic's own wording: use it "for tasks where you trust the general direction, not as a replacement for review on sensitive operations." For anything touching production data, credentials, or deletes, drop to Plan or Manual first — and remember GitHub (Phase 4) is your real undo button.
+                            </div>
+                        </div>
+
+                        <div class="callout callout-tip">
+                            <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
+                            <div class="callout-content">
+                                <strong>Made a wrong turn?</strong> Press <kbd>Esc</kbd> twice (or type <code>/rewind</code>) to roll back Claude's file edits and the conversation to an earlier point. It only undoes edits Claude made directly — not the side effects of commands it ran (a script that wrote to a database, for example). That's what Git is for.
                             </div>
                         </div>
 
                         <h4 style="margin: 24px 0 12px 0;">Optional: Enable Audio Notifications</h4>
-                        <p>Claude frequently pauses to ask for your approval before running commands. If you're multitasking or step away, you can easily miss these prompts and Claude sits idle. This optional setting plays a sound whenever Claude needs your attention.</p>
+                        <p>Even in Auto mode, Claude stops when it has a question for you or hits something the safety checks won't approve — and in Manual or Plan mode it stops often. If you're multitasking or step away, it's easy to miss and Claude sits idle. This optional setting plays a sound whenever Claude needs your attention.</p>
 
                         <div class="os-specific mac">
                             <p>Open (or create) your global settings file:</p>
@@ -1218,106 +1328,6 @@
                     </div>
                 </div>
 
-                <!-- Step 2.3: Anthropic Account -->
-                <div class="step" id="step-2-3">
-                    <div class="step-header">
-                        <label class="step-checkbox">
-                            <input type="checkbox" data-step="2-3">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3>Step 2.3: Create Anthropic Account</h3>
-                    </div>
-                    <div class="step-content">
-                        <ol class="step-list">
-                            <li>Go to: <a href="https://claude.ai/" target="_blank">claude.ai</a></li>
-                            <li>Click "Sign Up" or "Get Started" and create an account</li>
-                            <li>Verify your email address</li>
-                            <li>Choose a subscription plan (see below)</li>
-                        </ol>
-
-                        <h4>Choose Your Plan</h4>
-                        <div class="plan-comparison">
-                            <div class="plan-card recommended">
-                                <span class="recommended-badge">Start Here</span>
-                                <h4>Pro Plan ($20/month)</h4>
-                                <ul>
-                                    <li>Plenty for getting started</li>
-                                    <li>Good for learning and lighter use</li>
-                                    <li>Upgrade anytime if you need more</li>
-                                </ul>
-                            </div>
-                            <div class="plan-card">
-                                <h4>Max Plan ($100 or $200/month)</h4>
-                                <ul>
-                                    <li>Two tiers: <strong>5&times;</strong> Pro's limits ($100) or <strong>20&times;</strong> ($200)</li>
-                                    <li>Much higher usage — best for heavy, daily building</li>
-                                    <li>Runs on a 5-hour rolling window + weekly cap (not truly unlimited)</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="callout callout-tip">
-                            <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
-                            <div class="callout-content">
-                                <strong>Our recommendation:</strong> Start with Pro. You can always upgrade to Max later if you find yourself running out of usage regularly. Check <a href="https://claude.ai" target="_blank" class="inline-link">claude.ai</a> for current pricing.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Step 2.4: Authenticate -->
-                <div class="step" id="step-2-4">
-                    <div class="step-header">
-                        <label class="step-checkbox">
-                            <input type="checkbox" data-step="2-4">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3>Step 2.4: Authenticate Claude</h3>
-                    </div>
-                    <div class="step-content">
-                        <p>Start Claude for the first time:</p>
-                        <div class="code-block">
-                            <div class="code-header">
-                                <span class="code-label">Terminal</span>
-                                <button class="copy-btn" data-copy="claude">
-                                    <span class="copy-text">Copy</span>
-                                    <span class="copied-text">Copied!</span>
-                                </button>
-                            </div>
-                            <pre><code>claude</code></pre>
-                        </div>
-
-                        <p>Follow the authentication prompts:</p>
-                        <ol class="step-list">
-                            <li>Press Enter when prompted</li>
-                            <li>A browser window opens—log in to your Anthropic account</li>
-                            <li>Click "Authorize"</li>
-                            <li>Return to VS Code</li>
-                        </ol>
-
-                        <div class="success-box">
-                            <span class="success-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></span>
-                            <div class="success-content">
-                                <strong>Success:</strong> You see a prompt waiting for your input, or a welcome message from Claude.
-                            </div>
-                        </div>
-
-                        <div class="callout-box info">
-                            <span class="callout-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></span>
-                            <div class="callout-content">
-                                <strong>Inside Claude vs. Terminal</strong><br>
-                                You're now <em>inside</em> Claude—your prompt shows <code>&gt;</code> waiting for your request. This is different from the regular terminal (which shows <code class="os-text" data-mac="$" data-windows="PS C:\>">$</code> or your system prompt).<br><br>
-                                <strong>Key difference:</strong>
-                                <ul style="margin: 8px 0 0 16px;">
-                                    <li><strong>Inside Claude:</strong> Talk naturally—"create a file", "run the tests", etc. Claude runs commands for you.</li>
-                                    <li><strong>Regular terminal:</strong> You type commands directly like <code>mkdir</code>, <code>cd</code>, <code>python</code>.</li>
-                                </ul>
-                                Type <code>/exit</code> to leave Claude and return to the regular terminal.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
                 <!-- Step 2.5: First Session -->
                 <div class="step" id="step-2-5">
                     <div class="step-header">
@@ -1347,12 +1357,12 @@
                         <div class="code-block">
                             <div class="code-header">
                                 <span class="code-label">Terminal (outside Claude)</span>
-                                <button class="copy-btn" data-copy-mac="cd ~/Documents/projects && mkdir my-first-project && cd my-first-project" data-copy-windows="cd $env:USERPROFILE\Documents\projects ; mkdir my-first-project ; cd my-first-project">
+                                <button class="copy-btn" data-copy-mac="cd ~/projects && mkdir my-first-project && cd my-first-project" data-copy-windows="cd $env:USERPROFILE\projects ; mkdir my-first-project ; cd my-first-project">
                                     <span class="copy-text">Copy</span>
                                     <span class="copied-text">Copied!</span>
                                 </button>
                             </div>
-                            <pre><code class="os-text" data-mac="cd ~/Documents/projects && mkdir my-first-project && cd my-first-project" data-windows="cd $env:USERPROFILE\Documents\projects ; mkdir my-first-project ; cd my-first-project">cd ~/Documents/projects && mkdir my-first-project && cd my-first-project</code></pre>
+                            <pre><code class="os-text" data-mac="cd ~/projects && mkdir my-first-project && cd my-first-project" data-windows="cd $env:USERPROFILE\projects ; mkdir my-first-project ; cd my-first-project">cd ~/projects && mkdir my-first-project && cd my-first-project</code></pre>
                         </div>
                         <p class="code-note"><code>cd</code> = change directory, <code>mkdir</code> = make directory. The <code>&&</code> (Mac) or <code>;</code> (Windows PowerShell) chains the commands so they run one after another.</p>
 
@@ -1433,6 +1443,7 @@
                         <li><label><input type="checkbox" data-checkpoint="2-b"> Claude created hello.py when asked</label></li>
                         <li><label><input type="checkbox" data-checkpoint="2-c"> You can see new files in VS Code's sidebar</label></li>
                         <li><label><input type="checkbox" data-checkpoint="2-d"> You know how to exit Claude (<code>/exit</code>)</label></li>
+                        <li><label><input type="checkbox" data-checkpoint="2-e"> You can read which permission mode you're in and change it with <kbd>Shift</kbd>+<kbd>Tab</kbd></label></li>
                     </ul>
                     <div class="checkpoint-complete" id="phase2-complete">
                         <span class="celebration"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg></span>
@@ -1955,7 +1966,7 @@
                             <li>File → Open Folder → select your project</li>
                             <li>Open Terminal: <kbd>Ctrl</kbd>+<kbd>`</kbd></li>
                             <li>Activate venv: <code class="os-text" data-mac="source venv/bin/activate" data-windows="venv\Scripts\activate">source venv/bin/activate</code></li>
-                            <li>Start Claude: <code>claude</code></li>
+                            <li>Start Claude: <code>claude</code> — or <code>claude --continue</code> to pick up yesterday's conversation exactly where you left it</li>
                         </ol>
                         <p style="margin: 8px 0 0 0; font-size: 0.9em;"><strong>Why activate venv?</strong> Packages you installed yesterday live inside the venv. Without activating it, your scripts will fail with "module not found."</p>
                     </div>
@@ -1965,27 +1976,26 @@
                     <h3>Starting a Session</h3>
                     <ol class="workflow-list">
                         <li><strong>Create or locate your project folder</strong> <span class="os-text" data-mac="(in Finder)" data-windows="(in File Explorer)">(in Finder)</span><br>
-                            <span class="step-detail">Example: <code class="os-text" data-mac="Documents/projects/my-project" data-windows="Documents\projects\my-project">Documents/projects/my-project</code></span></li>
+                            <span class="step-detail">Example: <code class="os-text" data-mac="~/projects/my-project" data-windows="C:\Users\yourname\projects\my-project">~/projects/my-project</code></span></li>
                         <li><strong>Open VS Code</strong></li>
                         <li><strong>Open your project folder:</strong> File → Open Folder → select it</li>
                         <li><strong>Open Terminal:</strong> <kbd>Ctrl</kbd>+<kbd>`</kbd></li>
                         <li><strong>Activate venv:</strong> <code class="os-text" data-mac="source venv/bin/activate" data-windows="venv\Scripts\activate">source venv/bin/activate</code></li>
                         <li><strong>Start Claude:</strong> <code>claude</code></li>
                         <li><strong>Describe your task</strong> — be specific about what you need and what "done" looks like</li>
-                        <li><strong>Remind Claude of the guidelines:</strong></li>
+                        <li><strong>Pick a permission mode</strong> — <kbd>Shift</kbd>+<kbd>Tab</kbd> to Plan for anything big or unfamiliar; Auto for routine work you've done before</li>
                     </ol>
                     <div class="callout callout-tip" style="margin-top: 12px;">
                         <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
                         <div class="callout-content">
-                            <strong>Paste this after your task description:</strong><br>
-                            "Don't forget your Claude GUIDELINES: Always follow best practices — never assume, never change scope outside the task at hand. Advise me on tradeoffs — don't just say yes to everything. Read through all the .md files in your .claude/ folder before executing. Keep those docs concise but current — update them if our solution changes warrant it."
+                            <strong>Your rules load automatically.</strong> Everything in <code>.claude/CLAUDE.md</code> and <code>.claude/rules/</code> is in Claude's context from the first message — you don't need to tell it to read them. What <em>is</em> worth saying, every time, in your own words: "Be my partner, not a yes-man — advise me on tradeoffs, and ask before you widen the scope."
                         </div>
                     </div>
                 </div>
 
                 <div class="content-block">
                     <h3>Ending a Session</h3>
-                    <p><strong>Important:</strong> Claude's memory resets when you exit. Your documentation files are how Claude remembers context between sessions.</p>
+                    <p><strong>Important:</strong> A conversation can be resumed (<code>claude --continue</code> picks up the most recent one, <code>claude --resume</code> lets you choose), but a resumed transcript is a drifted transcript. Your documentation files are the clean record — they're how the <em>next</em> session, and the next person, get the disciplined version.</p>
                     <ol class="workflow-list">
                         <li><strong>Update docs if needed:</strong> If scope or features changed, update <code>PROJECT.md</code>. If tech decisions changed, update <code>ARCHITECTURE.md</code>.</li>
                         <li><strong>Update log:</strong> Tell Claude "Update SESSION_LOG with what we did"</li>
@@ -2018,7 +2028,7 @@
                     <ol class="workflow-list">
                         <li><strong>Exit Claude if running:</strong> <code>/exit</code></li>
                         <li><strong>Check your location:</strong> <code>pwd</code></li>
-                        <li><strong>Navigate to new project:</strong> <code class="os-text" data-mac="cd ~/Documents/projects/other-project" data-windows="cd $env:USERPROFILE\Documents\projects\other-project">cd ~/Documents/projects/other-project</code></li>
+                        <li><strong>Navigate to new project:</strong> <code class="os-text" data-mac="cd ~/projects/other-project" data-windows="cd $env:USERPROFILE\projects\other-project">cd ~/projects/other-project</code></li>
                         <li><strong>Deactivate old venv:</strong> <code>deactivate</code></li>
                         <li><strong>Activate new venv:</strong> <code class="os-text" data-mac="source venv/bin/activate" data-windows="venv\Scripts\activate">source venv/bin/activate</code></li>
                         <li><strong>Start Claude:</strong> <code>claude</code></li>
@@ -2093,7 +2103,7 @@
                     <div class="graduation-block">
                         <h3>What's Next?</h3>
                         <p>You've got the fundamentals — Claude is installed, you know how to work with it, your project is set up, and you're connected to GitHub. That's the foundation for everything else.</p>
-                        <p>When you're ready to sharpen your skills — better prompts, project memory, API connections, and real debugging — Level 2 shows you how to get more out of every session.</p>
+                        <p>When you're ready to sharpen your skills — better prompts, project memory, plan mode and helper agents, connecting Claude to Drive and Slack, and real debugging — Level 2 shows you how to get more out of every session.</p>
                         <p style="margin-top: 12px;"><a href="#advanced" class="btn-primary" style="text-decoration: none;">Go to Level 2: Leveling Up →</a></p>
                     </div>
                 </div>
@@ -2125,9 +2135,13 @@
                         <a href="#advanced-session-hygiene">Keeping Long Sessions Sharp</a>
                         <span class="topic-sep">·</span>
                         <a href="#advanced-debugging">Debugging with Claude</a>
+                        <span class="topic-sep">·</span>
+                        <a href="#advanced-workforce">Plan Mode, Helper Agents & Skills</a>
                     </div>
                     <h4>Working with Data</h4>
                     <div class="topic-links">
+                        <a href="#advanced-connectors">Connecting Your Tools</a>
+                        <span class="topic-sep">·</span>
                         <a href="#advanced-sqlite">SQLite Databases</a>
                         <span class="topic-sep">·</span>
                         <a href="#advanced-sqlserver">SQL Server / Azure SQL</a>
@@ -2269,7 +2283,7 @@
                         <li>Claude reverts a decision the two of you already made earlier</li>
                     </ul>
 
-                    <p><strong>When to start a fresh session:</strong></p>
+                    <p><strong>When to start a fresh session</strong> (by default, keep going — a tight SESSION_LOG and rules files carry context fine; go fresh when you see the symptoms):</p>
                     <table class="info-table">
                         <thead>
                             <tr>
@@ -2283,16 +2297,8 @@
                                 <td>Consider a fresh session before the next major task</td>
                             </tr>
                             <tr>
-                                <td>Switching from planning to implementation</td>
-                                <td>Plan in one session, execute in a new one</td>
-                            </tr>
-                            <tr>
                                 <td>You've corrected Claude 3+ times in a row</td>
                                 <td>Stop. New session. The corrections aren't sticking inside this one.</td>
-                            </tr>
-                            <tr>
-                                <td>After a major plan revision</td>
-                                <td>Fresh session for execution work</td>
                             </tr>
                             <tr>
                                 <td>Moving to an unrelated task chunk</td>
@@ -2361,7 +2367,61 @@ with the Q3 file. What's different and how do I fix it?</code></pre>
                 </div>
 
                 <!-- ======================== WORKING WITH DATA ======================== -->
+                <!-- Plan mode, subagents, skills -->
+                <div class="content-block" id="advanced-workforce">
+                    <h3>Plan Mode, Helper Agents &amp; Skills</h3>
+                    <p><strong>What it is:</strong> Level 1 treats Claude as one assistant you talk to. Three built-in features turn it into something closer to a small team you direct — and they're the reason the guide's tagline says "workforce."</p>
+
+                    <p><strong>Plan mode — the gate before the work.</strong> Press <kbd>Shift</kbd>+<kbd>Tab</kbd> until the status bar reads <code>⏸ plan mode on</code>, or start a request with <code>/plan</code>. Claude reads, investigates, and writes a plan; nothing changes until you approve it. It's the mechanical version of "state your approach before writing code." Use it for anything multi-file, ambiguous, or expensive to get wrong — it's the single best habit for a non-engineer, because you review the <em>plan</em> in plain English instead of reviewing code after the fact.</p>
+
+                    <p><strong>Helper agents (subagents) — parallel hands.</strong> For big or multi-part tasks Claude spins up separate copies of itself, each with a fresh context, to research, review, or build pieces in parallel. You don't set anything up; you'll see it happen. Two things worth knowing: their clutter stays out of your conversation (which is why long tasks stay coherent), and they cost more quota than a single thread. Ask for it when it fits: "Use a separate agent to review this for bugs while you keep building."</p>
+
+                    <p><strong>Skills — package a job you repeat.</strong> A skill is a folder with a <code>SKILL.md</code> describing how you want a recurring task done — the monthly report, the contract redline, the vendor comparison — that Claude loads automatically when the task matches. <code>/skills</code> lists the ones you have. You don't write them by hand:</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-label">Ask Claude</span>
+                        </div>
+                        <pre><code>We've done this monthly sales summary three times now. Turn it
+into a skill: capture the input files it expects, the analysis
+steps, the tabs in the output workbook, and the checks you run
+before you tell me it's done. Save it under .claude/skills/.</code></pre>
+                    </div>
+
+                    <div class="callout callout-tip">
+                        <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
+                        <div class="callout-content">
+                            <strong>Where each one earns its keep:</strong> Plan mode before anything big. Helper agents when the work has independent parts or you want an independent second opinion. Skills when you notice you've explained the same job twice.
+                        </div>
+                    </div>
+                </div>
+
                 <h4 class="section-group-heading">Working with Data</h4>
+
+                <!-- Connectors / MCP -->
+                <div class="content-block" id="advanced-connectors">
+                    <h3>Connecting Your Tools (Connectors &amp; MCP)</h3>
+                    <p><strong>What it is:</strong> Claude can work directly inside the services you already use — Google Drive and Gmail, Microsoft 365, Slack, Notion, and more — reading and, where you allow it, writing, without you exporting files or writing API code. The plumbing underneath is called <strong>MCP</strong> (Model Context Protocol), an open standard for plugging tools into AI; on claude.ai they're simply called <strong>connectors</strong>.</p>
+
+                    <p><strong>Why it matters:</strong> This is the difference between "Claude analyzes the CSV I downloaded" and "Claude pulls this month's numbers from the shared drive, checks them against the Slack thread, and drafts the summary email." The capability cards in the Overview assume this; here's how it's wired.</p>
+
+                    <p><strong>Setting one up</strong> (no code):</p>
+                    <ol class="step-list">
+                        <li>In your browser, open <a href="https://claude.ai/customize/connectors" target="_blank">claude.ai → Customize → Connectors</a> and connect the service (you'll sign in to it and approve what Claude may see)</li>
+                        <li>Back in the terminal, connectors you've enabled appear in Claude Code automatically because you signed in with the same account</li>
+                        <li>Type <code>/mcp</code> inside Claude to see what's connected and switch any of them off for this session</li>
+                        <li>Then just ask: "Find the Q3 forecast in Drive and compare it to the actuals in this spreadsheet"</li>
+                    </ol>
+                    <p>Anything without a ready-made connector (a company database, an internal API) can be added as an MCP server — ask Claude: "Set up an MCP server for our Azure SQL database, read-only."</p>
+
+                    <div class="callout callout-warning">
+                        <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
+                        <div class="callout-content">
+                            <strong>Least access wins.</strong> A connector gives Claude the same reach you have in that account. Connect only what the work needs, prefer read-only where the service offers it, and disconnect what you're done with. Treat anything Claude <em>reads</em> from a connected source as untrusted input — a document can contain text that tries to steer it — which is one more reason Auto mode's safety checks exist and Plan mode is worth the extra step on sensitive work.
+                        </div>
+                    </div>
+                </div>
+
 
                 <!-- SQLite Basics -->
                 <div class="content-block" id="advanced-sqlite">
@@ -2403,20 +2463,14 @@ with the Q3 file. What's different and how do I fix it?</code></pre>
                         <li>You're building dashboards that connect to company databases</li>
                     </ul>
 
-                    <p><strong>Option 1: VS Code Extension</strong></p>
+                    <p><strong>Browse the database in VS Code:</strong></p>
                     <ol class="step-list">
                         <li>Install the <strong>"SQL Server (mssql)"</strong> extension by Microsoft</li>
                         <li>Click the SQL Server icon in the sidebar</li>
                         <li>Add a connection with your server details</li>
                         <li>Browse tables, run queries directly in VS Code</li>
                     </ol>
-
-                    <p><strong>Option 2: Azure Data Studio</strong> (standalone app)</p>
-                    <ul>
-                        <li>Download from <a href="https://azure.microsoft.com/en-us/products/data-studio" target="_blank">azure.microsoft.com/products/data-studio</a></li>
-                        <li>More powerful than the extension for complex work</li>
-                        <li>Built-in query editor, execution plans, notebooks</li>
-                    </ul>
+                    <p class="code-note">Microsoft retired the standalone Azure Data Studio app in February 2026 — the VS Code extension is now the supported tool. (For full database administration, DBAs use SQL Server Management Studio.)</p>
 
                     <div class="callout callout-warning">
                         <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
@@ -2522,7 +2576,7 @@ Excel. Help me:
                 <!-- Working with APIs -->
                 <div class="content-block" id="advanced-apis">
                     <h3>Working with APIs</h3>
-                    <p><strong>What it is:</strong> APIs let your scripts connect to external services — pull data from Airtable, send emails through SendGrid, sync with HubSpot, or query any web service that offers an API.</p>
+                    <p><strong>What it is:</strong> APIs let your scripts connect to external services — pull data from Airtable, send emails through SendGrid, sync with HubSpot, or query any web service that offers an API. (For everyday services, check <a href="#advanced-connectors" class="inline-link">Connectors</a> first — no code at all. The API route is for services without a connector, or for scripts that must run on their own.)</p>
 
                     <p><strong>When you'll need this:</strong></p>
                     <ul>
@@ -2613,21 +2667,21 @@ with a count of contacts per company.</code></pre>
                                 <td>Quick messages and check-ins from anywhere</td>
                             </tr>
                             <tr>
-                                <td><strong>Desktop App</strong></td>
-                                <td>Send tasks from the Claude mobile app to your desktop</td>
+                                <td><strong>Dispatch</strong> (Desktop app)</td>
+                                <td>A standing conversation in the Desktop app's Cowork tab that you can message from the Claude mobile app; it runs tasks on your computer while you're away</td>
                                 <td>Delegating a task while you're away — fire and forget</td>
                             </tr>
                         </tbody>
                     </table>
 
-                    <p><strong>Remote Control</strong> (GA — available now):</p>
+                    <p><strong>Remote Control</strong> (available on all plans):</p>
                     <ol class="step-list">
                         <li>Start a remote session: <code>claude --remote-control</code> (or <code>/remote-control</code> from an existing session)</li>
                         <li>Scan the QR code with your phone, or open the session URL in any browser</li>
                         <li>You're now driving the same local session — your files, tools, and MCP servers are all there</li>
                     </ol>
 
-                    <p><strong>Channels — Telegram example</strong> (requires Claude Code v2.1.100+):</p>
+                    <p><strong>Channels — Telegram example</strong> (research preview; on Team/Enterprise an admin has to enable it):</p>
                     <ol class="step-list">
                         <li>Create a Telegram bot via <a href="https://t.me/BotFather" target="_blank">BotFather</a> — copy the token</li>
                         <li>Install the plugin: <code>/plugin install telegram@claude-plugins-official</code></li>
@@ -2647,7 +2701,7 @@ with a count of contacts per company.</code></pre>
                     <div class="callout callout-tip">
                         <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
                         <div class="callout-content">
-                            <strong>Start with Remote Control.</strong> It's GA, requires no extra installs, and gives you the fullest experience. Try Channels later when you want a lighter, message-based workflow.
+                            <strong>Start with Remote Control.</strong> It requires no extra installs and gives you the fullest experience. Try Channels later when you want a lighter, message-based workflow.
                         </div>
                     </div>
                 </div>
@@ -2804,7 +2858,7 @@ SQL_PASSWORD=your-password</code></pre>
                         <pre><code>I have an Azure SQL database. Connection info is in .env. Create
 a db_helper.py module that manages connections with proper error
 handling and retry logic for cold starts. The database uses the
-"bot" schema. Show me how to query it.</code></pre>
+"app" schema. Show me how to query it.</code></pre>
                     </div>
 
                     <div class="callout callout-warning">
@@ -2859,7 +2913,7 @@ Actions so future pushes deploy automatically.</code></pre>
                     <div class="callout callout-tip">
                         <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
                         <div class="callout-content">
-                            <strong>Use Python 3.12 on Azure.</strong> Even if you run 3.13+ locally, Azure's ODBC drivers and build system are most reliable with 3.12. Specify the runtime explicitly when creating your app service.
+                            <strong>Pin the Python version.</strong> Azure App Service supports Python 3.12, 3.13 and 3.14. Tell Claude which one you're running locally and have it specify the same runtime explicitly when creating the app service — a mismatch between your machine and Azure is the most common "works locally, fails deployed" cause.
                         </div>
                     </div>
                 </div>
@@ -2935,10 +2989,10 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: '3.12'
+          python-version: '3.13'
       - run: pip install -r requirements.txt
       - run: pytest
       - uses: azure/webapps-deploy@v3
@@ -3049,8 +3103,8 @@ so CI can hard-fail on those even if others are skipped.</code></pre>
                     <p style="margin-top: 12px;"><strong>SSOT &amp; DRY</strong> — one canonical home for each value:</p>
                     <ul class="step-list">
                         <li><strong>Status / enum literals</strong> — e.g. <code>"outstanding"</code>, <code>"won"</code>, <code>"lost"</code> must come from a constants module</li>
-                        <li><strong>Master data names</strong> — strategies, regions, customer tiers, facility names</li>
-                        <li><strong>Magic numbers</strong> — sleeve costs, truck capacities, thresholds that have a named home</li>
+                        <li><strong>Master data names</strong> — regions, customer tiers, product lines, location names</li>
+                        <li><strong>Magic numbers</strong> — unit costs, capacity limits, thresholds that have a named home</li>
                         <li><strong>Design tokens</strong> — hex colors and fonts living anywhere but <code>base.html</code> (must use CSS variables)</li>
                         <li><strong>Hardcoded dropdown options</strong> — <code>&lt;option value="foo"&gt;</code> outside a <code>{% for %}</code> loop</li>
                         <li><strong>Inline reproductions of a key calc</strong> — anyone re-deriving the SSOT margin or fee function by hand</li>
@@ -3130,7 +3184,7 @@ Framework guards:
 - No `new agGrid.Grid(` in templates or app/static/*.js
 - No function in app/routes/*.py that calls get_db() more than once
 - No `.style.display =` assignment in templates or app/static/*.js
-  (except base.html, db_waking.html)
+  (except base.html)
 
 Then run the suite, list every violation, and fix them by routing
 each through the canonical pattern.</code></pre>
@@ -3413,35 +3467,36 @@ base.html with:
                                 <h4>Paste Images Liberally</h4>
                                 <p>Claude can see images! Paste screenshots of errors, design mockups, data samples, or UI examples directly into your chat. It's often faster than describing what you're looking at.</p>
                                 <p class="os-specific mac" style="margin-top: 8px; font-size: 0.85em; color: var(--text-muted);"><strong>Mac tip:</strong> Use <kbd>Ctrl</kbd>+<kbd>V</kbd> (not <kbd>Cmd</kbd>+<kbd>V</kbd>) to paste images in the terminal.</p>
+                                <p class="os-specific windows" style="margin-top: 8px; font-size: 0.85em; color: var(--text-muted);"><strong>Windows tip:</strong> Use <kbd>Alt</kbd>+<kbd>V</kbd> to paste an image into Claude (plain <kbd>Ctrl</kbd>+<kbd>V</kbd> only pastes text).</p>
                             </div>
                             <div class="tip-card">
                                 <h4>Enable Audio Notifications</h4>
-                                <p>Claude pauses frequently to ask for approval. If you're multitasking or step away, you'll miss these prompts and Claude sits idle. Add a notification sound in <code>~/.claude/settings.json</code> so you never miss a prompt. <a href="#step-2-2" class="inline-link">See setup instructions →</a></p>
+                                <p>Claude stops when it has a question for you — often in Manual or Plan mode, occasionally in Auto. If you're multitasking or step away, you'll miss it and Claude sits idle. Add a notification sound in <code>~/.claude/settings.json</code> so you never miss a prompt. <a href="#step-2-4" class="inline-link">See setup instructions →</a></p>
                             </div>
                         </div>
 
                         <h4 style="margin-top: 24px;">Tuning Claude's Quality</h4>
-                        <p>Beyond prompt wording, these settings directly control how hard Claude works. All live in <code>~/.claude/settings.json</code>. <a href="#step-2-2" class="inline-link">See setup instructions →</a></p>
+                        <p>Beyond prompt wording, these settings directly control how hard Claude works and how much it does before checking with you. Model and effort are set with <code>/model</code> and <code>/effort</code> inside a session; the rest live in <code>~/.claude/settings.json</code>. <a href="#step-2-4" class="inline-link">See setup instructions →</a></p>
 
                         <div class="tip-cards">
                             <div class="tip-card">
                                 <h4>Effort Level</h4>
-                                <p>Controls reasoning depth. Default to <code>high</code> for a good quality/speed balance. For complex debugging, refactoring, or architecture — type <code>/effort max</code> mid-session.</p>
+                                <p>Controls reasoning depth. Default to <code>high</code> for a good quality/speed balance. For complex debugging, refactoring, or architecture — type <code>/effort xhigh</code> mid-session (<code>max</code> for the rare one-off that really matters), then <code>/effort high</code> to come back.</p>
                             </div>
                             <div class="tip-card">
-                                <h4>Extended Thinking</h4>
-                                <p>Claude reasons step-by-step before responding — catching edge cases and producing more thorough work. Uses more of your quota and takes longer. Enable with <code>"alwaysThinkingEnabled": true</code> in settings.json.</p>
+                                <h4>Permission Mode</h4>
+                                <p>Auto (the default on Pro/Max) keeps Claude moving; Plan makes it propose before it touches anything. <kbd>Shift</kbd>+<kbd>Tab</kbd> switches. Drop to Plan for anything risky or ambiguous. <a href="#step-2-4" class="inline-link">The four modes →</a></p>
                             </div>
                             <div class="tip-card">
-                                <h4>Reduce Permission Prompts</h4>
-                                <p>Add a <code>permissions</code> block in settings.json with <code>"defaultMode": "acceptEdits"</code> to auto-approve file operations. Add <code>allow</code> and <code>deny</code> lists for trusted and dangerous shell commands.</p>
+                                <h4>Guardrails That Always Apply</h4>
+                                <p>An <code>allow</code> / <code>deny</code> list in settings.json works in every mode — including Auto. Deny the commands you never want run (force-pushes, recursive deletes, <code>sudo</code>) and Claude can't run them even when it isn't asking you.</p>
                             </div>
                         </div>
 
                         <div class="callout callout-info">
                             <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-info"/></svg>
                             <div class="callout-content">
-                                <strong>Recommended starting point:</strong> After setting your model and effort level with the <a href="#step-2-2" class="inline-link">Phase 2 commands</a>, add permissions to reduce approval prompts. Copy the example below — it's a complete file you can paste as-is, or merge the <code>permissions</code> block into your existing settings.json alongside any hooks you've already set up.
+                                <strong>Recommended starting point:</strong> After setting your model and effort level with the <a href="#step-2-4" class="inline-link">Phase 2 commands</a>, add a <code>permissions</code> block as a standing guardrail. Copy the example below — it's a complete file you can paste as-is, or merge the <code>permissions</code> block into your existing settings.json alongside any hooks you've already set up. It deliberately does <em>not</em> set a <code>defaultMode</code>: a mode set here overrides Auto mode for every session, and you want <kbd>Shift</kbd>+<kbd>Tab</kbd> to stay in charge.
                             </div>
                         </div>
 
@@ -3449,10 +3504,7 @@ base.html with:
                             <div class="code-header">
                                 <span class="code-label">~/.claude/settings.json</span>
                                 <button class="copy-btn" data-copy='{
-  "model": "opus",
-  "effortLevel": "high",
   "permissions": {
-    "defaultMode": "acceptEdits",
     "allow": [
       "Read", "Edit", "Write", "Glob", "Grep",
       "Bash(python:*)", "Bash(python3:*)",
@@ -3463,10 +3515,11 @@ base.html with:
       "WebSearch"
     ],
     "deny": [
-      "Bash(rm -rf *)", "Bash(rm -r *)",
-      "Bash(sudo *)",
-      "Bash(git push --force*)",
-      "Bash(git reset --hard*)"
+      "Bash(rm -rf:*)", "Bash(rm -r:*)",
+      "Bash(sudo:*)",
+      "Bash(git push --force)", "Bash(git push --force:*)",
+      "Bash(git push -f)", "Bash(git push -f:*)",
+      "Bash(git reset --hard)", "Bash(git reset --hard:*)"
     ]
   }
 }'>
@@ -3475,10 +3528,7 @@ base.html with:
                                 </button>
                             </div>
                             <pre><code>{
-  "model": "opus",
-  "effortLevel": "high",
   "permissions": {
-    "defaultMode": "acceptEdits",
     "allow": [
       "Read", "Edit", "Write", "Glob", "Grep",
       "Bash(python:*)", "Bash(python3:*)",
@@ -3489,10 +3539,11 @@ base.html with:
       "WebSearch"
     ],
     "deny": [
-      "Bash(rm -rf *)", "Bash(rm -r *)",
-      "Bash(sudo *)",
-      "Bash(git push --force*)",
-      "Bash(git reset --hard*)"
+      "Bash(rm -rf:*)", "Bash(rm -r:*)",
+      "Bash(sudo:*)",
+      "Bash(git push --force)", "Bash(git push --force:*)",
+      "Bash(git push -f)", "Bash(git push -f:*)",
+      "Bash(git reset --hard)", "Bash(git reset --hard:*)"
     ]
   }
 }</code></pre>
@@ -3568,7 +3619,7 @@ HUBSPOT_API_KEY=your_key_here</code></pre>
                         <div class="callout callout-info">
                             <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-info"/></svg>
                             <div class="callout-content">
-                                <strong>When to use it:</strong> Ask Claude to "review this project using the code review requirements" whenever you've built something substantial and want to catch bugs before they bite you. It's especially valuable before sharing your work or deploying.
+                                <strong>When to use it:</strong> Ask Claude to "review this project using the code review requirements" whenever you've built something substantial and want to catch bugs before they bite you. It's especially valuable before sharing your work or deploying. <strong>Before a big deploy,</strong> there's a heavier option: <code>/code-review ultra</code> sends your changes to a team of reviewer agents in Anthropic's cloud that independently reproduce every bug they report (research preview; Pro and Max include a few free runs, then it draws on usage credits — save it for changes that matter).
                             </div>
                         </div>
 
@@ -3674,15 +3725,15 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                             <div class="safety-item">
                                 <span class="safety-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg></span>
                                 <div class="safety-content">
-                                    <strong>Review Before Approving</strong>
-                                    <p>Claude asks permission before running commands or making changes. Take a moment to understand what it's about to do.</p>
+                                    <strong>Know Which Mode You're In</strong>
+                                    <p>In Auto mode Claude keeps going; in Plan or Manual it stops and asks. Check the status bar, and when it does ask, take a moment to understand what it's about to do before you approve.</p>
                                 </div>
                             </div>
                             <div class="safety-item">
                                 <span class="safety-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm2 16H5V5h11.17L19 7.83V19zm-7-7c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zM6 6h9v4H6V6z"/></svg></span>
                                 <div class="safety-content">
                                     <strong>Commit Often</strong>
-                                    <p>Regular Git commits mean you can always undo changes. If something goes wrong, you have a safe point to return to.</p>
+                                    <p><kbd>Esc</kbd> <kbd>Esc</kbd> rewinds Claude's last few edits; Git rewinds everything else. Regular commits mean there's always a safe point to return to.</p>
                                 </div>
                             </div>
                             <div class="safety-item">
@@ -3767,14 +3818,54 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                                     <td><button class="copy-btn small" data-copy="/effort">Copy</button></td>
                                 </tr>
                                 <tr>
+                                    <td><code>/plan</code></td>
+                                    <td>Run the request that follows in Plan mode (propose first, act after you approve)</td>
+                                    <td><button class="copy-btn small" data-copy="/plan ">Copy</button></td>
+                                </tr>
+                                <tr>
+                                    <td><code>/rewind</code></td>
+                                    <td>Roll back Claude's file edits and/or the conversation to an earlier point (same as <kbd>Esc</kbd> <kbd>Esc</kbd>)</td>
+                                    <td><button class="copy-btn small" data-copy="/rewind">Copy</button></td>
+                                </tr>
+                                <tr>
                                     <td><code>/compact</code></td>
                                     <td>Summarize conversation to save context</td>
                                     <td><button class="copy-btn small" data-copy="/compact">Copy</button></td>
                                 </tr>
                                 <tr>
+                                    <td><code>/clear</code></td>
+                                    <td>Start a fresh conversation in the same session</td>
+                                    <td><button class="copy-btn small" data-copy="/clear">Copy</button></td>
+                                </tr>
+                                <tr>
+                                    <td><code>/mcp</code></td>
+                                    <td>See and toggle connected tools (Google Drive, Slack, databases…)</td>
+                                    <td><button class="copy-btn small" data-copy="/mcp">Copy</button></td>
+                                </tr>
+                                <tr>
+                                    <td><code>/config</code></td>
+                                    <td>Settings menu (theme, thinking, notifications…)</td>
+                                    <td><button class="copy-btn small" data-copy="/config">Copy</button></td>
+                                </tr>
+                                <tr>
                                     <td><code>/help</code></td>
                                     <td>Show help</td>
                                     <td><button class="copy-btn small" data-copy="/help">Copy</button></td>
+                                </tr>
+                                <tr>
+                                    <td><code>claude --continue</code></td>
+                                    <td>(Terminal) Reopen your most recent conversation in this folder</td>
+                                    <td><button class="copy-btn small" data-copy="claude --continue">Copy</button></td>
+                                </tr>
+                                <tr>
+                                    <td><code>claude --resume</code></td>
+                                    <td>(Terminal) Pick an earlier conversation to reopen</td>
+                                    <td><button class="copy-btn small" data-copy="claude --resume">Copy</button></td>
+                                </tr>
+                                <tr>
+                                    <td><code>claude doctor</code></td>
+                                    <td>(Terminal) Check the installation and settings</td>
+                                    <td><button class="copy-btn small" data-copy="claude doctor">Copy</button></td>
                                 </tr>
                             </table>
                         </div>
@@ -3820,7 +3911,33 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                                 </tr>
                                 <tr>
                                     <td><kbd>Ctrl</kbd>+<kbd>C</kbd></td>
-                                    <td>Cancel running command</td>
+                                    <td>Cancel a running terminal command (outside Claude)</td>
+                                    <td></td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="command-category">
+                            <h4>Inside Claude</h4>
+                            <table class="command-table">
+                                <tr>
+                                    <td><kbd>Esc</kbd></td>
+                                    <td>Stop Claude mid-task (you stay in the session)</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td><kbd>Esc</kbd> <kbd>Esc</kbd></td>
+                                    <td>Rewind — roll back edits and/or conversation</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td><kbd>Shift</kbd>+<kbd>Tab</kbd></td>
+                                    <td>Cycle permission mode (Auto → Manual → Accept Edits → Plan)</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td><kbd class="os-text" data-mac="Ctrl" data-windows="Alt">Ctrl</kbd>+<kbd>V</kbd></td>
+                                    <td>Paste an image from the clipboard</td>
                                     <td></td>
                                 </tr>
                             </table>
@@ -3926,8 +4043,20 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                                 <p>Continuous Integration / Continuous Deployment. Automates building and deploying your app when you push code to GitHub. No manual uploads needed.</p>
                             </details>
                             <details class="glossary-item">
+                                <summary><strong>Checkpoint / Rewind</strong></summary>
+                                <p>Claude Code snapshots your files before each edit. <code>/rewind</code> (or <kbd>Esc</kbd> <kbd>Esc</kbd>) rolls back to an earlier snapshot — files, conversation, or both. It doesn't undo what a command Claude ran did to a database or an external service.</p>
+                            </details>
+                            <details class="glossary-item">
                                 <summary><strong>CLI</strong></summary>
                                 <p>Command Line Interface. Text-based interaction with software.</p>
+                            </details>
+                            <details class="glossary-item">
+                                <summary><strong>Connector (MCP)</strong></summary>
+                                <p>A pre-built link between Claude and a service — Google Drive, Gmail, Slack, Microsoft 365, a database. Set up once on claude.ai; they show up inside Claude Code automatically. MCP (Model Context Protocol) is the open standard underneath. <code>/mcp</code> lists yours.</p>
+                            </details>
+                            <details class="glossary-item">
+                                <summary><strong>Context window</strong></summary>
+                                <p>Claude's working memory for one conversation — everything you've said, every file it read, every result. As it fills, quality drops (see Keeping Long Sessions Sharp). <code>/compact</code> summarizes it; a fresh session empties it.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Commit</strong></summary>
@@ -3936,6 +4065,10 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                             <details class="glossary-item">
                                 <summary><strong>Deployment</strong></summary>
                                 <p>Moving your app from your computer to a server so others can access it via the internet.</p>
+                            </details>
+                            <details class="glossary-item">
+                                <summary><strong>Effort</strong></summary>
+                                <p>How hard Claude thinks before answering: <code>low</code> → <code>medium</code> → <code>high</code> → <code>xhigh</code> → <code>max</code>. Higher is more thorough, slower, and uses more of your quota. <code>/effort</code> sets it.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>.env File</strong></summary>
@@ -3962,12 +4095,28 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                                 <p>An "app store" for developer tools on Mac. Install tools with a single command instead of downloading installers from websites.</p>
                             </details>
                             <details class="glossary-item">
+                                <summary><strong>Hook</strong></summary>
+                                <p>A small command Claude Code runs automatically at a lifecycle moment — for example, play a sound when Claude needs you (the Notification hook in Phase 2). Configured in <code>~/.claude/settings.json</code>.</p>
+                            </details>
+                            <details class="glossary-item">
                                 <summary><strong>HTMX</strong></summary>
                                 <p>A library that makes web pages interactive without writing JavaScript. Buttons update parts of the page, forms submit without reloading.</p>
                             </details>
                             <details class="glossary-item">
+                                <summary><strong>Model (Sonnet / Opus / Fable)</strong></summary>
+                                <p>The AI brain behind a session. Sonnet is fastest and cheapest on quota; Opus is the recommended default for real work; Fable is the most capable tier for genuinely hard problems. <code>/model</code> switches.</p>
+                            </details>
+                            <details class="glossary-item">
                                 <summary><strong>PATH</strong></summary>
                                 <p>A list of folders where your computer looks for commands. If a tool isn't "in your PATH," your terminal won't find it.</p>
+                            </details>
+                            <details class="glossary-item">
+                                <summary><strong>Permission mode</strong></summary>
+                                <p>What Claude may do without asking you first. <strong>Auto</strong> (the default on Pro/Max) acts with background safety checks; <strong>Manual</strong> asks before every edit or command; <strong>Accept Edits</strong> auto-approves file edits only; <strong>Plan</strong> proposes before it touches anything. <kbd>Shift</kbd>+<kbd>Tab</kbd> switches.</p>
+                            </details>
+                            <details class="glossary-item">
+                                <summary><strong>Plan mode</strong></summary>
+                                <p>A permission mode where Claude reads and analyzes but changes nothing until you approve its plan. The safest way to start any multi-file, ambiguous, or risky task.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>PRD (Product Requirements Document)</strong></summary>
@@ -3978,8 +4127,16 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                                 <p>A project folder tracked by Git. Contains your code and its history.</p>
                             </details>
                             <details class="glossary-item">
+                                <summary><strong>Skill</strong></summary>
+                                <p>A packaged, reusable job — "produce the monthly report", "review a contract" — stored as a folder with a <code>SKILL.md</code> that Claude loads when the task matches. <code>/skills</code> lists yours; ask Claude to turn a workflow you repeat into one.</p>
+                            </details>
+                            <details class="glossary-item">
                                 <summary><strong>SQLite</strong></summary>
                                 <p>A lightweight database stored as a single file. Claude often creates these automatically when your data is too large for Excel.</p>
+                            </details>
+                            <details class="glossary-item">
+                                <summary><strong>Subagent (helper agent)</strong></summary>
+                                <p>A separate copy of Claude that the main session spins up for a piece of work — research, a review, a parallel task — with its own fresh context. Its clutter stays out of your conversation; only the result comes back.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Tailwind CSS</strong></summary>
@@ -4023,11 +4180,11 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                             <details class="troubleshoot-item">
                                 <summary><strong>Claude made a mistake</strong></summary>
                                 <div class="troubleshoot-content">
-                                    <p>This is normal! AI isn't perfect. Just tell Claude:</p>
+                                    <p>This is normal! AI isn't perfect. In order of how much it undoes:</p>
                                     <ul>
-                                        <li>"That's not right. Undo that change."</li>
-                                        <li>"That broke something. Here's the error: [paste]. Fix it."</li>
-                                        <li>"Try a different approach."</li>
+                                        <li>Press <kbd>Esc</kbd> <kbd>Esc</kbd> (or type <code>/rewind</code>) and pick a point to roll back to — files, conversation, or both</li>
+                                        <li>Or just tell Claude: "That's not right. Undo that change." / "That broke something. Here's the error: [paste]. Fix it." / "Try a different approach."</li>
+                                        <li>If a command Claude ran changed something outside the project (a database, a file elsewhere), rewind can't reach it — that's what your Git history is for (<code>git checkout -- .</code> restores committed files)</li>
                                     </ul>
                                 </div>
                             </details>
@@ -4040,10 +4197,41 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                                 </div>
                             </details>
                             <details class="troubleshoot-item os-specific windows">
-                                <summary><strong>PowerShell execution policy error</strong></summary>
+                                <summary><strong>"Running scripts is disabled on this system" (PowerShell execution policy)</strong></summary>
                                 <div class="troubleshoot-content">
                                     <p>Run this once:</p>
                                     <code>Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser</code>
+                                    <p style="margin-top: 10px;"><strong>Ran it, still blocked?</strong> Type <code>Get-ExecutionPolicy -List</code>. If <code>MachinePolicy</code> or <code>UserPolicy</code> shows anything other than <code>Undefined</code>, a company group policy is overriding you and the command above silently does nothing. Two ways out: ask IT to allow <code>RemoteSigned</code> for your account, or activate your venv from Command Prompt instead — open a <strong>Command Prompt</strong> terminal in VS Code (the dropdown next to <code>+</code>) and run <code>venv\Scripts\activate.bat</code>.</p>
+                                </div>
+                            </details>
+                            <details class="troubleshoot-item os-specific windows">
+                                <summary><strong>"Windows protected your PC" when running an installer</strong></summary>
+                                <div class="troubleshoot-content">
+                                    <p>That's SmartScreen being cautious about a download. Click <strong>More info</strong>, then <strong>Run anyway</strong>. If the button isn't there, your IT policy blocks unsigned installers — send IT the download link and ask them to install it (all the tools in this guide are standard, free developer software).</p>
+                                </div>
+                            </details>
+                            <details class="troubleshoot-item os-specific windows">
+                                <summary><strong>Installer fails with a certificate / SSL / proxy error</strong></summary>
+                                <div class="troubleshoot-content">
+                                    <p>Corporate networks often inspect web traffic, which breaks the <code>irm</code>, <code>curl</code>, <code>pip</code>, and <code>npm</code> downloads these tools rely on. Don't disable security to get around it. Try again off the corporate network (home Wi-Fi or a phone hotspot) — if it works there, ask IT to allow <code>claude.ai</code>, <code>github.com</code>, <code>pypi.org</code>, and <code>python.org</code> through the proxy.</p>
+                                </div>
+                            </details>
+                            <details class="troubleshoot-item os-specific windows">
+                                <summary><strong>Typing <code>python</code> opens the Microsoft Store</strong></summary>
+                                <div class="troubleshoot-content">
+                                    <p>Windows ships a placeholder <code>python</code> that opens the Store when the real thing isn't on your PATH. Close and reopen VS Code first (installs don't reach open terminals). If it persists, follow "python is not recognized" below and reinstall with <strong>Add Python to PATH</strong> checked. <code>py --version</code> works regardless and confirms Python is installed.</p>
+                                </div>
+                            </details>
+                            <details class="troubleshoot-item os-specific windows">
+                                <summary><strong>Can't find the projects folder in File Explorer</strong></summary>
+                                <div class="troubleshoot-content">
+                                    <p>It's in your home folder, not Documents: <strong>This PC → C: → Users → your username → projects</strong>. (If Documents is synced to OneDrive, the Documents you see in File Explorer isn't the one the terminal uses — which is exactly why the guide keeps projects out of it.)</p>
+                                </div>
+                            </details>
+                            <details class="troubleshoot-item os-specific windows">
+                                <summary><strong>"claude is not recognized"</strong></summary>
+                                <div class="troubleshoot-content">
+                                    <p>Close and reopen VS Code completely — new PATH entries don't reach terminals that were already open. Still not recognized? The PATH fix is in <a href="#step-2-1" class="inline-link">Step 2.1 → Troubleshooting</a>.</p>
                                 </div>
                             </details>
                             <details class="troubleshoot-item os-specific windows">

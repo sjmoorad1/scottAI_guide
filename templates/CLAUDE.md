@@ -6,7 +6,7 @@
 Brief description of the project. *(Fill this in when setting up.)*
 
 ## Key Facts
-- **Venv:** `source venv/bin/activate`
+- **Venv:** `source venv/bin/activate` (Mac) / `venv\Scripts\activate` (Windows PowerShell)
 - **Run:** *(Fill in: e.g., `python main.py`, `streamlit run app.py`)*
 - **Gotchas:** *(Fill in: any quirks or things that will bite you)*
 

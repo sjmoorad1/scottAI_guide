@@ -1,5 +1,11 @@
 # Agentic AI Setup Guide - Session Log
 
+## 2026-09-11: Pre-send audit + fixes for two new Windows users
+- **What was done:** Full audit (`GUIDE_AUDIT_2026-09-11.md`, supersedes GUIDE_REVIEW.md) then applied it: Phase 2 restructured (account/auth before config, Node dropped, new "How Claude Asks Permission" — auto mode is now the default), projects folder moved to ~/projects, stale versions/links/tools fixed, two new Level 2 topics (plan mode/subagents/skills; connectors/MCP), Reference tabs extended, Windows troubleshooting expanded, templates + SECTION_LINKS fixed. Verified in headless Chromium for both OS views; tag balance + anchors + external links checked.
+- **Key decisions:** New users on personal Pro (no Team plan). Native installer only (no Homebrew for Claude). Settings.json example must not set defaultMode. Callouts: only the first <strong> per callout (CSS makes later ones block-level) — use <em> for inline emphasis.
+- **Gotchas:** `images/powershell-dropdown.png` was referenced but never committed — removed the reference. Mac "If you see a message about PATH" warning-box in Step 2.1 renders unstyled (pre-existing, untouched).
+- **Next steps:** Scott to decide personal vs org GitHub accounts for company repos and state it in Phase 4. Screenshot shot-list from the June review still open (no Claude-side screenshots exist).
+
 ## 2026-04-11: Audio notification setup step
 - **What was done:** Added optional "Enable Audio Notifications" sub-step in Phase 2 (after model config). Platform-specific: Mac (afplay) and Windows (PowerShell SystemSounds). Added matching tip card in Reference > Tips tab. Updated CHANGELOG.
 - **Key decisions:** Placed in Phase 2 initial setup (not Level 2) — users benefit from day one. Kept as optional with accordion-free layout since it's short.

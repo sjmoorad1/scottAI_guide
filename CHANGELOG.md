@@ -2,6 +2,34 @@
 
 User-facing changes to the Agentic AI Setup Guide. Internal fixes (typos, CSS tweaks) are not logged.
 
+## 2026-09-11
+
+### Fixed
+- [Phase 2] !"Setup order fixed — you now create your account and sign in before configuring Claude, and Node.js is no longer required" Restructured Phase 2: 2.1 Install Claude CLI → 2.2 Create Account → 2.3 Authenticate → 2.4 Configure Claude (model, effort, permission modes, audio) → 2.5 First Session. The old Step 2.1 (Node.js) was removed: the native installer does not need Node; the npm fallback accordion now carries its own Node instructions. "Five Components" → "Four Components".
+- [Phase 2] !"Windows: the PATH step is no longer a routine step — the installer sets it; it's now troubleshooting only" Replaced the Windows "add Claude to PATH" warning with a SmartScreen note; PATH fix (PowerShell one-liner + GUI steps) lives in the Troubleshooting accordion. Removed a reference to a PowerShell-dropdown screenshot that never existed in the repo.
+- [Phase 2] !"Model guidance updated — Opus stays the recommended default; Fable is the top tier for hard problems; note that Pro starts on Sonnet" Rewrote Set Your Default Model; models link now points to platform.claude.com. Effort tips now say xhigh for hard debugging (max reserved for rare one-offs) — Phase 2 and the Tips tab agree again.
+- [Phase 1] !"Version checks updated — Homebrew 6.x, Python 3.14" Success strings updated; Node success string removed with the step.
+- [Phase 1, Phase 2, Phase 5] !"Projects folder moved out of Documents — it's now ~/projects (Mac) or C:\Users\you\projects (Windows) so OneDrive/iCloud sync can't interfere" All paths updated (1.6, 2.5 Part A, Phase 5 examples, Switching Projects) plus a callout explaining why, and a Windows troubleshooting entry for finding the folder.
+- [Level 2] !"Removed Azure Data Studio (retired by Microsoft Feb 2026) — use the VS Code SQL Server extension" SQL Server topic now lists the mssql extension only.
+- [Level 3] Updated GitHub Actions pins (checkout@v7, setup-python@v7, Python 3.13) and replaced the "use Python 3.12 on Azure" tip with "pin the same version you run locally" (3.12–3.14 supported).
+- [Level 2] Relabeled the remote-access "Desktop App" row as Dispatch; removed the unsupported "Channels requires v2.1.100+" claim (now: research preview, admin-enabled on Team/Enterprise); Remote Control no longer labeled "GA".
+- [Tips] Settings.json example no longer sets model, effortLevel, or defaultMode (a defaultMode there overrides Auto mode for every session); deny rules corrected to `:*` form so `git push --force` and `git reset --hard` are actually caught. Windows image-paste shortcut (Alt+V) added.
+- [Level 3] Genericized domain-specific guard examples (status literals, "sleeve costs / truck capacities", "bot" schema).
+- [Templates] CLAUDE.md venv line now shows both OSes; README structure diagram matches the guide's `rules/` layout. SECTION_LINKS.md regenerated against the live GitHub Pages URL (the old ascendnxt.com links did not resolve).
+
+### Added
+- [Phase 2] !"New: How Claude Asks Permission — Auto mode is now the default; learn the four modes, Shift+Tab, Plan mode, and Esc-Esc rewind" New sub-step in Step 2.4 with the mode table, the auto-mode caveat, and rewind. Phase 2 checkpoint gained a mode-awareness item.
+- [Phase 2] !"New: one privacy setting to check before pasting company data into Claude (Pro/Max model-training setting)" Callout in Step 2.2.
+- [Phase 5] !"Resume a conversation with claude --continue — and why the SESSION_LOG is still the clean record" Returning-checklist and Ending-a-Session text updated; the "remind Claude of the guidelines" paste replaced with a note that rules auto-load plus a one-line partner prompt; new "pick a permission mode" step.
+- [Level 2] !"New topic: Plan Mode, Helper Agents & Skills — how one assistant becomes a small team you direct" Under Working Smarter, after Debugging.
+- [Level 2] !"New topic: Connecting Your Tools (Connectors & MCP) — Drive, Gmail, Microsoft 365, Slack inside Claude Code with no code" First topic under Working with Data; Working with APIs now points here first.
+- [Overview] !"Which interface should you start with? CLI vs the Desktop app's Cowork tab" Decision callout under the interface table; Desktop row describes the Chat / Cowork / Code tabs; Web marked research preview. "How It Works" diagram now shows Claude planning and asking.
+- [Reference] Commands: /plan, /rewind, /clear, /mcp, /config, claude --continue, claude --resume, claude doctor; new "Inside Claude" shortcut table (Esc, Esc Esc, Shift+Tab, image paste). Glossary: Checkpoint/Rewind, Connector (MCP), Context window, Effort, Hook, Model, Permission mode, Plan mode, Skill, Subagent. Troubleshooting: rewind-first for "Claude made a mistake"; six Windows entries (execution-policy group policy, SmartScreen, proxy/SSL, python opens the Store, finding the projects folder, "claude is not recognized"). Tips: code-review callout mentions /code-review ultra; Safety Basics "Review Before Approving" → "Know Which Mode You're In".
+
+### Changed
+- [Level 2] Keeping Long Sessions Sharp: removed the "plan in one session, execute in a new one" and "fresh session after a plan revision" rows — continuing in-session is the default; go fresh on drift symptoms.
+- [Level 2] Audio-notification rationale reframed for Auto mode (Claude prompts less; the sound is for questions and blocked actions).
+
 ## 2026-07-01
 
 ### Added

@@ -9,7 +9,7 @@ Brief description of what this project does. *(Fill this in when setting up.)*
 source venv/bin/activate   # Mac
 venv\Scripts\activate      # Windows
 
-# Start Claude
+# Start Claude (or `claude --continue` to resume yesterday's conversation)
 claude
 ```
 
@@ -19,10 +19,12 @@ claude
 project-folder/
 ├── .claude/                    # Claude reads these automatically
 │   ├── CLAUDE.md               # Session protocol
-│   ├── PROJECT.md              # Business scope
-│   ├── ARCHITECTURE.md         # Technical specs
-│   ├── AI_CODING_GUIDELINES.md # Coding standards
-│   └── SESSION_LOG.md          # Session history
+│   ├── SESSION_LOG.md          # Session history
+│   └── rules/                  # Everything here is auto-loaded
+│       ├── PROJECT.md          # Business scope
+│       ├── ARCHITECTURE.md     # Technical specs
+│       ├── AI_CODING_GUIDELINES.md      # Coding standards
+│       └── CODE_REVIEW_REQUIREMENTS.md  # Review protocol
 ├── venv/                       # Virtual environment
 ├── .gitignore
 ├── requirements.txt
