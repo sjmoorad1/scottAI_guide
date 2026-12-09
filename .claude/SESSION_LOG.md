@@ -36,3 +36,9 @@
 - Install instructions (native installer + npm fallback) verified still correct; Telegram channel steps verified still correct
 - CHANGELOG.md updated with popup-flagged entries
 - Flipped model recommendation to Opus-default (Scott's preference); Sonnet now positioned as the quota-saver option. Updated Phase 2 section, callout, and Tips settings.json example.
+
+## 2026-12-09: December update (desktop app section, currency, practice, cuts)
+- Four reviews (currency, desktop, practices, reader) then three parallel builders; plan and reports in GUIDE_AUDIT_2026-12-09*.md (gitignored, local only). Merged on branch dec26; QC (repo `scottAI_guide`) and a fresh reviewer both run, every confirmed finding fixed.
+- New: Desktop App section and three entry buttons (Scott approved the nav change); Level 1 label; templates now four short root files plus skills/app-review; rules/ retired. Old anchors advanced-api-keys, advanced-sqlserver, level3-cicd kept as spans inside the merged topics.
+- Gotchas: `.modal-overlay`/`.modal-content` styles serve the What's New popup (a builder deleted them as dead); popup now shows only the newest dated entry; run `python3 tools/tipcheck.py` and `../venv/bin/python tools/section_links.py` after edits.
+- Open: Windows-only steps untested on a real PC (Scott: "not right now"); showcase screenshots still show a named hotel's revenue and the coffee client's product names, Scott's call.
