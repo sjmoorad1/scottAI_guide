@@ -4267,48 +4267,64 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                                 <p>A secret password that grants your code access to an external service's API. Always stored in a <code>.env</code> file, never in your code.</p>
                             </details>
                             <details class="glossary-item">
-                                <summary><strong>Azure</strong></summary>
-                                <p>Microsoft's cloud platform. Used to host web apps (App Service), databases (Azure SQL), and manage authentication (Entra ID).</p>
+                                <summary><strong>Artifact</strong></summary>
+                                <p>A document, deck, design or small interactive page Claude builds beside the chat in the Claude app. Edit it, share it by link, or export it.</p>
                             </details>
                             <details class="glossary-item">
-                                <summary><strong>CI/CD</strong></summary>
-                                <p>Continuous Integration / Continuous Deployment. Automates building and deploying your app when you push code to GitHub. No manual uploads needed.</p>
+                                <summary><strong>Azure</strong></summary>
+                                <p>Microsoft's cloud platform. Used to host web apps (App Service), databases (Azure SQL), and manage authentication (Entra ID).</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Checkpoint / Rewind</strong></summary>
                                 <p>Claude Code saves a snapshot of your files before every message you send. <code>/rewind</code> (or <kbd>Esc</kbd> <kbd>Esc</kbd> with the input box empty) rolls back to one — files, conversation, or both. It doesn't undo what a command Claude ran did to a database or an external service, or edits made by helper agents.</p>
                             </details>
                             <details class="glossary-item">
+                                <summary><strong>CI/CD</strong></summary>
+                                <p>Continuous Integration / Continuous Deployment. Automates building and deploying your app when you push code to GitHub. No manual uploads needed.</p>
+                            </details>
+                            <details class="glossary-item">
                                 <summary><strong>CLI</strong></summary>
-                                <p>Command Line Interface. Text-based interaction with software.</p>
-                            </details>
-                            <details class="glossary-item">
-                                <summary><strong>Connector (MCP)</strong></summary>
-                                <p>A pre-built link between Claude and a service — Google Drive, Gmail, Slack, Microsoft 365, a database. Set up once on claude.ai; they show up inside Claude Code automatically. MCP (Model Context Protocol) is the open standard underneath. <code>/mcp</code> lists yours.</p>
-                            </details>
-                            <details class="glossary-item">
-                                <summary><strong>Context window</strong></summary>
-                                <p>Claude's working memory for one conversation — everything you've said, every file it read, every result. As it fills, quality drops (see Keeping Long Sessions Sharp). <code>/compact</code> summarizes it; a fresh session empties it.</p>
+                                <p>Command Line Interface: text-based interaction with software. Claude Code in the terminal is sometimes called the Claude CLI.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Commit</strong></summary>
                                 <p>A saved snapshot of your work at a specific moment. Like a save point.</p>
                             </details>
                             <details class="glossary-item">
+                                <summary><strong>Computer use</strong></summary>
+                                <p>Claude clicking, typing and reading the screen in apps on your computer, from the Claude desktop app, with your permission for each app. Its screenshots are saved with the chat. Pro plan and up.</p>
+                            </details>
+                            <details class="glossary-item">
+                                <summary><strong>Connector (MCP)</strong></summary>
+                                <p>A ready-made link between Claude and a service such as Google Drive, Gmail, Slack, Microsoft 365 or a database. Set it up once in the Claude app and it shows up in Claude Code too. MCP (Model Context Protocol) is the open standard underneath; <code>/mcp</code> lists yours in Claude Code.</p>
+                            </details>
+                            <details class="glossary-item">
+                                <summary><strong>Context window</strong></summary>
+                                <p>Claude's working memory for one conversation: everything you've said, every file it read, every result. When it fills, Claude Code summarizes older parts on its own (<code>/compact</code> does it now); <code>/clear</code> starts fresh for a new task.</p>
+                            </details>
+                            <details class="glossary-item">
+                                <summary><strong>Cowork</strong></summary>
+                                <p>Claude taking on a whole task: you describe the outcome, Claude plans the steps and hands back finished files. On Pro, Max and Ultra it is merging into the regular Claude conversation, so many accounts no longer see a separate Cowork choice. Paid plans.</p>
+                            </details>
+                            <details class="glossary-item">
                                 <summary><strong>Deployment</strong></summary>
                                 <p>Moving your app from your computer to a server so others can access it via the internet.</p>
                             </details>
                             <details class="glossary-item">
-                                <summary><strong>Effort</strong></summary>
-                                <p>How hard Claude thinks before answering: <code>low</code> → <code>medium</code> → <code>high</code> → <code>xhigh</code> → <code>max</code>. Higher is more thorough, slower, and uses more of your quota. <code>/effort</code> sets it.</p>
+                                <summary><strong>Desktop extension</strong></summary>
+                                <p>A one-click add-on that lets the Claude desktop app reach files and apps on your computer. Install it from Settings → Desktop app → Extensions. Works in the desktop app and Claude Code only, not on the web or phone.</p>
                             </details>
                             <details class="glossary-item">
-                                <summary><strong>.env File</strong></summary>
-                                <p>A file that stores secret values (API keys, database passwords) outside your code. Your <code>.gitignore</code> prevents it from being uploaded to GitHub.</p>
+                                <summary><strong>Effort</strong></summary>
+                                <p>How hard Claude thinks before answering: <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code>, <code>max</code>. The default, <code>medium</code>, suits most work; higher is slower and uses more of your usage. <code>/effort</code> sets it.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Entra ID (Azure AD)</strong></summary>
                                 <p>Microsoft's identity service. Controls who can sign into your web app — typically restricted to people in your organization.</p>
+                            </details>
+                            <details class="glossary-item">
+                                <summary><strong>.env File</strong></summary>
+                                <p>A file that stores secret values (API keys, database passwords) outside your code. Your <code>.gitignore</code> prevents it from being uploaded to GitHub.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Flask</strong></summary>
@@ -4335,8 +4351,12 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                                 <p>A library that makes web pages interactive without writing JavaScript. Buttons update parts of the page, forms submit without reloading.</p>
                             </details>
                             <details class="glossary-item">
+                                <summary><strong>Memory</strong></summary>
+                                <p>What Claude remembers about you between conversations. In the Claude app, see or edit it in Settings → Your Claude, or turn it off for one chat from the + menu before your first message. Claude Code keeps its own notes on your computer: type <code>/memory</code>.</p>
+                            </details>
+                            <details class="glossary-item">
                                 <summary><strong>Model (Sonnet / Opus / Fable)</strong></summary>
-                                <p>The AI brain behind a session. Sonnet is fastest and cheapest on quota; Opus is the recommended default for real work; Fable is the most capable tier for genuinely hard problems. <code>/model</code> switches.</p>
+                                <p>The AI brain behind a session. Opus is the default on every paid plan and right for most work; Sonnet is faster and lighter on your usage; Fable is the most capable, for the hardest problems (on Pro it's billed as extra usage credits). <code>/model</code> switches.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>PATH</strong></summary>
@@ -4344,23 +4364,39 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Permission mode</strong></summary>
-                                <p>What Claude may do without asking you first. <strong>Auto</strong> (the default on Pro/Max) acts with background safety checks; <strong>Manual</strong> asks before every edit or command; <strong>Accept Edits</strong> auto-approves file edits and everyday file commands (including deletes); <strong>Plan</strong> proposes before it touches anything. <kbd>Shift</kbd>+<kbd>Tab</kbd> switches.</p>
+                                <p>What Claude Code may do without asking you first. <strong>Auto</strong> (the default) acts with background safety checks; <strong>Manual</strong> asks before any edit or command that changes something; <strong>Accept Edits</strong> approves file edits and everyday file commands such as create, copy and delete, and asks before moves and other commands; <strong>Plan</strong> proposes before it touches anything. <kbd>Shift</kbd>+<kbd>Tab</kbd> switches.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Plan mode</strong></summary>
                                 <p>A permission mode where Claude reads and explores but makes no edits until you approve its plan. The safest way to start any multi-file, ambiguous, or risky task.</p>
+                            </details>
+                            <details class="glossary-item os-specific windows">
+                                <summary><strong>PowerShell</strong></summary>
+                                <p>The command-line program built into Windows, and the one this guide uses on Windows. It isn't Command Prompt: the commands here are written for PowerShell.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>PRD (Product Requirements Document)</strong></summary>
                                 <p>A structured document that captures what you're building, why, and how it should work. Essential for complex projects.</p>
                             </details>
                             <details class="glossary-item">
+                                <summary><strong>Project</strong></summary>
+                                <p>In the Claude app, a workspace for one area of work (say, month-end close) with its own files, instructions and memory, so every chat in it starts with that context. Free plans get 5.</p>
+                            </details>
+                            <details class="glossary-item">
+                                <summary><strong>Remote Control</strong></summary>
+                                <p>Steer a Claude Code session running on your computer from your phone or a browser. Start it with <code>/remote-control</code>; your computer must stay on. Paid plans.</p>
+                            </details>
+                            <details class="glossary-item">
                                 <summary><strong>Repository (Repo)</strong></summary>
                                 <p>A project folder tracked by Git. Contains your code and its history.</p>
                             </details>
                             <details class="glossary-item">
+                                <summary><strong>Scheduled task</strong></summary>
+                                <p>A job Claude runs on a timetable (hourly, daily, weekly or on weekdays), such as a Monday sales summary. In the Claude app it runs in the cloud with your computer off, unless it needs a folder on your computer. Paid plans.</p>
+                            </details>
+                            <details class="glossary-item">
                                 <summary><strong>Skill</strong></summary>
-                                <p>A packaged, reusable job — "produce the monthly report", "review a contract" — stored as a folder with a <code>SKILL.md</code> that Claude loads when the task matches. <code>/skills</code> lists yours; ask Claude to turn a workflow you repeat into one.</p>
+                                <p>A packaged, reusable job (produce the monthly report, review a contract) stored as a folder with a <code>SKILL.md</code> that Claude loads when the task matches. In Claude Code, <code>/skills</code> lists yours; skills added in the Claude app work there too. Ask Claude to turn a job you repeat into one.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>SQLite</strong></summary>
@@ -4380,7 +4416,7 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Usage limits (quota)</strong></summary>
-                                <p>Every plan meters how much Claude you can use: a rolling five-hour window plus a weekly cap. Longer conversations, higher effort, bigger models, and helper agents all use more. When you hit the window it tells you when it resets; Sonnet and lower effort stretch it.</p>
+                                <p>Every plan meters how much you can use. Pro and Max have a 5-hour limit and a weekly limit; Ultra has only the weekly one. Long conversations, higher effort, bigger models, helper agents and whole tasks use more. Check yours with <code>/usage</code> in Claude Code or Settings → Usage in the app. If Claude Code hits a limit mid-task, it waits and carries on when the limit resets.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Venv (Virtual Environment)</strong></summary>
