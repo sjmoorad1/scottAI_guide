@@ -2675,12 +2675,12 @@ by product line, with a filter for region.</code></pre>
                     <h2>Level 3: Building Real Apps</h2>
                 </div>
 
-                <p class="section-intro">Move from scripts and analysis to production web applications. These topics introduce new tools, new infrastructure, and new ways of thinking about software.</p>
+                <p class="section-intro">From scripts and analysis to web apps other people use: new tools, cloud hosting, and the habits that keep a live app safe.</p>
 
                 <div class="callout callout-info">
                     <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-info"/></svg>
                     <div class="callout-content">
-                        <strong>You should be comfortable with:</strong> Everything in Level 2 — especially project configuration (CLAUDE.md), working with APIs, and debugging. You should feel confident navigating the terminal, reading errors, and guiding Claude through multi-step tasks.
+                        <strong>You should be comfortable with:</strong> everything in Level 2, especially <a href="#advanced-claude-md" class="inline-link">where Claude remembers things</a>, <a href="#advanced-apis" class="inline-link">APIs and keys</a> and <a href="#advanced-steering" class="inline-link">limits and blocks</a>.
                     </div>
                 </div>
 
@@ -2693,11 +2693,9 @@ by product line, with a filter for region.</code></pre>
                         <span class="topic-sep">·</span>
                         <a href="#level3-deploy">Deploying to the Cloud</a>
                         <span class="topic-sep">·</span>
-                        <a href="#level3-auth">Authentication & Security</a>
+                        <a href="#level3-auth">Authentication &amp; Security</a>
                         <span class="topic-sep">·</span>
-                        <a href="#level3-cicd">CI/CD with GitHub Actions</a>
-                        <span class="topic-sep">·</span>
-                        <a href="#level3-guards">Testing & Mechanical Guards</a>
+                        <a href="#level3-guards">Testing: Three Checks</a>
                         <span class="topic-sep">·</span>
                         <a href="#level3-ui">Modern UI Patterns</a>
                     </div>
@@ -2766,7 +2764,7 @@ routes, services, and templates folders.</code></pre>
                     <div class="callout callout-tip">
                         <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
                         <div class="callout-content">
-                            <strong>Start with a PRD.</strong> Before building, write a <a href="#tab-prd" class="inline-link" onclick="document.querySelector('[data-tab=prd]').click(); return false;">Product Requirements Document</a> that describes what your app should do. The clearer your requirements, the better Claude's first attempt will be.
+                            <strong>Start from a spec.</strong> Before building, have Claude interview you and write SPEC.md (see <a href="#advanced-spec" class="inline-link">Bigger Work: Start from a Spec</a>), then build from it in a fresh conversation. The clearer the spec, the better Claude's first attempt.
                         </div>
                     </div>
                 </div>
@@ -2814,51 +2812,33 @@ handling and retry logic for cold starts. The database uses the
                     </div>
                 </div>
 
-                <!-- Deploying to the Cloud -->
+                <!-- Deploying to the Cloud (one route: GitHub Actions) -->
                 <div class="content-block" id="level3-deploy">
                     <h3>Deploying to the Cloud</h3>
-                    <p><strong>What it is:</strong> Moving your app from <code>localhost</code> (your computer) to a server that's always running and accessible from anywhere. Azure App Service is a managed hosting platform — you upload your code, it runs it.</p>
+                    <p><strong>What it is:</strong> moving your app from your computer (<code>localhost</code>) to a server that's always on. Azure App Service is managed hosting: you hand it your code and it runs it. This guide uses one route, <strong>GitHub Actions</strong>: a GitHub feature that runs your checks and deploys the app each time you push to main (developers call this CI/CD).</p>
 
-                    <p><strong>What you need:</strong></p>
-                    <ul>
-                        <li>An Azure account (free tier available, or ~$13/month for a basic plan)</li>
-                        <li>The Azure CLI installed (<code class="os-text" data-mac="brew install azure-cli" data-windows="winget install Microsoft.AzureCLI">brew install azure-cli</code>)</li>
-                        <li>Your app running locally first — always get it working on your machine before deploying</li>
-                    </ul>
+                    <p><strong>What you need:</strong> an Azure account (a basic Linux plan is about $12 a month), the Azure command-line tool (<code class="os-text" data-mac="brew install azure-cli" data-windows="winget install Microsoft.AzureCLI">brew install azure-cli</code>), and the app working on your computer first.</p>
 
-                    <p><strong>The deployment process:</strong></p>
-                    <ol class="step-list">
-                        <li><strong>Create an App Service</strong> — Azure Portal or <code>az webapp create</code></li>
-                        <li><strong>Set environment variables</strong> — Your .env values go into Azure's App Settings</li>
-                        <li><strong>Create a startup script</strong> — Tells Azure how to run your app (gunicorn for Flask)</li>
-                        <li><strong>Deploy</strong> — Push code via <code>az webapp up</code> or GitHub Actions (see CI/CD below)</li>
-                        <li><strong>Verify</strong> — Check your app at <code>https://your-app.azurewebsites.net</code></li>
-                    </ol>
-
-                    <div class="code-block">
-                        <div class="code-header">
-                            <span class="code-label">startup.sh (Azure runs this on boot)</span>
-                        </div>
-                        <pre><code>#!/bin/bash
-source /home/site/wwwroot/antenv/bin/activate
-gunicorn --bind=0.0.0.0:8000 --timeout 120 --workers 2 "run:app"</code></pre>
-                    </div>
-
+                    <p><strong>Set it up once:</strong></p>
                     <div class="code-block">
                         <div class="code-header">
                             <span class="code-label">Ask Claude</span>
                         </div>
-                        <pre><code>Help me deploy this Flask app to Azure App Service. I have an
-Azure account. Walk me through each step: create the app
-service, configure environment variables, set up the startup
-script, and do the first deploy. Then help me set up GitHub
-Actions so future pushes deploy automatically.</code></pre>
+                        <pre><code>Deploy this Flask app to Azure App Service with GitHub Actions,
+so every push to main deploys it. Walk me through each step:
+create the app service on the same Python version I run
+locally, move my .env values into Azure's App Settings, set the
+startup command, and add a workflow that runs our checks before
+it deploys and only deploys when app files change. Then open
+the live site and show me that it loads.</code></pre>
                     </div>
 
-                    <div class="callout callout-tip">
-                        <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
+                    <p>Claude writes the workflow and startup files; you click through the Azure and GitHub screens it points you to. Once it works, say "Turn these deploy steps into a skill that runs only when I ask," so the next app takes one sentence.</p>
+
+                    <div class="callout callout-warning">
+                        <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
                         <div class="callout-content">
-                            <strong>Pin the Python version.</strong> Azure App Service supports Python 3.12, 3.13 and 3.14. Tell Claude which one you're running locally and have it specify the same runtime explicitly when creating the app service — a mismatch between your machine and Azure is the most common "works locally, fails deployed" cause.
+                            <strong>From here on, a push is a release.</strong> In Auto mode Claude pushes to your own repository without asking, and now each push updates the live app. Ask Claude to add a settings rule so it asks you before any <code>git push</code>. Before you say go: is anyone using the app right now, did the checks pass, and can you undo it?
                         </div>
                     </div>
                 </div>
@@ -2906,351 +2886,48 @@ people in my organization to access it.</code></pre>
                     </div>
                 </div>
 
-                <!-- CI/CD with GitHub Actions -->
-                <div class="content-block" id="level3-cicd">
-                    <h3>CI/CD with GitHub Actions</h3>
-                    <p><strong>What it is:</strong> Continuous Integration / Continuous Deployment. Instead of manually deploying every time you make a change, GitHub Actions watches your repository — when you push code, it automatically builds and deploys to Azure.</p>
-
-                    <p><strong>Why it matters:</strong> Manual deploys are error-prone and slow. CI/CD means you push to GitHub, and minutes later your production app is updated. No SSH, no file transfers, no forgotten steps.</p>
-
-                    <p><strong>How it works:</strong></p>
-                    <ol class="step-list">
-                        <li><strong>You push code</strong> to GitHub (same as Level 1)</li>
-                        <li><strong>GitHub Actions triggers</strong> — reads a workflow YAML file in your repo</li>
-                        <li><strong>Build step</strong> — installs dependencies, runs tests</li>
-                        <li><strong>Deploy step</strong> — pushes the built app to Azure App Service</li>
-                        <li><strong>Your app is live</strong> — usually within 2-3 minutes</li>
-                    </ol>
-
-                    <div class="code-block">
-                        <div class="code-header">
-                            <span class="code-label">.github/workflows/deploy.yml (simplified)</span>
-                        </div>
-                        <pre><code>name: Deploy to Azure
-on:
-  push:
-    branches: [main]
-jobs:
-  build-and-deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.13'
-      - run: pip install -r requirements.txt
-      - run: pytest
-      - uses: azure/webapps-deploy@v3
-        with:
-          app-name: 'your-app-name'
-          publish-profile: ${{ secrets.AZURE_PUBLISH_PROFILE }}</code></pre>
-                    </div>
-
-                    <div class="code-block">
-                        <div class="code-header">
-                            <span class="code-label">Ask Claude</span>
-                        </div>
-                        <pre><code>Set up GitHub Actions to automatically deploy my Flask app to
-Azure App Service when I push to main. The app is called
-[your-app-name]. Walk me through getting the publish profile
-from Azure and adding it as a GitHub secret.</code></pre>
-                    </div>
-
-                    <div class="callout callout-tip">
-                        <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
-                        <div class="callout-content">
-                            <strong>Use path filters.</strong> Add <code>paths: ['app/**', 'requirements.txt', 'run.py']</code> to your workflow trigger so it only deploys when you change actual app code — not documentation or notes.
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Testing & Mechanical Guards -->
+                <!-- Testing: three checks sized to risk -->
                 <div class="content-block" id="level3-guards">
-                    <h3>Testing & Mechanical Guards</h3>
-                    <p><strong>What it is:</strong> The full safety net for an AI-built codebase. Four tiers, cheapest first: <strong>smoke tests</strong> (does anything load?), <strong>functional tests</strong> (do features actually work?), <strong>mechanical guards</strong> (did Claude reintroduce a banned pattern?), and <strong>CI quality gates</strong> (style, types, schema drift, prod-data protection).</p>
+                    <h3>Testing: Three Checks, Sized to Risk</h3>
+                    <p><strong>What it is:</strong> a test is a small script that checks the app and comes back pass or fail. Tests are how Claude proves its work instead of saying it looks fine. Keep the set small: add a test only where a wrong answer would hurt someone.</p>
 
-                    <p><strong>Why it matters:</strong> Reviewers look at the slice they're touching. Tests look at everything, on every push, with no fatigue. Without them, Claude drifts — silent data loss on form edits, broken routes after renames, deprecated APIs creeping back in, SSOT violations multiplying. Each tier catches a different failure mode the others miss.</p>
+                    <table class="info-table">
+                        <thead>
+                            <tr>
+                                <th style="text-align: left;">Check</th>
+                                <th style="text-align: left;">What it catches</th>
+                                <th style="text-align: left;">Ask Claude</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. It starts and every page loads</strong></td>
+                                <td>A change in one place that breaks a page somewhere else</td>
+                                <td>"Add one command that starts the app, opens every page, and fails if any page errors."</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. Money and saved data are right</strong></td>
+                                <td>A wrong total, a fee off by rounding, an edit form that wipes fields it doesn't show</td>
+                                <td>"For every calculation involving money, add a test with figures I've checked by hand. For every form, save a record, read it back and check every field."</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. A rule Claude broke twice</strong></td>
+                                <td>The same mistake coming back, such as a status name typed out instead of taken from the one list</td>
+                                <td>"Turn this rule into an automatic check that runs after every edit and before each commit."</td>
+                            </tr>
+                        </tbody>
+                    </table>
 
-                    <details class="troubleshoot-accordion" open>
-                        <summary><strong>Tier 1: Smoke tests</strong> — the cheapest tests in your suite. <em>Does the thing load at all?</em></summary>
-                        <div class="accordion-content">
-                    <p><strong>What it is:</strong> Each test answers a single yes/no question: did it explode. No business logic, no assertions about correctness.</p>
-                    <ul class="step-list">
-                        <li><strong>Import smoke</strong> — imports every module in the package. Catches syntax errors and broken references after renames.</li>
-                        <li><strong>Route/endpoint smoke</strong> — hits every URL with default inputs, asserts a successful response. Catches schema or rename changes that broke a view.</li>
-                        <li><strong>Page render smoke</strong> — headless launch of each page or screen. No exceptions on default inputs.</li>
-                    </ul>
-                    <div class="code-block">
-                        <div class="code-header">
-                            <span class="code-label">Ask Claude</span>
-                        </div>
-                        <pre><code>Add three smoke-test files under tests/:
-- test_imports.py: walk app/**/*.py, import each module, fail
-  listing any ImportError or SyntaxError.
-- test_routes.py: introspect the Flask app, GET every registered
-  URL rule with safe default args, assert status &lt; 500.
-- test_pages.py: same as routes but follow redirects and assert
-  no uncaught exceptions in the response body.
-Each should fit in ~30 lines.</code></pre>
-                    </div>
-                        </div>
-                    </details>
-
-                    <details class="troubleshoot-accordion">
-                        <summary><strong>Tier 2: Functional tests</strong> — real behavior with real assertions. Where the bugs that hurt customers live.</summary>
-                        <div class="accordion-content">
-                    <ul class="step-list">
-                        <li><strong>Unit tests</strong> — exact-value assertions for business math and pure functions against hand calculations or trusted references.</li>
-                        <li><strong>Integration tests</strong> — wires multiple services together and verifies data flows across boundaries.</li>
-                        <li><strong>Form validation tests</strong> — submits every form, asserts required-field validation produces user-facing errors instead of server crashes.</li>
-                        <li><strong>Data round-trip tests</strong> — submits a form, reads the record back, asserts every field persisted. The single best defense against silent data-loss bugs on edit.</li>
-                        <li><strong>Data lifecycle tests</strong> — walks create → update → state transitions → delete, asserts audit log and cascade behavior.</li>
-                        <li><strong>Browser / UI interaction tests</strong> (Playwright or Selenium) — real browser clicks actual buttons, fills actual forms, verifies modals open and grids populate. The "did the feature really work" gate.</li>
-                        <li><strong>Edge case tests</strong> — empty inputs, nulls, single-row datasets, boundary values, zero/negative cases.</li>
-                        <li><strong>Regression tests</strong> — pinned 1:1 to past production incidents. Each one prevents a known bug from coming back.</li>
-                        <li><strong>Tiered priority (P0/P1/P2)</strong> — group tests by blast radius. P0 = money/safety-critical, hard-fails the build on any regression. P1/P2 can warn without blocking.</li>
-                    </ul>
-                    <div class="callout callout-tip">
-                        <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
-                        <div class="callout-content">
-                            <strong>Data round-trip first.</strong> If you only add one functional test, make it round-trip. Submit the edit form, read the row back, assert every column matches. Catches the most common AI bug: edit handlers that null out fields not shown in the form.
-                        </div>
-                    </div>
-                    <div class="code-block">
-                        <div class="code-header">
-                            <span class="code-label">Ask Claude</span>
-                        </div>
-                        <pre><code>Build a functional test suite under tests/functional/:
-- For each business-math function in app/services/, add a unit
-  test with hand-calculated expected values.
-- For each form route, add (a) a validation test that posts
-  empty/invalid data and asserts a 4xx + error message, and
-  (b) a round-trip test that posts valid data, reads the row
-  back, asserts every DB column matches the submitted value.
-- For each multi-step workflow, add a data-lifecycle test:
-  create → update → status transitions → delete, asserting
-  audit log entries and cascade behavior at each step.
-Mark money-critical or auth-critical tests @pytest.mark.p0
-so CI can hard-fail on those even if others are skipped.</code></pre>
-                    </div>
-                        </div>
-                    </details>
-
-                    <details class="troubleshoot-accordion">
-                        <summary><strong>Tier 3: Mechanical guards</strong> — codebase-wide scans that fail when Claude reintroduces a banned pattern (SSOT, security, framework conventions).</summary>
-                        <div class="accordion-content">
-                    <p><strong>What it is:</strong> Pytest tests that scan your entire codebase and fail when Claude reintroduces a banned pattern. The discipline lives in the test, not in anyone's memory.</p>
-
-                    <p><strong>Why this tier exists:</strong> Over many sessions, Claude drifts on three categories of rules: <strong>SSOT/DRY</strong> (use the constant, not the string), <strong>security</strong> (no <code>|safe</code>, no f-string SQL), and <strong>framework conventions</strong> (use the current API, not the deprecated one). Each refactor finds violations the last one missed, because reviewers look at the slice they're touching. The fix: turn each rule into a test that reads every file on every push.</p>
-
-                    <p><strong>What to guard:</strong> the categories below come from a real production app's guard suite. Adapt to your own domain.</p>
-
-                    <p style="margin-top: 12px;"><strong>SSOT &amp; DRY</strong> — one canonical home for each value:</p>
-                    <ul class="step-list">
-                        <li><strong>Status / enum literals</strong> — e.g. <code>"outstanding"</code>, <code>"won"</code>, <code>"lost"</code> must come from a constants module</li>
-                        <li><strong>Master data names</strong> — regions, customer tiers, product lines, location names</li>
-                        <li><strong>Magic numbers</strong> — unit costs, capacity limits, thresholds that have a named home</li>
-                        <li><strong>Design tokens</strong> — hex colors and fonts living anywhere but <code>base.html</code> (must use CSS variables)</li>
-                        <li><strong>Hardcoded dropdown options</strong> — <code>&lt;option value="foo"&gt;</code> outside a <code>{% for %}</code> loop</li>
-                        <li><strong>Inline reproductions of a key calc</strong> — anyone re-deriving the SSOT margin or fee function by hand</li>
-                    </ul>
-
-                    <p style="margin-top: 12px;"><strong>Security</strong> — known dangerous patterns:</p>
-                    <ul class="step-list">
-                        <li><strong>Jinja <code>|safe</code> filter</strong> — XSS risk; use <code>|tojson</code> when injecting data into JavaScript</li>
-                        <li><strong>f-string SQL with user input</strong> — SQL injection; must use parameterized queries</li>
-                    </ul>
-
-                    <p style="margin-top: 12px;"><strong>Framework conventions &amp; resource hygiene</strong> — current API, no leaks:</p>
-                    <ul class="step-list">
-                        <li><strong>Deprecated library APIs</strong> — e.g. <code>new agGrid.Grid()</code> (pre-v32) must be <code>agGrid.createGrid()</code></li>
-                        <li><strong>Multiple DB connections per route</strong> — forces "open once, pass the conn, close in <code>finally</code>"</li>
-                        <li><strong>Vanilla DOM toggles</strong> — <code>element.style.display = '...'</code> in an Alpine app; should use <code>x-show</code> + <code>x-transition</code></li>
-                    </ul>
-
-                    <p style="margin-top: 12px;"><strong>The pattern:</strong> for each guard, one pytest test that walks every <code>.py</code> (or <code>.html</code>, or <code>.js</code>) file, skips the canonical source, and fails listing every offender as <code>file:line offending-value</code>. Same AST mechanism across all three buckets — only the forbidden set and the node type change (string constants for literals, attribute calls for deprecated APIs, assignments for DOM toggles).</p>
-
-                    <div class="code-block">
-                        <div class="code-header">
-                            <span class="code-label">tests/test_ssot_guards.py (status literals example)</span>
-                        </div>
-                        <pre><code>import ast, pathlib, pytest
-
-FORBIDDEN = {"outstanding", "won", "lost"}
-ALLOWLIST = {
-    # path -> reason it's exempt
-    "app/constants.py": "canonical source",
-    "tests/test_ssot_guards.py": "declares the forbidden set",
-}
-
-def test_no_hardcoded_status_literals():
-    offenders = []
-    for path in pathlib.Path("app").rglob("*.py"):
-        rel = str(path)
-        if rel in ALLOWLIST:
-            continue
-        tree = ast.parse(path.read_text())
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Constant) and node.value in FORBIDDEN:
-                offenders.append(f"{rel}:{node.lineno} {node.value!r}")
-    if offenders:
-        pytest.fail("Hardcoded status literals:\n" + "\n".join(offenders))</code></pre>
-                    </div>
-
-                    <p><strong>Workflow:</strong></p>
-                    <ol class="step-list">
-                        <li><strong>Write the test</strong> with the forbidden set plus an allowlist for legitimate exceptions</li>
-                        <li><strong>Run it</strong> — it fails, listing every existing violation</li>
-                        <li><strong>Fix each violation</strong> by routing through the canonical constant</li>
-                        <li><strong>Re-run</strong> — passes. Commit. Any future violation now fails CI immediately.</li>
-                    </ol>
-
-                    <div class="code-block">
-                        <div class="code-header">
-                            <span class="code-label">Ask Claude</span>
-                        </div>
-                        <pre><code>Build a mechanical guard suite at tests/test_guards.py. For each
-rule below, write one pytest test that walks the relevant files,
-parses to AST (or regex for templates), skips a small allowlist,
-and fails listing offenders as file:line offending-value.
-
-SSOT guards (scan app/**/*.py):
-- Status literals: {"outstanding", "won", "lost"}
-- Region names: {"north", "south", "east", "west"}
-- Magic numbers: {0.15, 180}  # with named homes in constants
-- [add your own SSOT-critical sets]
-
-Security guards:
-- No |safe in app/templates/**/*.html (except allowlist)
-- No f-string SQL where the interpolated expression touches
-  request/form/args/json/values
-
-Framework guards:
-- No `new agGrid.Grid(` in templates or app/static/*.js
-- No function in app/routes/*.py that calls get_db() more than once
-- No `.style.display =` assignment in templates or app/static/*.js
-  (except base.html)
-
-Then run the suite, list every violation, and fix them by routing
-each through the canonical pattern.</code></pre>
-                    </div>
+                    <p>Have the GitHub Actions workflow run all three before it deploys, so a failing check stops the release. When a test fails, fix it that day, or delete it if a deliberate change made it wrong. Never just switch it off.</p>
 
                     <div class="callout callout-tip">
                         <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
                         <div class="callout-content">
-                            <strong>Pair with the CI step above.</strong> The <code>pytest</code> step in your GitHub Actions workflow runs these guards on every push — any reintroduced violation fails the build and blocks the deploy, without anyone having to remember the rule.
-                        </div>
-                    </div>
-                        </div>
-                    </details>
-
-                    <details class="troubleshoot-accordion">
-                        <summary><strong>Tier 4: CI quality gates</strong> — checks bolted onto your GitHub Actions workflow: style, types, secrets, schema drift, env protection.</summary>
-                        <div class="accordion-content">
-                    <p><strong>What it is:</strong> Extra checks that don't execute your code — they inspect it, the schema, or the environment.</p>
-                    <ul class="step-list">
-                        <li><strong>Style/format gates</strong> — code formatter and linter run in check-mode (e.g. <code>black --check</code>, <code>ruff check</code>). Blocks unformatted or non-compliant code from landing.</li>
-                        <li><strong>Type checks</strong> — static type analysis (<code>mypy</code>, <code>pyright</code>, TypeScript <code>tsc</code>) catches type mismatches before runtime.</li>
-                        <li><strong>Security scans</strong> — automated checks for secrets in code, SQL injection patterns, and vulnerable dependencies (<code>pip-audit</code>, <code>gitleaks</code>, GitHub's Dependabot).</li>
-                        <li><strong>Schema drift tests</strong> — diff the live database schema against a committed snapshot. Forces intentional snapshot updates with each migration.</li>
-                        <li><strong>Resource lifecycle tests</strong> — AST-walk code to verify every resource open (DB connection, file handle) is paired with a close in a <code>finally</code> block or context manager.</li>
-                        <li><strong>Environment guard tests</strong> — refuse to run the test suite against production. Hard gate against prod data corruption.</li>
-                        <li><strong>Test quality meta-test</strong> — fail on tests with zero asserts or trivially-true assertions. Prevents tests that can't fail.</li>
-                    </ul>
-                    <div class="code-block">
-                        <div class="code-header">
-                            <span class="code-label">.github/workflows/deploy.yml (add these steps before pytest)</span>
-                        </div>
-                        <pre><code>      - run: pip install black ruff mypy pip-audit
-      - run: black --check .
-      - run: ruff check .
-      - run: mypy app/
-      - run: pip-audit
-      - run: pytest        # smoke + functional + guards + meta</code></pre>
-                    </div>
-                    <div class="code-block">
-                        <div class="code-header">
-                            <span class="code-label">Ask Claude</span>
-                        </div>
-                        <pre><code>Wire these CI gates into .github/workflows/deploy.yml so they
-run before pytest and block deploy on failure:
-- black --check and ruff check (style/format)
-- mypy on app/ (type checks)
-- pip-audit (vulnerable dependencies)
-- gitleaks scan (committed secrets)
-Then add these pytest tests under tests/quality/:
-- test_schema_drift.py: dump live DB schema, diff against a
-  committed snapshot file, fail if they differ.
-- test_resource_lifecycle.py: AST-walk app/, find every
-  connect/open call, fail if the enclosing function doesn't
-  also contain a close/__exit__ in a finally or context manager.
-- test_env_guard.py: assert os.environ["ENV"] != "production"
-  at session start; fail the whole suite immediately if it is.
-- test_meta_quality.py: AST-walk tests/, fail on test functions
-  with zero assert statements or only `assert True`-style bodies.</code></pre>
-                    </div>
-                        </div>
-                    </details>
-
-                    <details class="troubleshoot-accordion">
-                        <summary><strong>Tier 5: Git hooks</strong> — checks that run on your machine at commit time, before code even reaches CI.</summary>
-                        <div class="accordion-content">
-                    <p><strong>What it is:</strong> Small shell scripts in <code>.git/hooks/</code> that run automatically on git events. Two are worth wiring up: <code>pre-commit</code> (runs before the commit lands) and <code>commit-msg</code> (validates the commit message).</p>
-
-                    <p><strong>Why this tier exists:</strong> CI catches mistakes after you've pushed. Git hooks catch them before the commit even lands — cycle time is seconds instead of minutes and the broken commit never enters history. They also enforce process rules CI can't, like "every commit must reference the plan item it's working on."</p>
-
-                    <p><strong>Two hooks to start with:</strong></p>
-                    <ul class="step-list">
-                        <li><strong><code>pre-commit</code> — diff-only audit.</strong> Grep the staged diff (not the whole codebase) for the patterns you most want to keep out of new code: inline styles, hardcoded magic numbers, f-string SQL, deprecated APIs. Fast (under a second) and only flags what you're actually adding.</li>
-                        <li><strong><code>commit-msg</code> — plan-item reference.</strong> Reject any commit message that doesn't reference a plan item (e.g. <code>Closes #42</code>) or explicitly opt out (e.g. <code>No-plan: small typo fix</code>). Forces every change to either be on-plan or to declare itself as off-plan.</li>
-                    </ul>
-
-                    <div class="code-block">
-                        <div class="code-header">
-                            <span class="code-label">scripts/hooks/pre-commit (excerpt)</span>
-                        </div>
-                        <pre><code>#!/bin/bash
-# Block inline styles and f-string SQL in newly added lines only.
-diff=$(git diff --cached --unified=0 -- '*.py' '*.html')
-if echo "$diff" | grep -E '^\+.*style="' &gt; /dev/null; then
-  echo "Inline style added — use a CSS class."; exit 1
-fi
-if echo "$diff" | grep -E "^\+.*f['\"].*SELECT.*\{" &gt; /dev/null; then
-  echo "f-string SQL added — use a parameterized query."; exit 1
-fi</code></pre>
-                    </div>
-
-                    <div class="callout callout-tip">
-                        <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
-                        <div class="callout-content">
-                            <strong>Keep hooks in version control.</strong> The <code>.git/hooks/</code> folder isn't tracked. Put the real source under <code>scripts/hooks/</code>, then add a one-line <code>scripts/install_hooks.sh</code> that symlinks them in. A fresh clone runs that once and the protections are restored.
+                            <strong>Turn a rule Claude breaks twice into an automatic check.</strong> A sentence in CLAUDE.md is guidance; a check runs every time. Running it after every edit is a hook (see <a href="#advanced-steering" class="inline-link">Steering, Limits and Blocks</a>), and running it before each commit keeps the mistake off GitHub.
                         </div>
                     </div>
 
-                    <div class="code-block">
-                        <div class="code-header">
-                            <span class="code-label">Ask Claude</span>
-                        </div>
-                        <pre><code>Set up two git hooks under scripts/hooks/ plus an
-install script:
-
-1. pre-commit — grep the staged diff (git diff --cached) for:
-   - inline style="..." in .html files
-   - f-string SQL where the interpolated expression touches
-     request/form/args
-   - any pattern from our SSOT guards (status literals,
-     region names, magic numbers)
-   Fail the commit listing offenders as file:line.
-
-2. commit-msg — reject the commit unless the message contains
-   either a plan-item reference (e.g. "Closes #") OR an explicit
-   opt-out line (e.g. "No-plan: ...").
-
-3. scripts/install_hooks.sh — symlinks scripts/hooks/* into
-   .git/hooks/ so a fresh clone restores them with one command.</code></pre>
-                    </div>
-                        </div>
-                    </details>
+                    <p><strong>Before people rely on it,</strong> get a review from a reviewer that didn't build it. Type <code>/code-review</code>. For a full pre-launch review, download the <a href="templates/skills/app-review/SKILL.md" download class="inline-link">app-review skill</a>, save it in your project as <code>.claude/skills/app-review/SKILL.md</code>, then type <code>/app-review</code>.</p>
                 </div>
 
                 <!-- Modern UI Patterns -->
@@ -3309,8 +2986,7 @@ base.html with:
                 <div class="content-block" id="level3-complete">
                     <div class="graduation-block" style="background: linear-gradient(135deg, #059669, #047857);">
                         <h3>You've Reached the Summit</h3>
-                        <p>You now have the knowledge to build production web applications — from local development through cloud deployment with authentication and CI/CD. The same foundation behind real apps managing thousands of records and serving live users.</p>
-                        <p>Keep building. Keep iterating. And when you get stuck, check the <a href="#reference" style="color: white; text-decoration: underline;">Reference</a> section or reach out.</p>
+                        <p>You can now take an app from your computer to a tested, secure cloud deployment. Keep building, and when you get stuck, check the <a href="#reference" style="color: white; text-decoration: underline;">Reference</a> section or reach out.</p>
                         <p style="margin-top: 12px;"><a href="mailto:scott@ascendnxt.com" class="btn-primary" style="text-decoration: none;">Questions? scott@ascendnxt.com</a></p>
                     </div>
                 </div>
