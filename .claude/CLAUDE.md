@@ -1,12 +1,13 @@
 # Agentic AI Setup Guide
 
 ## What This Is
-HTML tutorial for AscendNxt clients to set up Claude CLI. Pure HTML/CSS/JS, hosted on GitHub Pages.
+HTML tutorial for AscendNxt clients: the Claude desktop app, and setting up Claude Code. Pure HTML/CSS/JS, hosted on GitHub Pages from a public repo (no client names, figures or audit files in it).
 
 ## Key Facts
 - **Icons**: Flat filled SVGs with `fill="currentColor"` (not stroke style)
 - **Themes**: Light (blue logo, moon icon) / Dark (white logo, sun icon)
-- **Password**: `Time2ElevateMyAIGame#1` (stored in localStorage)
+- **Password gate**: `CORRECT_PASSWORD` in script.js. It is public in the page source, so it slows visitors down; it protects nothing.
+- **Section links**: after changing sections, steps, topics or tabs, run `../venv/bin/python tools/section_links.py` to regenerate SECTION_LINKS.md.
 - **CSS gotcha**: Don't layer conflicting `display` rules - be explicit per theme
 
 ## IMPORTANT: Changelog Rule
