@@ -44,7 +44,7 @@
         <div class="container">
             <h1>Agentic AI Setup Guide</h1>
             <p class="hero-tagline">"What used to take a team now takes a prompt."</p>
-            <p class="hero-subtitle">Learn how to set up Claude CLI to automate your processes, build full-blown software solutions, and build a dedicated AI workforce.</p>
+            <p class="hero-subtitle">Put Claude to work on your files and business apps with the desktop app, or set up Claude Code to automate processes and build real software.</p>
 
             <!-- OS Selector -->
             <div class="os-selector">
@@ -65,6 +65,25 @@
                 </div>
             </div>
 
+            <!-- Entry doors: one per reader -->
+            <div class="entry-doors">
+                <span class="os-label">I want to:</span>
+                <div class="entry-door-row">
+                    <a href="#desktop" class="entry-door">
+                        <span class="entry-door-title">Use Claude on my files</span>
+                        <span class="entry-door-sub">Desktop app, no terminal</span>
+                    </a>
+                    <a href="#phase1" class="entry-door">
+                        <span class="entry-door-title">Set up Claude Code</span>
+                        <span class="entry-door-sub">Level 1: Phases 1 to 5</span>
+                    </a>
+                    <div class="entry-door">
+                        <span class="entry-door-title">Look something up</span>
+                        <span class="entry-door-sub"><a href="#advanced">Level 2 topics</a> · <a href="#reference">Reference</a></span>
+                    </div>
+                </div>
+            </div>
+
             <!-- Progress Bar -->
             <div class="progress-container">
                 <div class="progress-bar">
@@ -72,7 +91,7 @@
                 </div>
                 <div class="progress-text">
                     <span id="progressPercent">0 steps</span>
-                    <span class="progress-time">~90 min total</span>
+                    <span class="progress-time">Claude Code setup: ~90 min</span>
                 </div>
             </div>
         </div>
@@ -83,12 +102,17 @@
         <div class="container">
             <ul class="nav-list">
                 <li><a href="#overview" class="nav-link active">Overview<span class="nav-subtitle">&nbsp;</span></a></li>
-                <li><a href="#phase1" class="nav-link">Phase 1<span class="nav-subtitle">Installs</span></a></li>
-                <li><a href="#phase2" class="nav-link">Phase 2<span class="nav-subtitle">Claude CLI</span></a></li>
-                <li><a href="#phase3" class="nav-link">Phase 3<span class="nav-subtitle">Project Setup</span></a></li>
-                <li><a href="#phase4" class="nav-link">Phase 4<span class="nav-subtitle">GitHub</span></a></li>
-                <li><a href="#workflow" class="nav-link">Phase 5<span class="nav-subtitle">Ready</span></a></li>
-                <li class="nav-divider" aria-hidden="true"></li>
+                <li><a href="#desktop" class="nav-link">Desktop App<span class="nav-subtitle">No terminal</span></a></li>
+                <li class="nav-group" role="group" aria-label="Level 1: Claude Code setup">
+                    <span class="nav-group-label">Level 1</span>
+                    <ul class="nav-group-list">
+                        <li><a href="#phase1" class="nav-link">Phase 1<span class="nav-subtitle">Installs</span></a></li>
+                        <li><a href="#phase2" class="nav-link">Phase 2<span class="nav-subtitle">Claude Code</span></a></li>
+                        <li><a href="#phase3" class="nav-link">Phase 3<span class="nav-subtitle">Project Setup</span></a></li>
+                        <li><a href="#phase4" class="nav-link">Phase 4<span class="nav-subtitle">GitHub</span></a></li>
+                        <li><a href="#workflow" class="nav-link">Phase 5<span class="nav-subtitle">Ready</span></a></li>
+                    </ul>
+                </li>
                 <li><a href="#advanced" class="nav-link">Level 2<span class="nav-subtitle">Skills</span></a></li>
                 <li><a href="#level3" class="nav-link">Level 3<span class="nav-subtitle">Apps</span></a></li>
                 <li><a href="#reference" class="nav-link">Reference<span class="nav-subtitle">&nbsp;</span></a></li>
@@ -109,113 +133,55 @@
 
                 <div class="content-block">
                     <h3>What is Agentic AI?</h3>
-                    <p>You've probably used <strong>generative AI</strong> like ChatGPT, Grok, or Claude on the web—you ask a question, it gives an answer. That's powerful, but it's just conversation. You still have to take the answer and do something with it yourself.</p>
-                    <p><strong>"Agentic AI"</strong> is different. It can take actions on your behalf—reading files, writing code, running programs, and completing multi-step tasks autonomously. Instead of just answering questions, Claude CLI can actually <em>do</em> things: analyze your data, build tools, automate workflows, and more.</p>
-                    <p>You describe what you want in plain English. Claude figures out the steps, writes any necessary code, runs it, and delivers results. You guide the process with feedback, but Claude handles the technical details.</p>
-
-                    <div class="callout callout-tip">
-                        <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
-                        <div class="callout-content">
-                            <strong>No coding experience required.</strong> You'll learn to describe tasks clearly and review results—Claude handles the programming.
-                        </div>
-                    </div>
-
-                    <div class="callout callout-warning">
-                        <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
-                        <div class="callout-content">
-                            <strong>You'll need admin rights</strong> on your computer to install the required software. If you're on a company laptop with restricted permissions, check with IT first.
-                        </div>
-                    </div>
+                    <p>Chat AI answers a question and leaves the work to you. <strong>Agentic AI</strong> does the work: Claude reads your files, plans the steps, carries them out, checks the result and hands back a finished spreadsheet, report or tool. You describe the outcome in plain English and review what comes back. No coding experience needed.</p>
                 </div>
 
-                <div class="content-block">
-                    <h3>Claude's Tools — Which One Is Right?</h3>
-                    <p>Claude comes in several forms. They're not all the same. Here's what matters:</p>
-
-                    <p style="margin-bottom: var(--space-xs);"><strong>Claude Code — Same Engine, Different Interfaces</strong></p>
-                    <p style="font-size: 0.9375rem; color: var(--text-secondary); margin-bottom: var(--space-sm);">These all run Claude Code — the agentic AI that reads your files, writes code, runs commands, and deploys apps. Pick the interface that fits how you work:</p>
-                    <table class="info-table" style="margin: 0 0 16px 0;">
-                        <thead>
-                            <tr>
-                                <th style="text-align: left;">Interface</th>
-                                <th style="text-align: left;">Best For</th>
-                                <th style="text-align: left;">Runs On</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>CLI (Terminal)</strong></td>
-                                <td>Full development — fastest for coding, testing, deploying</td>
-                                <td>Your machine</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Desktop App</strong></td>
-                                <td>Three tabs — Chat, Cowork (Claude works on your files and apps, no terminal), Code (the CLI engine with a visual interface: diffs, previews, parallel sessions)</td>
-                                <td>Your machine</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Web</strong></td>
-                                <td>Delegate tasks from any browser — runs in the cloud while you're away (research preview)</td>
-                                <td>Cloud (clones your GitHub repo)</td>
-                            </tr>
-                        </tbody>
-                    </table>
-
-                    <div class="callout callout-info">
+                <div class="content-block" id="two-ways">
+                    <h3>Two Ways to Use Claude</h3>
+                    <div class="callout callout-important">
                         <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-info"/></svg>
                         <div class="callout-content">
-                            <strong>Which should you start with?</strong> This guide sets up the <em>CLI</em>: it's the ceiling — everything here (scripting, deployment, remote access, automation) lives in the CLI first. If you never touch code and just want Claude working on your spreadsheets and documents, the Desktop app's <em>Cowork</em> tab is a gentler front door, and you can graduate to the CLI later. It isn't either/or: both run the same engine and share your settings, rules, and connections. Once the CLI is set up, type <code>/desktop</code> in any session to continue it in the Desktop app.
+                            <strong>The rule</strong>
+                            If what you want at the end is a document, spreadsheet, deck, answer or a report that repeats, use the <a href="#desktop">Claude desktop app</a>. If what you want is software (a script you will rerun, a web app, a database, anything other people log into or that lives in GitHub), use <a href="#phase1">Claude Code</a>, in a terminal or in the desktop app's Code tab.
                         </div>
                     </div>
 
-                    <p style="margin-bottom: var(--space-xs);"><strong>Other Claude Tools</strong></p>
-                    <p style="font-size: 0.9375rem; color: var(--text-secondary); margin-bottom: var(--space-sm);">These are useful companions, but they can't build or deploy apps:</p>
-                    <table class="info-table" style="margin: 0 0 16px 0;">
+                    <ul>
+                        <li>Pulls from Drive, Outlook, Slack or QuickBooks? The app, with connectors. No code needed.</li>
+                        <li>The same report every Monday? A scheduled task in the app. A tool five buyers use every day? Claude Code.</li>
+                        <li>Needs testing, version history or a deploy? Claude Code.</li>
+                        <li>Already in Claude Code and want to see changes side by side? Type <code>/desktop</code> to move the session into the app's Code tab.</li>
+                    </ul>
+                    <p><em>Example:</em> month-end variance commentary for 40 cost centers, from the trial balance and last month's memo, is an app task (one folder in, one Excel file out). The trading platform under <em>Where This Goes</em> is a Claude Code build.</p>
+                    <p>Claude also runs in your browser (claude.ai), on your phone, and inside Excel, PowerPoint, Word and Outlook (Claude for Microsoft 365, paid plans). Your chats, projects and memory follow your account everywhere.</p>
+                </div>
+
+                <div class="recommend-block" id="before-you-start">
+                    <h4>Before You Start</h4>
+                    <table class="info-table">
                         <tbody>
                             <tr>
-                                <td><strong>Claude.ai (Chat)</strong></td>
-                                <td>Quick questions, brainstorming, writing — no access to your files</td>
+                                <td>Admin rights</td>
+                                <td>Installing the apps in this guide needs admin rights. On a company laptop with restricted permissions, check with IT first.</td>
                             </tr>
                             <tr>
-                                <td><strong>Claude for Excel</strong></td>
-                                <td>Spreadsheet analysis and formulas without leaving Excel (beta)</td>
+                                <td>Which plan</td>
+                                <td><strong>Pro</strong> ($20 a month, $17 billed yearly) is the place to start. It adds whole tasks, scheduled tasks, Research, Claude in Chrome and Claude Code to what <strong>Free</strong> has (chat, file creation, connectors, 5 projects). <strong>Max</strong> ($100): 5x Pro's usage. <strong>Ultra</strong> ($200): 10x Pro's weekly usage, with no 5-hour limit for verified accounts. On a company Team or Enterprise plan, your admin decides which features you get.</td>
+                            </tr>
+                            <tr>
+                                <td>Company data</td>
+                                <td>
+                                    <ul>
+                                        <li>On Free, Pro, Max and Ultra, the setting <em>Help improve our AI models</em> decides whether your chats and Claude Code sessions train future models (and can be kept, de-identified, for up to 5 years). Decide before company data goes in: <a href="https://claude.ai/settings/data-privacy-controls" target="_blank">Settings → Privacy</a>. Team and Enterprise plans don't train on your content by default.</li>
+                                        <li>Never used for training: incognito chats, and content Claude reads through connectors (Drive, Gmail) unless it's copied into the chat.</li>
+                                        <li>Saved with the chat: screenshots Claude takes of your screen or a browser.</li>
+                                        <li>Public on personal plans: a shared chat link. Anyone with the link can read it.</li>
+                                        <li>Keep work and personal use on separate accounts.</li>
+                                    </ul>
+                                </td>
                             </tr>
                         </tbody>
                     </table>
-
-                    <div class="recommend-block">
-                        <h4>What This Guide Sets Up</h4>
-                        <p style="font-size: 0.9375rem; color: var(--text-secondary);">Phases 1–5 install the foundation you need to build real projects:</p>
-                        <table class="info-table">
-                            <tbody>
-                                <tr>
-                                    <td><strong>Claude Code CLI</strong></td>
-                                    <td>Your primary workspace — full terminal access for building, testing, and deploying</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>VS Code</strong></td>
-                                    <td>Your editor — where you see and manage the files Claude creates</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>GitHub</strong></td>
-                                    <td>Your safety net — version control so nothing is ever lost</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <p class="recommend-label">As you advance (Level 2+)</p>
-                        <table class="info-table">
-                            <tbody>
-                                <tr>
-                                    <td><strong>Desktop App</strong></td>
-                                    <td>Visual diffs, background tasks, and <a href="#advanced-remote" class="inline-link">remote access from your phone</a></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Channels</strong></td>
-                                    <td><a href="#advanced-remote" class="inline-link">Chat with your Claude session</a> via Telegram, Discord, or iMessage from anywhere</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
                 </div>
 
                 <div class="content-block">
@@ -227,6 +193,7 @@
                                 <h4>Data Analysis</h4>
                             </div>
                             <p>Read Excel/CSV files, identify trends, segment data, and generate actionable insights</p>
+                            <a href="#desktop" class="desktop-tag">Works in the desktop app</a>
                             <button class="expand-btn" data-expand="example-analysis">See example →</button>
                             <div class="expand-content" id="example-analysis">
                                 <div class="example-prompt">"Read this customer sales history by product. Study the data thoroughly, then act as a product and data analyst to identify sales trends by customer, segment, and product. Develop a prioritized action plan to address declines. Generate results in separate tabs with both qualitative insights and quantitative analysis."</div>
@@ -238,6 +205,7 @@
                                 <h4>Automation</h4>
                             </div>
                             <p>Batch process files, transform data between formats, schedule recurring tasks</p>
+                            <a href="#desktop" class="desktop-tag">Works in the desktop app</a>
                             <button class="expand-btn" data-expand="example-automation">See example →</button>
                             <div class="expand-content" id="example-automation">
                                 <div class="example-prompt">"I have 50 invoice PDFs in this folder. Extract the vendor name, invoice number, date, and total from each one. Create an Excel summary with all invoices sorted by date, and flag any duplicates."</div>
@@ -249,6 +217,7 @@
                                 <h4>Document Processing</h4>
                             </div>
                             <p>Parse contracts, extract key terms, compare versions, generate summaries</p>
+                            <a href="#desktop" class="desktop-tag">Works in the desktop app</a>
                             <button class="expand-btn" data-expand="example-docs">See example →</button>
                             <div class="expand-content" id="example-docs">
                                 <div class="example-prompt">"I have three vendor contracts in this folder. Create a comparison matrix showing: pricing terms, SLA commitments, termination clauses, and liability limits. Highlight any unusual or concerning terms and recommend which vendor offers the best overall value."</div>
@@ -271,9 +240,10 @@
                                 <h4>Research & Review</h4>
                             </div>
                             <p>Analyze documents, research alternatives, provide recommendations with evidence</p>
+                            <a href="#desktop" class="desktop-tag">Works in the desktop app</a>
                             <button class="expand-btn" data-expand="example-research">See example →</button>
                             <div class="expand-content" id="example-research">
-                                <div class="example-prompt">"Review this vendor agreement and service charges. Research the web and discussion boards to find how others have negotiated these terms more favorably. Provide real examples and commentary we can use to redline the agreement. Be thorough versus fast."</div>
+                                <div class="example-prompt">"Review this vendor agreement and service charges. Research the web and discussion boards to find how others have negotiated these terms more favorably. Provide real examples and commentary we can use to redline the agreement. Cite every source."</div>
                             </div>
                         </div>
                         <div class="capability-card">
@@ -284,7 +254,7 @@
                             <p>Debug issues, troubleshoot processes, find root causes and solutions</p>
                             <button class="expand-btn" data-expand="example-debug">See example →</button>
                             <div class="expand-content" id="example-debug">
-                                <div class="example-prompt">"My monthly report script stopped working after IT updated our systems. Here's the error I'm getting. Figure out what changed, fix it, and make sure it won't break again. Test it thoroughly before telling me it's done."</div>
+                                <div class="example-prompt">"My monthly report script stopped working after IT updated our systems. Here's the error I'm getting. Figure out what changed, fix it, and make sure it won't break again. Show me it running on last month's data before you say it's done."</div>
                             </div>
                         </div>
                     </div>
@@ -292,7 +262,7 @@
 
                 <div class="content-block">
                     <h3>Where This Goes</h3>
-                    <p>The setup you're about to do is the same foundation used to build real, production applications. Here's what people build after graduating through the levels of this guide:</p>
+                    <p>The Claude Code setup in Level 1 is the same foundation behind production apps like these:</p>
 
                     <div class="showcase-grid">
                         <div class="showcase-card">
@@ -327,7 +297,7 @@
                     <div class="callout callout-tip">
                         <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
                         <div class="callout-content">
-                            <strong>None of these required prior coding experience.</strong> Every one was built by describing requirements in plain English and guiding Claude through the process. Level 1 gets you started. <a href="#advanced" class="inline-link">Level 2</a> sharpens your skills. <a href="#level3" class="inline-link">Level 3</a> teaches you to build apps like these.
+                            <strong>None of these needed prior coding experience.</strong> Each was built by describing requirements in plain English. <a href="#advanced" class="inline-link">Level 2</a> sharpens your skills; <a href="#level3" class="inline-link">Level 3</a> teaches you to build apps like these.
                         </div>
                     </div>
                 </div>
@@ -364,6 +334,7 @@
 
                 <div class="content-block">
                     <h3>The Four Components You'll Set Up</h3>
+                    <p>These are for Claude Code (Level 1). The desktop app needs none of them.</p>
                     <div class="component-list">
                         <div class="component-item">
                             <div class="component-icon">
@@ -371,7 +342,7 @@
                             </div>
                             <div class="component-info">
                                 <h4>VS Code</h4>
-                                <p><strong>Your workspace.</strong> A free editor that shows your files on the left, content in the middle, and has a built-in Terminal where you'll interact with Claude.</p>
+                                <p><strong>Your workspace.</strong> A free editor: your files on the left, and a built-in terminal where you work with Claude.</p>
                             </div>
                         </div>
                         <div class="component-item">
@@ -380,7 +351,7 @@
                             </div>
                             <div class="component-info">
                                 <h4>Python</h4>
-                                <p><strong>The engine.</strong> A programming language that Claude uses to build solutions. You don't need to learn it—Claude writes it—but it needs to be installed.</p>
+                                <p><strong>The engine.</strong> The programming language Claude writes most solutions in. You never need to learn it.</p>
                             </div>
                         </div>
                         <div class="component-item">
@@ -388,8 +359,8 @@
                                 <img src="images/claude-icon.svg" alt="Claude" class="component-logo invert-dark">
                             </div>
                             <div class="component-info">
-                                <h4>Claude CLI</h4>
-                                <p><strong>Your AI partner.</strong> The command-line interface for Claude. You describe what you want, Claude reads your files, writes code, runs it, and delivers results. One installer, updates itself.</p>
+                                <h4>Claude Code</h4>
+                                <p><strong>Your AI partner.</strong> Claude in your terminal. You describe what you want; Claude reads your files, writes code, runs it and delivers results. One installer, updates itself.</p>
                             </div>
                         </div>
                         <div class="component-item">
@@ -402,6 +373,265 @@
                             </div>
                         </div>
                     </div>
+                </div>
+            </section>
+
+            <!-- CLAUDE DESKTOP APP -->
+            <section id="desktop" class="section">
+                <div class="section-header">
+                    <span class="section-number">APP</span>
+                    <h2>Claude Desktop App</h2>
+                    <div class="section-meta">
+                        <span class="time-estimate"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/></svg> 15 minutes</span>
+                    </div>
+                </div>
+
+                <p class="section-intro">For documents, spreadsheets, decks, research and reports that repeat. No terminal, nothing else to install. Building software instead? Go to <a href="#phase1">Level 1</a>.</p>
+
+                <div class="topic-index">
+                    <h4>Set Up</h4>
+                    <div class="topic-links">
+                        <a href="#desktop-what">What the App Does</a>
+                        <span class="topic-sep">·</span>
+                        <a href="#desktop-install">Install and Sign In</a>
+                        <span class="topic-sep">·</span>
+                        <a href="#desktop-settings">Day-One Settings</a>
+                        <span class="topic-sep">·</span>
+                        <a href="#desktop-connect">Connect Your Apps</a>
+                        <span class="topic-sep">·</span>
+                        <a href="#desktop-folder">Give Claude a Folder</a>
+                    </div>
+                    <h4>Use It</h4>
+                    <div class="topic-links">
+                        <a href="#desktop-try">Eight Things to Try</a>
+                        <span class="topic-sep">·</span>
+                        <a href="#desktop-handoff">Hand It Off</a>
+                        <span class="topic-sep">·</span>
+                        <a href="#desktop-safe">Stay Safe</a>
+                    </div>
+                </div>
+
+                <!-- 1. What the app does -->
+                <div class="content-block" id="desktop-what">
+                    <h3>What the App Does</h3>
+                    <table class="info-table">
+                        <tbody>
+                            <tr>
+                                <td>Claude</td>
+                                <td>One conversation for quick questions and whole tasks. Describe the outcome and Claude plans the steps, works through them and hands back finished Excel, Word, PowerPoint or PDF files, using the folders and apps you connect. Bigger tasks run on Anthropic's servers, so they keep going when you close your laptop.</td>
+                            </tr>
+                            <tr>
+                                <td>Code tab</td>
+                                <td>Claude Code with a visual layout: changes side by side, previews, several sessions at once. It runs on your computer and comes with the app. Pro plan and up.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>Still see separate <em>Chat</em> and <em>Cowork</em> choices in the message box? Your account hasn't moved to the combined version yet. Pick Cowork for whole tasks; everything below still applies.</p>
+                    <p>Connectors, skills and plugins you add in the app also work in Claude Code. Claude Code's own settings and skills, saved on your computer, don't reach the app's conversations.</p>
+                </div>
+
+                <!-- 2. Install and sign in -->
+                <div class="content-block" id="desktop-install">
+                    <h3>Install and Sign In</h3>
+                    <ol class="step-list">
+                        <li class="os-specific mac">Download Claude for macOS from <a href="https://claude.com/download" target="_blank">claude.com/download</a>. It needs macOS 13 (Ventura) or later.</li>
+                        <li class="os-specific mac">Open the download and launch Claude from Applications.</li>
+                        <li class="os-specific windows">From <a href="https://claude.com/download" target="_blank">claude.com/download</a>, choose <strong>Windows</strong>, or <strong>Windows (arm 64)</strong> if your laptop has an ARM processor. The Microsoft Store version works too. It needs Windows 10 or later.</li>
+                        <li class="os-specific windows">Run the installer and launch Claude from the Start menu.</li>
+                        <li>Sign in. Setting up Claude Code as well? Use the same account for both.</li>
+                    </ol>
+                </div>
+
+                <!-- 3. Day-one settings -->
+                <div class="content-block" id="desktop-settings">
+                    <h3>Day-One Settings</h3>
+                    <p>The app's menus are mid-redesign, so older names are given too.</p>
+                    <table class="info-table">
+                        <thead>
+                            <tr>
+                                <th>Setting</th>
+                                <th>Where</th>
+                                <th>Choose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Model training</td>
+                                <td>Settings → Privacy</td>
+                                <td>Decide on <em>Help improve our AI models</em> before company data goes in (see <a href="#before-you-start">Before You Start</a>).</td>
+                            </tr>
+                            <tr>
+                                <td>Your instructions</td>
+                                <td>Settings → Your Claude (older: Account)</td>
+                                <td>Write standing instructions once: your role, tone, the file formats you want. <em>Manage</em>, next to Your memory, shows what Claude remembers about you.</td>
+                            </tr>
+                            <tr>
+                                <td>File creation</td>
+                                <td>Settings → Capabilities</td>
+                                <td>Keep <em>Create and edit files</em> (older: Code execution and file creation) on. Excel, Word, decks and skills need it.</td>
+                            </tr>
+                            <tr>
+                                <td>Approvals</td>
+                                <td>Permission setting in the message box</td>
+                                <td><em>Auto</em> for everyday work: a safety check reviews actions before they run. <em>Manual</em> for anything that sends, buys, deletes or touches sensitive files.</td>
+                            </tr>
+                            <tr>
+                                <td>Send and delete tools</td>
+                                <td>Customize → Connectors → a connector → Permissions</td>
+                                <td>Set tools that send email, post messages or delete to <em>Always ask</em>.</td>
+                            </tr>
+                            <tr>
+                                <td>Computer use</td>
+                                <td>Settings → Capabilities</td>
+                                <td>Leave off until a task needs it (see <a href="#desktop-safe">Stay Safe</a>).</td>
+                            </tr>
+                            <tr class="os-specific mac">
+                                <td>Quick entry</td>
+                                <td>Settings → Desktop app (older: System)</td>
+                                <td>Optional: double-tap Option to ask Claude from any app.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="os-specific windows">Quick entry (asking Claude from any app with a shortcut) is Mac only.</p>
+                </div>
+
+                <!-- 4. Connect your apps -->
+                <div class="content-block" id="desktop-connect">
+                    <h3>Connect Your Apps</h3>
+                    <p>Connectors let Claude search, read and, if you allow it, act in your apps, with your own access. Add the ones you use daily in Customize → Connectors (in the new look, Explore): Google Workspace (Gmail, Calendar, Drive) or Microsoft 365 (Outlook, OneDrive; SharePoint and Teams with a work account), then Slack.</p>
+                    <ul>
+                        <li><strong>Microsoft work account:</strong> your IT team (a Microsoft Entra Global Administrator) approves Claude once for the company. Until then, connecting shows an error.</li>
+                        <li><strong>Team or Enterprise plan:</strong> an owner turns on each connector first.</li>
+                        <li><strong>Files and apps on your computer:</strong> use a desktop extension instead (Settings → Desktop app → Extensions). Extensions work in the desktop app and Claude Code only.</li>
+                    </ul>
+                    <div class="callout callout-warning">
+                        <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
+                        <div class="callout-content">
+                            <strong>Read freely, act sparingly</strong>
+                            Emails, web pages and shared documents can carry hidden instructions written to trick an AI. Set tools that send or delete to <em>Always ask</em>, and switch off connectors a task doesn't need (the + menu in the message box).
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Give Claude a folder -->
+                <div class="content-block" id="desktop-folder">
+                    <h3>Give Claude a Folder</h3>
+                    <p>Make one working folder for Claude and give it access to that, not all of Documents. Keep bank statements, payroll, HR records and passwords out of it, and keep backups of anything important.</p>
+                    <ul>
+                        <li>Claude can read, create, change and delete files there. It asks before permanently deleting one.</li>
+                        <li>It reaches the folder only while the desktop app is open on that computer.</li>
+                        <li>A task runs on Anthropic's servers and fetches a copy of each file it needs. The Code tab runs on your computer: use it for confidential files that must stay on your machine.</li>
+                    </ul>
+                </div>
+
+                <!-- 6. Eight things to try -->
+                <div class="content-block" id="desktop-try">
+                    <h3>Eight Things to Try</h3>
+                    <table class="info-table">
+                        <thead>
+                            <tr>
+                                <th>Use</th>
+                                <th>Try this</th>
+                                <th>Needs</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Folder to report</td>
+                                <td>"In the Receipts-November folder, build an expense report in Excel: one row per receipt, totals by category, flag anything over $500 or missing a date."</td>
+                                <td>Paid plan, a folder</td>
+                            </tr>
+                            <tr>
+                                <td>Working model</td>
+                                <td>"Build a 13-week cash forecast from this A/R aging and A/P list: inputs tab, formula tabs, one chart, and a notes tab explaining each assumption."</td>
+                                <td>Any plan</td>
+                            </tr>
+                            <tr>
+                                <td>Meeting prep</td>
+                                <td>"Before Thursday's board call, find the last two weeks of email with our CFO and the draft deck in Drive. List open questions and who owes what."</td>
+                                <td>Any plan, connectors</td>
+                            </tr>
+                            <tr>
+                                <td>Weekly report</td>
+                                <td>"Every Monday at 7 am, compare last week's sales export in Drive to the week before, flag any region down more than 10%, and save a one-page summary."</td>
+                                <td>Paid plan</td>
+                            </tr>
+                            <tr>
+                                <td>Research</td>
+                                <td>"Compare three payroll providers for a 60-person company: pricing, QuickBooks integration, contract terms. Cite every source."</td>
+                                <td>Paid plan</td>
+                            </tr>
+                            <tr>
+                                <td>Contract review</td>
+                                <td>"Review the 12 vendor agreements in this folder against our standard-terms memo. One row per contract: auto-renewal, notice period, liability cap, anything unusual."</td>
+                                <td>Paid plan, a folder</td>
+                            </tr>
+                            <tr>
+                                <td>Deck from notes</td>
+                                <td>"Turn these meeting notes and the Q3 numbers into a 10-slide deck I can present Monday."</td>
+                                <td>Any plan</td>
+                            </tr>
+                            <tr>
+                                <td>Repeat work</td>
+                                <td>Make a "Month-end close" project holding the chart of accounts, last month's commentary and standing instructions, so each month starts with full context.</td>
+                                <td>Any plan (Free: 5 projects)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>US finance teams: the Intuit QuickBooks plugin lets Claude categorize transactions, reconcile accounts and manage bills. It writes to your books, so review each change before you approve it.</p>
+                </div>
+
+                <!-- 7. Hand it off -->
+                <div class="content-block" id="desktop-handoff">
+                    <h3>Hand It Off</h3>
+                    <ul>
+                        <li><strong>Put a job on a schedule.</strong> In any conversation, describe the job and how often (or type <code>/schedule</code>), check what Claude proposes, then click <em>Schedule</em>. Jobs live under <em>Scheduled</em> in the sidebar and run in the cloud with your computer off, unless they use a folder on your computer: then only while it's awake and the app is open.</li>
+                        <li><strong>Check in from your phone.</strong> A task you start at your desk shows up in the Claude phone app. See progress, answer Claude's questions, redirect it, or start a new task there. You get a notification when it's done.</li>
+                    </ul>
+                    <div class="callout callout-tip">
+                        <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
+                        <div class="callout-content">
+                            <strong>Start with jobs that read and summarize</strong>
+                            Don't schedule anything that sends messages, buys or deletes. Read the first few results before you rely on a job.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. Stay safe and know your plan -->
+                <div class="content-block" id="desktop-safe">
+                    <h3>Stay Safe</h3>
+                    <ul>
+                        <li><strong>Match oversight to the stakes.</strong> Reading is low risk. Sending, deleting, paying and posting are where a mistake costs: use Manual for those and stay close. Stop any task that wanders into files or sites you didn't mention.</li>
+                        <li><strong>Computer use</strong> lets Claude click and type in apps you approve, one app at a time. It isn't limited to your working folder, the delete safeguard doesn't cover it, and its screenshots are saved with the chat. Block banking and health apps.</li>
+                        <li class="os-specific mac">On a Mac, computer use needs macOS 14 or later and runs in the background on macOS 15 or later.</li>
+                        <li><strong>Built-in browser.</strong> Claude can browse in a browser inside the app and can import your website sign-ins <span class="os-text" data-mac="from Chrome, Edge, Brave or Firefox" data-windows="from Firefox">from Chrome, Edge, Brave or Firefox</span>. Import only the sites you want Claude to use, and leave banking and medical sites out.</li>
+                        <li><strong>Your plan.</strong> Whole tasks, scheduled tasks, Research, computer use and the Code tab need Pro or above (<a href="#before-you-start">plans</a>). On Team and Enterprise plans, owners choose which of these you get.</li>
+                        <li>You stay responsible for what Claude does on your behalf, scheduled jobs included.</li>
+                    </ul>
+                    <p>More in the Claude Help Center: <a href="https://support.claude.com/en/articles/13364135-use-claude-cowork-safely" target="_blank">Use Claude Cowork safely</a>.</p>
+                </div>
+
+                <!-- Desktop checkpoint -->
+                <div class="checkpoint">
+                    <h3><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="vertical-align: -3px; margin-right: 6px;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Desktop App Checkpoint</h3>
+                    <p>You're set up when:</p>
+                    <ul class="checkpoint-list">
+                        <li>
+                            <label><input type="checkbox" data-checkpoint="d-a"> You've decided the model training setting</label>
+                        </li>
+                        <li>
+                            <label><input type="checkbox" data-checkpoint="d-b"> Your standing instructions are written, and one area of work has its own project</label>
+                        </li>
+                        <li>
+                            <label><input type="checkbox" data-checkpoint="d-c"> One working folder is connected, with nothing sensitive in it</label>
+                        </li>
+                        <li>
+                            <label><input type="checkbox" data-checkpoint="d-d"> Tools that send or delete are set to Always ask</label>
+                        </li>
+                        <li>
+                            <label><input type="checkbox" data-checkpoint="d-e"> You've run one of the eight tasks and checked the result against its source</label>
+                        </li>
+                    </ul>
                 </div>
             </section>
 
@@ -4037,48 +4267,64 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                                 <p>A secret password that grants your code access to an external service's API. Always stored in a <code>.env</code> file, never in your code.</p>
                             </details>
                             <details class="glossary-item">
-                                <summary><strong>Azure</strong></summary>
-                                <p>Microsoft's cloud platform. Used to host web apps (App Service), databases (Azure SQL), and manage authentication (Entra ID).</p>
+                                <summary><strong>Artifact</strong></summary>
+                                <p>A document, deck, design or small interactive page Claude builds beside the chat in the Claude app. Edit it, share it by link, or export it.</p>
                             </details>
                             <details class="glossary-item">
-                                <summary><strong>CI/CD</strong></summary>
-                                <p>Continuous Integration / Continuous Deployment. Automates building and deploying your app when you push code to GitHub. No manual uploads needed.</p>
+                                <summary><strong>Azure</strong></summary>
+                                <p>Microsoft's cloud platform. Used to host web apps (App Service), databases (Azure SQL), and manage authentication (Entra ID).</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Checkpoint / Rewind</strong></summary>
                                 <p>Claude Code saves a snapshot of your files before every message you send. <code>/rewind</code> (or <kbd>Esc</kbd> <kbd>Esc</kbd> with the input box empty) rolls back to one — files, conversation, or both. It doesn't undo what a command Claude ran did to a database or an external service, or edits made by helper agents.</p>
                             </details>
                             <details class="glossary-item">
+                                <summary><strong>CI/CD</strong></summary>
+                                <p>Continuous Integration / Continuous Deployment. Automates building and deploying your app when you push code to GitHub. No manual uploads needed.</p>
+                            </details>
+                            <details class="glossary-item">
                                 <summary><strong>CLI</strong></summary>
-                                <p>Command Line Interface. Text-based interaction with software.</p>
-                            </details>
-                            <details class="glossary-item">
-                                <summary><strong>Connector (MCP)</strong></summary>
-                                <p>A pre-built link between Claude and a service — Google Drive, Gmail, Slack, Microsoft 365, a database. Set up once on claude.ai; they show up inside Claude Code automatically. MCP (Model Context Protocol) is the open standard underneath. <code>/mcp</code> lists yours.</p>
-                            </details>
-                            <details class="glossary-item">
-                                <summary><strong>Context window</strong></summary>
-                                <p>Claude's working memory for one conversation — everything you've said, every file it read, every result. As it fills, quality drops (see Keeping Long Sessions Sharp). <code>/compact</code> summarizes it; a fresh session empties it.</p>
+                                <p>Command Line Interface: text-based interaction with software. Claude Code in the terminal is sometimes called the Claude CLI.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Commit</strong></summary>
                                 <p>A saved snapshot of your work at a specific moment. Like a save point.</p>
                             </details>
                             <details class="glossary-item">
+                                <summary><strong>Computer use</strong></summary>
+                                <p>Claude clicking, typing and reading the screen in apps on your computer, from the Claude desktop app, with your permission for each app. Its screenshots are saved with the chat. Pro plan and up.</p>
+                            </details>
+                            <details class="glossary-item">
+                                <summary><strong>Connector (MCP)</strong></summary>
+                                <p>A ready-made link between Claude and a service such as Google Drive, Gmail, Slack, Microsoft 365 or a database. Set it up once in the Claude app and it shows up in Claude Code too. MCP (Model Context Protocol) is the open standard underneath; <code>/mcp</code> lists yours in Claude Code.</p>
+                            </details>
+                            <details class="glossary-item">
+                                <summary><strong>Context window</strong></summary>
+                                <p>Claude's working memory for one conversation: everything you've said, every file it read, every result. When it fills, Claude Code summarizes older parts on its own (<code>/compact</code> does it now); <code>/clear</code> starts fresh for a new task.</p>
+                            </details>
+                            <details class="glossary-item">
+                                <summary><strong>Cowork</strong></summary>
+                                <p>Claude taking on a whole task: you describe the outcome, Claude plans the steps and hands back finished files. On Pro, Max and Ultra it is merging into the regular Claude conversation, so many accounts no longer see a separate Cowork choice. Paid plans.</p>
+                            </details>
+                            <details class="glossary-item">
                                 <summary><strong>Deployment</strong></summary>
                                 <p>Moving your app from your computer to a server so others can access it via the internet.</p>
                             </details>
                             <details class="glossary-item">
-                                <summary><strong>Effort</strong></summary>
-                                <p>How hard Claude thinks before answering: <code>low</code> → <code>medium</code> → <code>high</code> → <code>xhigh</code> → <code>max</code>. Higher is more thorough, slower, and uses more of your quota. <code>/effort</code> sets it.</p>
+                                <summary><strong>Desktop extension</strong></summary>
+                                <p>A one-click add-on that lets the Claude desktop app reach files and apps on your computer. Install it from Settings → Desktop app → Extensions. Works in the desktop app and Claude Code only, not on the web or phone.</p>
                             </details>
                             <details class="glossary-item">
-                                <summary><strong>.env File</strong></summary>
-                                <p>A file that stores secret values (API keys, database passwords) outside your code. Your <code>.gitignore</code> prevents it from being uploaded to GitHub.</p>
+                                <summary><strong>Effort</strong></summary>
+                                <p>How hard Claude thinks before answering: <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code>, <code>max</code>. The default, <code>medium</code>, suits most work; higher is slower and uses more of your usage. <code>/effort</code> sets it.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Entra ID (Azure AD)</strong></summary>
                                 <p>Microsoft's identity service. Controls who can sign into your web app — typically restricted to people in your organization.</p>
+                            </details>
+                            <details class="glossary-item">
+                                <summary><strong>.env File</strong></summary>
+                                <p>A file that stores secret values (API keys, database passwords) outside your code. Your <code>.gitignore</code> prevents it from being uploaded to GitHub.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Flask</strong></summary>
@@ -4105,8 +4351,12 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                                 <p>A library that makes web pages interactive without writing JavaScript. Buttons update parts of the page, forms submit without reloading.</p>
                             </details>
                             <details class="glossary-item">
+                                <summary><strong>Memory</strong></summary>
+                                <p>What Claude remembers about you between conversations. In the Claude app, see or edit it in Settings → Your Claude, or turn it off for one chat from the + menu before your first message. Claude Code keeps its own notes on your computer: type <code>/memory</code>.</p>
+                            </details>
+                            <details class="glossary-item">
                                 <summary><strong>Model (Sonnet / Opus / Fable)</strong></summary>
-                                <p>The AI brain behind a session. Sonnet is fastest and cheapest on quota; Opus is the recommended default for real work; Fable is the most capable tier for genuinely hard problems. <code>/model</code> switches.</p>
+                                <p>The AI brain behind a session. Opus is the default on every paid plan and right for most work; Sonnet is faster and lighter on your usage; Fable is the most capable, for the hardest problems (on Pro it's billed as extra usage credits). <code>/model</code> switches.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>PATH</strong></summary>
@@ -4114,23 +4364,39 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Permission mode</strong></summary>
-                                <p>What Claude may do without asking you first. <strong>Auto</strong> (the default on Pro/Max) acts with background safety checks; <strong>Manual</strong> asks before every edit or command; <strong>Accept Edits</strong> auto-approves file edits and everyday file commands (including deletes); <strong>Plan</strong> proposes before it touches anything. <kbd>Shift</kbd>+<kbd>Tab</kbd> switches.</p>
+                                <p>What Claude Code may do without asking you first. <strong>Auto</strong> (the default) acts with background safety checks; <strong>Manual</strong> asks before any edit or command that changes something; <strong>Accept Edits</strong> approves file edits and everyday file commands such as create, copy and delete, and asks before moves and other commands; <strong>Plan</strong> proposes before it touches anything. <kbd>Shift</kbd>+<kbd>Tab</kbd> switches.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Plan mode</strong></summary>
                                 <p>A permission mode where Claude reads and explores but makes no edits until you approve its plan. The safest way to start any multi-file, ambiguous, or risky task.</p>
+                            </details>
+                            <details class="glossary-item os-specific windows">
+                                <summary><strong>PowerShell</strong></summary>
+                                <p>The command-line program built into Windows, and the one this guide uses on Windows. It isn't Command Prompt: the commands here are written for PowerShell.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>PRD (Product Requirements Document)</strong></summary>
                                 <p>A structured document that captures what you're building, why, and how it should work. Essential for complex projects.</p>
                             </details>
                             <details class="glossary-item">
+                                <summary><strong>Project</strong></summary>
+                                <p>In the Claude app, a workspace for one area of work (say, month-end close) with its own files, instructions and memory, so every chat in it starts with that context. Free plans get 5.</p>
+                            </details>
+                            <details class="glossary-item">
+                                <summary><strong>Remote Control</strong></summary>
+                                <p>Steer a Claude Code session running on your computer from your phone or a browser. Start it with <code>/remote-control</code>; your computer must stay on. Paid plans.</p>
+                            </details>
+                            <details class="glossary-item">
                                 <summary><strong>Repository (Repo)</strong></summary>
                                 <p>A project folder tracked by Git. Contains your code and its history.</p>
                             </details>
                             <details class="glossary-item">
+                                <summary><strong>Scheduled task</strong></summary>
+                                <p>A job Claude runs on a timetable (hourly, daily, weekly or on weekdays), such as a Monday sales summary. In the Claude app it runs in the cloud with your computer off, unless it needs a folder on your computer. Paid plans.</p>
+                            </details>
+                            <details class="glossary-item">
                                 <summary><strong>Skill</strong></summary>
-                                <p>A packaged, reusable job — "produce the monthly report", "review a contract" — stored as a folder with a <code>SKILL.md</code> that Claude loads when the task matches. <code>/skills</code> lists yours; ask Claude to turn a workflow you repeat into one.</p>
+                                <p>A packaged, reusable job (produce the monthly report, review a contract) stored as a folder with a <code>SKILL.md</code> that Claude loads when the task matches. In Claude Code, <code>/skills</code> lists yours; skills added in the Claude app work there too. Ask Claude to turn a job you repeat into one.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>SQLite</strong></summary>
@@ -4150,7 +4416,7 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Usage limits (quota)</strong></summary>
-                                <p>Every plan meters how much Claude you can use: a rolling five-hour window plus a weekly cap. Longer conversations, higher effort, bigger models, and helper agents all use more. When you hit the window it tells you when it resets; Sonnet and lower effort stretch it.</p>
+                                <p>Every plan meters how much you can use. Pro and Max have a 5-hour limit and a weekly limit; Ultra has only the weekly one. Long conversations, higher effort, bigger models, helper agents and whole tasks use more. Check yours with <code>/usage</code> in Claude Code or Settings → Usage in the app. If Claude Code hits a limit mid-task, it waits and carries on when the limit resets.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Venv (Virtual Environment)</strong></summary>
@@ -4284,6 +4550,46 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                                 <span class="resource-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg></span>
                                 <span class="resource-name">Claude Code Course</span>
                                 <span class="resource-url">anthropic.skilljar.com</span>
+                            </a>
+                            <a href="https://claude.com/download" target="_blank" class="resource-card">
+                                <span class="resource-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></span>
+                                <span class="resource-name">Download Claude</span>
+                                <span class="resource-url">claude.com/download</span>
+                            </a>
+                            <a href="https://claude.com/pricing" target="_blank" class="resource-card">
+                                <span class="resource-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/></svg></span>
+                                <span class="resource-name">Plans &amp; Pricing</span>
+                                <span class="resource-url">claude.com/pricing</span>
+                            </a>
+                            <a href="https://support.claude.com/en/articles/10065433-install-claude-desktop" target="_blank" class="resource-card">
+                                <span class="resource-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H3V4h18v12z"/></svg></span>
+                                <span class="resource-name">Install the Desktop App</span>
+                                <span class="resource-url">support.claude.com</span>
+                            </a>
+                            <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" target="_blank" class="resource-card">
+                                <span class="resource-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg></span>
+                                <span class="resource-name">Hand Claude a Whole Task</span>
+                                <span class="resource-url">support.claude.com</span>
+                            </a>
+                            <a href="https://support.claude.com/en/articles/13364135-use-claude-cowork-safely" target="_blank" class="resource-card">
+                                <span class="resource-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></span>
+                                <span class="resource-name">Use the App Safely</span>
+                                <span class="resource-url">support.claude.com</span>
+                            </a>
+                            <a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" target="_blank" class="resource-card">
+                                <span class="resource-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></span>
+                                <span class="resource-name">Connectors</span>
+                                <span class="resource-url">support.claude.com</span>
+                            </a>
+                            <a href="https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings" target="_blank" class="resource-card">
+                                <span class="resource-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></span>
+                                <span class="resource-name">Model Training Setting</span>
+                                <span class="resource-url">privacy.claude.com</span>
+                            </a>
+                            <a href="https://code.claude.com/docs/en/desktop" target="_blank" class="resource-card">
+                                <span class="resource-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H3V4h18v12z"/></svg></span>
+                                <span class="resource-name">Code Tab in the Desktop App</span>
+                                <span class="resource-url">code.claude.com/docs</span>
                             </a>
                         </div>
                     </div>

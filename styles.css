@@ -2685,3 +2685,139 @@ body[data-os="windows"] li.os-specific.windows {
         page-break-inside: avoid;
     }
 }
+
+/* ==========================================================================
+   Entry Doors (hero: one door per reader, under the OS picker)
+   ========================================================================== */
+
+.entry-doors {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+}
+
+.entry-door-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm);
+}
+
+.entry-door {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: 220px;
+    padding: var(--space-sm) var(--space-lg);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-lg);
+    color: white;
+    transition: all var(--transition-fast);
+}
+
+a.entry-door:hover {
+    color: white;
+    border-color: var(--brand-orange);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.entry-door-title {
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+.entry-door-sub {
+    font-size: 0.8125rem;
+    opacity: 0.85;
+}
+
+.entry-door-sub a {
+    color: white;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.entry-door-sub a:hover {
+    color: var(--brand-orange-light);
+}
+
+/* ==========================================================================
+   Nav group: Phases 1 to 5 under a visible "Level 1" label
+   ========================================================================== */
+
+.nav-group {
+    display: flex;
+    align-items: stretch;
+    background: var(--bg-tertiary);
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .nav-group {
+    background: var(--bg-secondary);
+}
+
+.nav-group-label {
+    display: flex;
+    align-items: center;
+    padding: 0 var(--space-xs) 0 var(--space-md);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.nav-group-list {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-group .nav-link {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+/* ==========================================================================
+   Desktop tag (Overview cards that also work in the desktop app)
+   ========================================================================== */
+
+.desktop-tag {
+    display: inline-block;
+    margin: 0 var(--space-sm) var(--space-xs) 0;
+    padding: 1px 10px;
+    border: 1px solid var(--brand-blue);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--brand-blue);
+}
+
+.desktop-tag:hover {
+    background: var(--brand-blue);
+    color: white;
+}
+
+[data-theme="dark"] .desktop-tag {
+    border-color: var(--brand-orange-light);
+    color: var(--brand-orange-light);
+}
+
+[data-theme="dark"] .desktop-tag:hover {
+    background: var(--brand-orange-light);
+    color: var(--bg-primary);
+}
+[data-theme="dark"] a.entry-door,
+[data-theme="dark"] a.entry-door:hover,
+[data-theme="dark"] .entry-door-sub a {
+    color: white;
+}
+[data-theme="dark"] .entry-door-sub a:hover {
+    color: var(--brand-orange-light);
+}
