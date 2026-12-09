@@ -2813,3 +2813,11 @@ a.entry-door:hover {
     background: var(--brand-orange-light);
     color: var(--bg-primary);
 }
+[data-theme="dark"] a.entry-door,
+[data-theme="dark"] a.entry-door:hover,
+[data-theme="dark"] .entry-door-sub a {
+    color: white;
+}
+[data-theme="dark"] .entry-door-sub a:hover {
+    color: var(--brand-orange-light);
+}
