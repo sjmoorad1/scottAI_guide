@@ -271,7 +271,7 @@
                             </div>
                             <div class="showcase-caption">
                                 <strong>Trading Operations Platform</strong>
-                                <p>Web app with optimization algorithms, interactive dashboards, bid evaluation, and automatic PDF generation — deployed to the cloud with automated updates.</p>
+                                <p>Web app with optimization algorithms, interactive dashboards, bid evaluation, and automatic PDF generation, deployed to the cloud with automated updates.</p>
                             </div>
                         </div>
                         <div class="showcase-card">
@@ -280,7 +280,7 @@
                             </div>
                             <div class="showcase-caption">
                                 <strong>Production Tracking & Inventory</strong>
-                                <p>Roast logging, real-time inventory gauges, recipe management, and demand planning — built as a web app with a database backend.</p>
+                                <p>Roast logging, real-time inventory gauges, recipe management, and demand planning, built as a web app with a database backend.</p>
                             </div>
                         </div>
                         <div class="showcase-card">
@@ -289,7 +289,7 @@
                             </div>
                             <div class="showcase-caption">
                                 <strong>Market Analytics Dashboard</strong>
-                                <p>Competitive analysis with interactive maps, waterfall charts, and portfolio scoring — connected to a cloud database with live data.</p>
+                                <p>Competitive analysis with interactive maps, waterfall charts, and portfolio scoring, connected to a cloud database with live data.</p>
                             </div>
                         </div>
                     </div>
@@ -2401,17 +2401,17 @@ by product line, with a filter for region.</code></pre>
                 <!-- Your First Web App -->
                 <div class="content-block" id="level3-webapp">
                     <h3>Your First Web App</h3>
-                    <p><strong>What it is:</strong> A web application runs in a browser instead of the terminal. Instead of a script that processes data and outputs a file, you get a live, interactive interface — forms, tables, charts, navigation — that anyone on your network (or the internet) can use.</p>
+                    <p><strong>What it is:</strong> A web application runs in a browser instead of the terminal. Instead of a script that processes data and outputs a file, you get a live, interactive interface (forms, tables, charts, navigation) that anyone on your network (or the internet) can use.</p>
 
                     <p><strong>The stack Claude builds with:</strong></p>
                     <table class="info-table">
                         <tr>
                             <td><strong>Flask</strong></td>
-                            <td>Python web framework — handles URLs, forms, and page rendering. Lightweight and beginner-friendly.</td>
+                            <td>Python web framework: handles URLs, forms, and page rendering. Lightweight and beginner-friendly.</td>
                         </tr>
                         <tr>
                             <td><strong>Jinja2</strong></td>
-                            <td>Template engine — lets you put Python data into HTML pages. Comes bundled with Flask.</td>
+                            <td>Template engine: lets you put Python data into HTML pages. Comes bundled with Flask.</td>
                         </tr>
                         <tr>
                             <td><strong>HTMX</strong></td>
@@ -2419,7 +2419,7 @@ by product line, with a filter for region.</code></pre>
                         </tr>
                         <tr>
                             <td><strong>Alpine.js</strong></td>
-                            <td>Lightweight state management — toggling menus, managing form state, showing/hiding elements.</td>
+                            <td>Lightweight state management: toggling menus, managing form state, showing/hiding elements.</td>
                         </tr>
                     </table>
 
@@ -2430,7 +2430,7 @@ by product line, with a filter for region.</code></pre>
                         </div>
                         <pre><code>my-app/
 ├── app/
-│   ├── __init__.py        # App factory — Flask starts here
+│   ├── __init__.py        # App factory: Flask starts here
 │   ├── config.py          # Settings (database, secrets)
 │   ├── routes/            # URL handlers (one file per feature area)
 │   │   ├── dashboard.py
@@ -2543,16 +2543,16 @@ the live site and show me that it loads.</code></pre>
                 <!-- Authentication & Security -->
                 <div class="content-block" id="level3-auth">
                     <h3>Authentication & Security</h3>
-                    <p><strong>What it is:</strong> Once your app is on the internet, you need to control who can access it. Azure AD (now called Entra ID) lets you restrict access to people in your organization — they sign in with their company Microsoft account.</p>
+                    <p><strong>What it is:</strong> Once your app is on the internet, you need to control who can access it. Azure AD (now called Entra ID) lets you restrict access to people in your organization: they sign in with their company Microsoft account.</p>
 
                     <p><strong>Why it matters:</strong> Without authentication, anyone who finds your URL can access your app, your data, and your dashboards. Authentication isn't optional for production apps.</p>
 
                     <p><strong>The Entra ID pattern:</strong></p>
                     <ol class="step-list">
-                        <li><strong>Create an App Registration</strong> in Azure AD — this gives your app an identity</li>
-                        <li><strong>Enable ID token issuance</strong> — critical step that's easy to miss (auth fails without it)</li>
+                        <li><strong>Create an App Registration</strong> in Azure AD. This gives your app an identity</li>
+                        <li><strong>Enable ID token issuance</strong>: a critical step that's easy to miss (auth fails without it)</li>
                         <li><strong>Create a client secret</strong> and store it as an App Setting</li>
-                        <li><strong>Configure authentication</strong> on the App Service — Azure handles the login flow</li>
+                        <li><strong>Configure authentication</strong> on the App Service. Azure handles the login flow</li>
                     </ol>
 
                     <div class="callout callout-warning">
@@ -2564,11 +2564,11 @@ the live site and show me that it loads.</code></pre>
 
                     <p><strong>Security checklist for production apps:</strong></p>
                     <ul>
-                        <li><strong>Authentication</strong> — Entra ID or equivalent (never leave apps open)</li>
-                        <li><strong>Secrets in App Settings</strong> — Not in code, not in .env on the server</li>
-                        <li><strong>Database credentials</strong> — Use read-only accounts where possible, parameterized queries always</li>
-                        <li><strong>HTTPS only</strong> — Azure enforces this by default, but verify it's not disabled</li>
-                        <li><strong>CSRF protection</strong> — Add Flask-WTF before exposing forms to real users</li>
+                        <li><strong>Authentication</strong>: Entra ID or equivalent (never leave apps open)</li>
+                        <li><strong>Secrets in App Settings</strong>: not in code, not in .env on the server</li>
+                        <li><strong>Database credentials</strong>: use read-only accounts where possible, parameterized queries always</li>
+                        <li><strong>HTTPS only</strong>: Azure enforces this by default, but verify it's not disabled</li>
+                        <li><strong>CSRF protection</strong>: add Flask-WTF before exposing forms to real users</li>
                     </ul>
 
                     <div class="code-block">
@@ -2630,7 +2630,7 @@ people in my organization to access it.</code></pre>
                 <!-- Modern UI Patterns -->
                 <div class="content-block" id="level3-ui">
                     <h3>Modern UI Patterns</h3>
-                    <p><strong>What it is:</strong> The difference between a tool that works and a tool people <em>want</em> to use. Modern web UI frameworks let Claude build professional-looking interfaces without you designing anything — you describe what you want, Claude applies proven patterns.</p>
+                    <p><strong>What it is:</strong> The difference between a tool that works and a tool people <em>want</em> to use. Modern web UI frameworks let Claude build professional-looking interfaces without you designing anything. You describe what you want; Claude applies proven patterns.</p>
 
                     <p><strong>The UI toolkit:</strong></p>
                     <table class="info-table">
@@ -2644,7 +2644,7 @@ people in my organization to access it.</code></pre>
                         </tr>
                         <tr>
                             <td><strong>Plotly.js</strong></td>
-                            <td>Interactive charts — bar, line, donut, heatmaps, Sankey diagrams. Hover tooltips, zoom, and export built in.</td>
+                            <td>Interactive charts: bar, line, donut, heatmaps, Sankey diagrams. Hover tooltips, zoom, and export built in.</td>
                         </tr>
                         <tr>
                             <td><strong>Dark Mode</strong></td>
@@ -2653,7 +2653,7 @@ people in my organization to access it.</code></pre>
                     </table>
 
                     <p><strong>Design system thinking:</strong></p>
-                    <p>Professional apps don't style each page independently. They define a <strong>design system</strong> — colors, fonts, spacing, component styles — in one place (usually <code>base.html</code>), and every page inherits it. When you change a color in one place, it updates everywhere.</p>
+                    <p>Professional apps don't style each page independently. They define a <strong>design system</strong> (colors, fonts, spacing, component styles) in one place (usually <code>base.html</code>), and every page inherits it. When you change a color in one place, it updates everywhere.</p>
 
                     <div class="code-block">
                         <div class="code-header">
@@ -2797,7 +2797,7 @@ base.html with:
                             </div>
                             <div class="tip-card">
                                 <h4>Ask for the Full Solution</h4>
-                                <p>Instead of accepting "you'll need to..." responses, say: "Don't just tell me what to do—do it for me." Claude can often complete tasks it initially just explains.</p>
+                                <p>Instead of accepting "you'll need to..." responses, say: "Don't just tell me what to do. Do it for me." Claude can often complete tasks it initially just explains.</p>
                             </div>
                             <div class="tip-card">
                                 <h4>Provide Context</h4>
@@ -2892,7 +2892,7 @@ base.html with:
                         </div>
 
                         <h4 id="tips-refactoring" style="margin-top: 24px;">Refactoring Existing Code</h4>
-                        <p>When you need to restructure or improve an existing project, Claude can help—but refactoring requires a disciplined approach:</p>
+                        <p>When you need to restructure or improve an existing project, Claude can help, but refactoring requires a disciplined approach:</p>
 
                         <div class="principles-grid">
                             <div class="principle-card">
@@ -2960,7 +2960,7 @@ base.html with:
                         </div>
 
                         <h4 id="tips-safety" style="margin-top: 24px;">Safety Basics</h4>
-                        <p>Claude is powerful—which means a few simple habits keep your work secure:</p>
+                        <p>Claude is powerful, which means a few simple habits keep your work secure:</p>
 
                         <div class="safety-list">
                             <div class="safety-item">
@@ -3315,7 +3315,7 @@ base.html with:
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Checkpoint / Rewind</strong></summary>
-                                <p>Claude Code saves a snapshot of your files before every message you send. <code>/rewind</code> (or <kbd>Esc</kbd> <kbd>Esc</kbd> with the input box empty) rolls back to one — files, conversation, or both. It doesn't undo what a command Claude ran did to a database or an external service, or edits made by helper agents.</p>
+                                <p>Claude Code saves a snapshot of your files before every message you send. <code>/rewind</code> (or <kbd>Esc</kbd> <kbd>Esc</kbd> with the input box empty) rolls back to one: files, conversation, or both. It doesn't undo what a command Claude ran did to a database or an external service, or edits made by helper agents.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>CI/CD</strong></summary>
@@ -3359,7 +3359,7 @@ base.html with:
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Entra ID (Azure AD)</strong></summary>
-                                <p>Microsoft's identity service. Controls who can sign into your web app — typically restricted to people in your organization.</p>
+                                <p>Microsoft's identity service. Controls who can sign into your web app, typically restricted to people in your organization.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>.env File</strong></summary>
@@ -3383,7 +3383,7 @@ base.html with:
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Hook</strong></summary>
-                                <p>A small command Claude Code runs automatically at a lifecycle moment — for example, play a sound when Claude needs you (the Notification hook in Phase 2). Configured in <code>~/.claude/settings.json</code>.</p>
+                                <p>A small command Claude Code runs automatically at a lifecycle moment: for example, play a sound when Claude needs you (the Notification hook in Phase 2). Configured in <code>~/.claude/settings.json</code>.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>HTMX</strong></summary>
@@ -3443,7 +3443,7 @@ base.html with:
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Subagent (helper agent)</strong></summary>
-                                <p>A separate copy of Claude that the main session spins up for a piece of work — research, a review, a parallel task — with its own fresh context. Its clutter stays out of your conversation; only the result comes back.</p>
+                                <p>A separate copy of Claude that the main session spins up for a piece of work (research, a review, a parallel task) with its own fresh context. Its clutter stays out of your conversation; only the result comes back.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Tailwind CSS</strong></summary>
