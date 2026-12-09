@@ -2172,7 +2172,7 @@
                 <!-- Prompt Engineering -->
                 <div class="content-block" id="advanced-prompting">
                     <h3>Prompt Engineering for Better Results</h3>
-                    <p><strong>What it is:</strong> how you ask decides what you get. Name the data, how to cut it, the output you want, and what "done" looks like.</p>
+                    <p><strong>What it is:</strong> how you ask decides what you get. Name the data, the cut, the output and what "done" looks like.</p>
 
                     <table class="info-table">
                         <thead>
@@ -2225,7 +2225,7 @@
                         <li><strong>Fresh start:</strong> type <code>/clear</code>, then "Build what SPEC.md describes." The build starts with a clean conversation and a written definition of done.</li>
                         <li><strong>Review against it:</strong> "Have a separate reviewer check the work against SPEC.md and report only what's wrong or missing, with an example for each."</li>
                     </ol>
-                    <p>SPEC.md takes the place of the PROJECT.md and ARCHITECTURE.md files earlier versions of this guide installed. Keep it current and the next conversation needs no history. For a checklist of what a good spec covers, see the <a href="#tab-prd" class="inline-link">PRD Template</a>.</p>
+                    <p>SPEC.md takes the place of the PROJECT.md and ARCHITECTURE.md files earlier versions of this guide installed. For a checklist of what a good spec covers, see the <a href="#tab-prd" class="inline-link">PRD Template</a>.</p>
                 </div>
 
                 <!-- Where Claude Remembers Things -->
@@ -2265,10 +2265,10 @@
                         <li>The one command or step that proves the work is right</li>
                         <li>Where the source data comes from, and which figure is the official one</li>
                         <li>Business rules and definitions, for example "revenue means invoiced, not booked"</li>
-                        <li>Anything you've had to correct twice</li>
+                        <li>Anything you've had to correct twice: the second time, say "add this to CLAUDE.md"</li>
                     </ul>
 
-                    <p><strong>SESSION_LOG.md</strong> is the hand-off between conversations: a few lines per piece of work, added in the same commit as the work.</p>
+                    <p><strong>SESSION_LOG.md</strong> is the hand-off between conversations, added in the same commit as the work:</p>
                     <div class="code-block">
                         <div class="code-header">
                             <span class="code-label">Example SESSION_LOG.md entry</span>
@@ -2283,16 +2283,10 @@
                     <div class="callout callout-info">
                         <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-info"/></svg>
                         <div class="callout-content">
-                            <strong>Using the desktop app too?</strong> Its Code tab shares CLAUDE.md, settings and Claude's own notes with Claude Code in the terminal, and <code>/desktop</code> moves a terminal conversation into the app. The everyday Claude conversation in the app is different: it takes its skills and connectors from your Claude account, and your Claude Code settings on this computer don't apply there.
+                            <strong>Using the desktop app too?</strong> Its Code tab shares CLAUDE.md, settings and Claude's own notes with Claude Code (<code>/desktop</code> moves a terminal conversation into it). The everyday Claude conversation uses your Claude account's skills and connectors instead; your Claude Code settings don't apply there.
                         </div>
                     </div>
 
-                    <div class="callout callout-tip">
-                        <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
-                        <div class="callout-content">
-                            <strong>Same mistake on a different day? Have Claude write it down.</strong> The second time you correct the same thing, say "add this to CLAUDE.md". One line there beats correcting it every week.
-                        </div>
-                    </div>
                 </div>
 
                 <!-- Keeping Long Sessions Sharp -->
@@ -2332,7 +2326,7 @@
                 <!-- Steering, Limits and Blocks -->
                 <div class="content-block" id="advanced-steering">
                     <h3>Steering, Limits and Blocks</h3>
-                    <p><strong>Steer while it works.</strong> Watch the first minute. If Claude heads the wrong way, press <kbd>Esc</kbd>: it stops, keeps what it has done so far, and waits for you to redirect. Say limits out loud ("don't push until I've looked") and Auto mode's safety check holds Claude to them.</p>
+                    <p><strong>Steer while it works.</strong> If Claude heads the wrong way, press <kbd>Esc</kbd>: it stops, keeps what it has done so far, and waits for you to redirect. Say limits out loud ("don't push until I've looked") and Auto mode's safety check holds Claude to them.</p>
 
                     <p><strong>Limits that must always hold go in settings.</strong> CLAUDE.md and spoken limits are guidance, and a limit said early in a very long conversation can drop out when Claude condenses it. For the two or three rules that must hold every time, use settings, which Claude Code enforces itself:</p>
                     <ul>
@@ -2388,7 +2382,7 @@ check the result before telling me it's done.</code></pre>
                             <td>Travels with the project to anyone who works on it</td>
                         </tr>
                         <tr>
-                            <td><strong>On your Claude account</strong> (in the Claude app: Customize, or Plugins in newer menus, then Skills)</td>
+                            <td><strong>On your Claude account</strong> (Claude app: Customize or Plugins, then Skills)</td>
                             <td>Works in the app's conversations, on your phone, and in Claude Code when you sign in with that account</td>
                         </tr>
                         <tr>
@@ -2444,8 +2438,6 @@ with the Q3 file. What's different and how do I fix it?</code></pre>
                     <h3>Connecting Your Tools (Connectors &amp; MCP)</h3>
                     <p><strong>What it is:</strong> Claude can work inside the services you already use (Google Drive and Gmail, Microsoft 365, Slack, Notion and more), reading and, where you allow it, writing, with no exports or code. Underneath is <strong>MCP</strong> (Model Context Protocol), an open standard for plugging tools into AI; in the Claude apps they're called <strong>connectors</strong>.</p>
 
-                    <p><strong>Why it matters:</strong> "Claude analyzes the CSV I downloaded" becomes "Claude pulls this month's numbers from the shared drive, checks them against the Slack thread, and drafts the summary email."</p>
-
                     <p><strong>Set one up once, use it everywhere</strong> (no code):</p>
                     <ol class="step-list">
                         <li>In the Claude desktop app or at <a href="https://claude.ai/customize" target="_blank">claude.ai</a>, open <strong>Customize</strong> (<strong>Plugins</strong> in newer menus), then <strong>Connectors</strong>, and connect the service. You sign in to it and approve what Claude may see.</li>
@@ -2487,7 +2479,7 @@ count of contacts per company. If Airtable says we're sending
 requests too fast, wait and retry.</code></pre>
                     </div>
 
-                    <p><strong>Juggling several services:</strong> one .env per project, clear names (<code>HUBSPOT_API_KEY</code>, not <code>KEY1</code>), and a <code>.env.example</code> file that lists the names with placeholder values, so a colleague knows which keys to get.</p>
+                    <p><strong>Several services?</strong> Use clear names (<code>HUBSPOT_API_KEY</code>, not <code>KEY1</code>) and ask Claude for a <code>.env.example</code> file listing the names without values, so a colleague knows which keys to get.</p>
 
                     <div class="callout callout-warning">
                         <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
@@ -2624,7 +2616,7 @@ by product line, with a filter for region.</code></pre>
                             </tr>
                             <tr>
                                 <td><strong>Cloud sessions</strong></td>
-                                <td>Start or check a task at claude.ai/code or in the Claude phone app's <strong>Code</strong> tab. It runs on Anthropic's computers from your project's copy on GitHub, so it keeps going with your laptop closed</td>
+                                <td>Start or check a task at claude.ai/code or in the Claude phone app's <strong>Code</strong> tab. It runs on Anthropic's computers from your project on GitHub, so it keeps going with your laptop closed</td>
                                 <td>Handing off a task and walking away</td>
                             </tr>
                             <tr>
@@ -2635,7 +2627,7 @@ by product line, with a filter for region.</code></pre>
                         </tbody>
                     </table>
 
-                    <p><strong>Remote Control:</strong> start Claude with <code>claude --remote-control</code> (or type <code>/remote-control</code> in a session), then scan the QR code with your phone or open the link in any browser. On Team and Enterprise plans an owner has to switch it on first.</p>
+                    <p><strong>Start with Remote Control:</strong> it needs no extra installs. Start Claude with <code>claude --remote-control</code> (or type <code>/remote-control</code> in a session), then scan the QR code with your phone or open the link in any browser. On Team and Enterprise plans an owner has to switch it on first.</p>
 
                     <p><strong>Channels</strong> are a research preview and take more setup: they need <a href="https://bun.sh" target="_blank">Bun</a> (a small program the channel plugins run on; check with <code>bun --version</code>, or ask Claude to install it), a plugin, and for Telegram or Discord a bot of your own. Follow the <a href="https://code.claude.com/docs/en/channels" target="_blank">Channels guide</a>.</p>
                     <p class="os-specific mac">iMessage needs no bot. On first use, macOS asks to give VS Code Full Disk Access so the plugin can read your Messages: click Allow.</p>
@@ -2646,13 +2638,6 @@ by product line, with a filter for region.</code></pre>
                             <strong>Remote Control and Channels need your computer.</strong> They run against the Claude session on your computer, so it must stay on with that session open. Cloud sessions don't need your computer.
                             <span class="os-specific mac">To stop the Mac sleeping when idle, start Claude with <code>caffeinate -i claude --remote-control</code>.</span>
                             <span class="os-specific windows">In Windows Settings, search for "sleep" and set the PC never to sleep while plugged in.</span>
-                        </div>
-                    </div>
-
-                    <div class="callout callout-tip">
-                        <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
-                        <div class="callout-content">
-                            <strong>Start with Remote Control.</strong> It needs no extra installs and gives you the full session. Try Channels later if you want a lighter, message-based check-in.
                         </div>
                     </div>
                 </div>
