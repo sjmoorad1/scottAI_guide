@@ -2783,3 +2783,33 @@ a.entry-door:hover {
     padding-left: 0.75rem;
     padding-right: 0.75rem;
 }
+
+/* ==========================================================================
+   Desktop tag (Overview cards that also work in the desktop app)
+   ========================================================================== */
+
+.desktop-tag {
+    display: inline-block;
+    margin: 0 var(--space-sm) var(--space-xs) 0;
+    padding: 1px 10px;
+    border: 1px solid var(--brand-blue);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--brand-blue);
+}
+
+.desktop-tag:hover {
+    background: var(--brand-blue);
+    color: white;
+}
+
+[data-theme="dark"] .desktop-tag {
+    border-color: var(--brand-orange-light);
+    color: var(--brand-orange-light);
+}
+
+[data-theme="dark"] .desktop-tag:hover {
+    background: var(--brand-orange-light);
+    color: var(--bg-primary);
+}
