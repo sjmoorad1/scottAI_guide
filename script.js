@@ -830,7 +830,7 @@
             const newChanges = changelog.filter(entry => {
                 const entryDate = new Date(entry.date + 'T23:59:59');
                 return entryDate > lastVisitDate;
-            });
+            }).slice(0, 1);  // newest update only: older entries describe versions the page has since replaced
 
             // Don't show if no new changes
             if (newChanges.length === 0) return;

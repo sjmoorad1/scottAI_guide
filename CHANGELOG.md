@@ -9,7 +9,7 @@ User-facing changes to the Agentic AI Setup Guide. Internal fixes (typos, CSS tw
 - [Overview] !"Which way to use Claude: a one-line rule (desktop app for documents and answers, Claude Code for software) and a Before You Start box with plans, admin rights and the privacy setting" Replaces the tools table and its callout; three entry buttons under the Mac/Windows picker; showcase and example cards tagged where they work in the desktop app.
 - [Phase 5] !"New: give Claude a check, then ask for proof. Plus who decides what, and one rule for when to continue or start fresh" First What Actually Works card; Review Like a Manager folded in; both tip copies.
 - [Level 2] !"New topics: write a spec by letting Claude interview you, steering and safety-check blocks, skills, sharing a result as a page, and jobs that run on a schedule" Topics advanced-spec, advanced-steering, advanced-skills, advanced-artifacts, advanced-schedule; where Claude remembers things (auto memory, project and personal CLAUDE.md).
-- [Templates] !"New starter files: a personal instructions file, a SPEC.md made by interview, and a short app-review skill" templates/personal-CLAUDE.md, templates/SPEC.md, templates/skills/app-review/SKILL.md (40 lines).
+- [Templates] !"New starter files: a personal instructions file and a short app-review skill. Your spec (SPEC.md) is now written by Claude interviewing you" templates/personal-CLAUDE.md, templates/SPEC.md, templates/skills/app-review/SKILL.md (40 lines).
 - [Reference] Commands: /memory, /usage, /code-review, /doctor, /btw, /rename, /clear; Glossary: Artifact, Computer use, Cowork, Desktop extension, Memory, PowerShell, Project, Remote Control, Scheduled task; Resources: official desktop app help links; link index atop Tips.
 
 ### Fixed

@@ -498,7 +498,7 @@
                 <!-- 4. Connect your apps -->
                 <div class="content-block" id="desktop-connect">
                     <h3>Connect Your Apps</h3>
-                    <p>Connectors let Claude search, read and, if you allow it, act in your apps, with your own access. Add the ones you use daily in Customize → Connectors (in the new look, Explore): Google Workspace (Gmail, Calendar, Drive) or Microsoft 365 (Outlook, OneDrive; SharePoint and Teams with a work account), then Slack.</p>
+                    <p>Connectors let Claude search, read and, if you allow it, act in your apps, with your own access. Add the ones you use daily in Customize → Connectors: Google Workspace (Gmail, Calendar, Drive) or Microsoft 365 (Outlook, OneDrive; SharePoint and Teams with a work account), then Slack.</p>
                     <ul>
                         <li><strong>Microsoft work account:</strong> your IT team (a Microsoft Entra Global Administrator) approves Claude once for the company. Until then, connecting shows an error.</li>
                         <li><strong>Team or Enterprise plan:</strong> an owner turns on each connector first.</li>
@@ -520,7 +520,7 @@
                     <ul>
                         <li>Claude can read, create, change and delete files there. It asks before permanently deleting one.</li>
                         <li>It reaches the folder only while the desktop app is open on that computer.</li>
-                        <li>A task runs on Anthropic's servers and fetches a copy of each file it needs. The Code tab runs on your computer: use it for confidential files that must stay on your machine.</li>
+                        <li>A task runs on Anthropic's servers and fetches a copy of each file it needs. The Code tab works on the files on your computer. Either way, what Claude reads is sent to Anthropic to process, so the Company data setting in <a href="#before-you-start" class="inline-link">Before You Start</a> applies to both.</li>
                     </ul>
                 </div>
 
@@ -1168,7 +1168,7 @@
                                 </tr>
                                 <tr>
                                     <td><strong>Accept Edits</strong><br><code>⏵⏵ accept edits on</code></td>
-                                    <td>File edits and everyday file commands (create, copy, delete); asks before moves and other commands</td>
+                                    <td>File edits and everyday file commands (create, copy, move, delete) inside the project folder; asks before other commands</td>
                                     <td>Iterating on work you review as it lands</td>
                                 </tr>
                                 <tr>
@@ -1739,7 +1739,7 @@
                         </div>
                         <pre><code>Commit this work with an entry in SESSION_LOG.md, and push it to GitHub.</code></pre>
                     </div>
-                    <p class="code-note"><code>git push</code> uploads your commits to GitHub, your backup. Your personal instructions have Claude ask before any push; this prompt is your yes.</p>
+                    <p class="code-note"><code>git push</code> uploads your commits to GitHub, your backup. Your personal instructions ask Claude to check with you before a push (a request it follows, not a hard block; Level 3 shows the hard rule). This prompt is your yes.</p>
                 </div>
 
                 <!-- From Theory to Reality - THE magic sauce section -->
@@ -2094,7 +2094,7 @@ check the result before telling me it's done.</code></pre>
                             <td>Travels with the project to anyone who works on it</td>
                         </tr>
                         <tr>
-                            <td><strong>On your Claude account</strong> (Claude app: Customize or Plugins, then Skills)</td>
+                            <td><strong>On your Claude account</strong> (Claude app: Customize, then Skills)</td>
                             <td>Works in the app's conversations, on your phone, and in Claude Code when you sign in with that account</td>
                         </tr>
                         <tr>
@@ -2152,7 +2152,7 @@ with the Q3 file. What's different and how do I fix it?</code></pre>
 
                     <p><strong>Set one up once, use it everywhere</strong> (no code):</p>
                     <ol class="step-list">
-                        <li>In the Claude desktop app or at <a href="https://claude.ai/customize" target="_blank">claude.ai</a>, open <strong>Customize</strong> (<strong>Plugins</strong> in newer menus), then <strong>Connectors</strong>, and connect the service. You sign in to it and approve what Claude may see.</li>
+                        <li>In the Claude desktop app or at <a href="https://claude.ai/customize" target="_blank">claude.ai</a>, open <strong>Customize</strong>, then <strong>Connectors</strong>, and connect the service. You sign in to it and approve what Claude may see.</li>
                         <li>The same connector works in the app, on your phone and in Claude Code, because you sign in with the same Claude account.</li>
                         <li>In Claude Code, type <code>/mcp</code> to see what's connected and switch off what this project doesn't need.</li>
                         <li>Then ask: "Find the Q3 forecast in Drive and compare it to the actuals in this spreadsheet."</li>
@@ -3406,7 +3406,7 @@ base.html with:
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Permission mode</strong></summary>
-                                <p>What Claude Code may do without asking you first. <strong>Auto</strong> (the default) acts with background safety checks; <strong>Manual</strong> asks before any edit or command that changes something; <strong>Accept Edits</strong> approves file edits and everyday file commands such as create, copy and delete, and asks before moves and other commands; <strong>Plan</strong> proposes before it touches anything. <kbd>Shift</kbd>+<kbd>Tab</kbd> switches.</p>
+                                <p>What Claude Code may do without asking you first. <strong>Auto</strong> (the default) acts with background safety checks; <strong>Manual</strong> asks before any edit or command that changes something; <strong>Accept Edits</strong> approves file edits and everyday file commands (create, copy, move, delete) inside the project folder, and asks before other commands; <strong>Plan</strong> proposes before it touches anything. <kbd>Shift</kbd>+<kbd>Tab</kbd> switches.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Plan mode</strong></summary>
@@ -3458,7 +3458,7 @@ base.html with:
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Usage limits (quota)</strong></summary>
-                                <p>Every plan meters how much you can use. Pro and Max have a 5-hour limit and a weekly limit; Ultra has only the weekly one. Long conversations, higher effort, bigger models, helper agents and whole tasks use more. Check yours with <code>/usage</code> in Claude Code or Settings → Usage in the app. If Claude Code hits a limit mid-task, it waits and carries on when the limit resets.</p>
+                                <p>Every plan meters how much you can use. Pro and Max have a 5-hour limit and a weekly limit; Ultra has only the weekly one. Long conversations, higher effort, bigger models, helper agents and whole tasks use more. Check yours with <code>/usage</code> in Claude Code or Settings → Usage in the app. If Claude Code hits the 5-hour limit mid-task, it waits and carries on after the reset; for a weekly limit, choose that in <code>/rate-limit-options</code>.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Venv (Virtual Environment)</strong></summary>
