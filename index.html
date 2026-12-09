@@ -2150,15 +2150,13 @@
                     <div class="topic-links">
                         <a href="#advanced-connectors">Connecting Your Tools</a>
                         <span class="topic-sep">·</span>
-                        <a href="#advanced-sqlite">SQLite Databases</a>
+                        <a href="#advanced-apis">APIs and Keys</a>
                         <span class="topic-sep">·</span>
-                        <a href="#advanced-sqlserver">SQL Server / Azure SQL</a>
+                        <a href="#advanced-sqlite">SQLite Databases</a>
                         <span class="topic-sep">·</span>
                         <a href="#advanced-large-files">Large Files</a>
                         <span class="topic-sep">·</span>
-                        <a href="#advanced-apis">Working with APIs</a>
-                        <span class="topic-sep">·</span>
-                        <a href="#advanced-api-keys">Managing API Keys</a>
+                        <a href="#advanced-artifacts">Share a Result as a Page</a>
                     </div>
                     <h4>Working While You're Away</h4>
                     <div class="topic-links">
@@ -2444,158 +2442,85 @@ with the Q3 file. What's different and how do I fix it?</code></pre>
                 <!-- Connectors / MCP -->
                 <div class="content-block" id="advanced-connectors">
                     <h3>Connecting Your Tools (Connectors &amp; MCP)</h3>
-                    <p><strong>What it is:</strong> Claude can work directly inside the services you already use — Google Drive and Gmail, Microsoft 365, Slack, Notion, and more — reading and, where you allow it, writing, without you exporting files or writing API code. The plumbing underneath is called <strong>MCP</strong> (Model Context Protocol), an open standard for plugging tools into AI; on claude.ai they're simply called <strong>connectors</strong>.</p>
+                    <p><strong>What it is:</strong> Claude can work inside the services you already use (Google Drive and Gmail, Microsoft 365, Slack, Notion and more), reading and, where you allow it, writing, with no exports or code. Underneath is <strong>MCP</strong> (Model Context Protocol), an open standard for plugging tools into AI; in the Claude apps they're called <strong>connectors</strong>.</p>
 
-                    <p><strong>Why it matters:</strong> This is the difference between "Claude analyzes the CSV I downloaded" and "Claude pulls this month's numbers from the shared drive, checks them against the Slack thread, and drafts the summary email." The capability cards in the Overview assume this; here's how it's wired.</p>
+                    <p><strong>Why it matters:</strong> "Claude analyzes the CSV I downloaded" becomes "Claude pulls this month's numbers from the shared drive, checks them against the Slack thread, and drafts the summary email."</p>
 
-                    <p><strong>Setting one up</strong> (no code):</p>
+                    <p><strong>Set one up once, use it everywhere</strong> (no code):</p>
                     <ol class="step-list">
-                        <li>In your browser, open <a href="https://claude.ai/customize/connectors" target="_blank">claude.ai → Customize → Connectors</a> and connect the service (you'll sign in to it and approve what Claude may see)</li>
-                        <li>Back in the terminal, connectors you've enabled appear in Claude Code automatically because you signed in with the same account</li>
-                        <li>Type <code>/mcp</code> inside Claude to see what's connected and switch any of them off for this project</li>
-                        <li>Then just ask: "Find the Q3 forecast in Drive and compare it to the actuals in this spreadsheet"</li>
+                        <li>In the Claude desktop app or at <a href="https://claude.ai/customize" target="_blank">claude.ai</a>, open <strong>Customize</strong> (<strong>Plugins</strong> in newer menus), then <strong>Connectors</strong>, and connect the service. You sign in to it and approve what Claude may see.</li>
+                        <li>The same connector works in the app, on your phone and in Claude Code, because you sign in with the same Claude account.</li>
+                        <li>In Claude Code, type <code>/mcp</code> to see what's connected and switch off what this project doesn't need.</li>
+                        <li>Then ask: "Find the Q3 forecast in Drive and compare it to the actuals in this spreadsheet."</li>
                     </ol>
-                    <p>Anything without a ready-made connector (a company database, an internal API) can be added as an MCP server — ask Claude: "Set up an MCP server for our Azure SQL database, read-only."</p>
+                    <p class="code-note">Company accounts: on Team and Enterprise plans an owner must switch each connector on first, and a Microsoft 365 work account needs a one-time approval from your IT administrator.</p>
+                    <p>Anything without a ready-made connector (a company database, an internal system) can be added as an MCP server: ask Claude, "Set up an MCP server for our Azure SQL database, read-only."</p>
 
                     <div class="callout callout-warning">
                         <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
                         <div class="callout-content">
-                            <strong>Least access wins.</strong> A connector gives Claude the same reach you have in that account. Connect only what the work needs, prefer read-only where the service offers it, and disconnect what you're done with. Treat anything Claude <em>reads</em> from a connected source as untrusted input — a document can contain text that tries to steer it — which is one more reason Auto mode's safety checks exist and Plan mode is worth the extra step on sensitive work.
+                            <strong>Least access wins.</strong> A connector gives Claude the same reach you have in that account. Connect only what the work needs, prefer read-only, and disconnect what you're done with. Emails, web pages and shared documents can carry hidden instructions written to steer an AI, so give read access freely and write access sparingly.
                         </div>
                     </div>
                 </div>
 
+                <!-- APIs and Keys -->
+                <div class="content-block" id="advanced-apis">
+                    <h3>APIs and Keys</h3>
+                    <p><strong>What it is:</strong> an API lets a script talk to another service: pull records from Airtable, send email through SendGrid, sync with HubSpot. Check <a href="#advanced-connectors" class="inline-link">Connectors</a> first, which need no code. Use an API when a service has no connector, or when a script must run on its own.</p>
 
-                <!-- SQLite Basics -->
+                    <p><strong>The pattern is always the same:</strong></p>
+                    <ol class="step-list">
+                        <li><strong>Get an API key</strong> from the service's settings or developer page. A key works like a password for your script.</li>
+                        <li><strong>Put it in your project's <code>.env</code> file yourself.</strong> A .env file is a plain text file in the project folder that holds keys, one per line (<code>AIRTABLE_API_KEY=pat-...</code>). The <code>.gitignore</code> from Phase 3 keeps it off GitHub.</li>
+                        <li><strong>Tell Claude the key's name, not its value.</strong> It writes the code that reads the key from .env.</li>
+                    </ol>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-label">Ask Claude</span>
+                        </div>
+                        <pre><code>I have an Airtable base with a "Contacts" table. My API key is
+in .env as AIRTABLE_API_KEY. Pull all records where Status is
+"Active" and build an Excel summary grouped by company, with a
+count of contacts per company. If Airtable says we're sending
+requests too fast, wait and retry.</code></pre>
+                    </div>
+
+                    <p><strong>Juggling several services:</strong> one .env per project, clear names (<code>HUBSPOT_API_KEY</code>, not <code>KEY1</code>), and a <code>.env.example</code> file that lists the names with placeholder values, so a colleague knows which keys to get.</p>
+
+                    <div class="callout callout-warning">
+                        <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
+                        <div class="callout-content">
+                            <strong>Never paste a key into the conversation or into code.</strong> A key typed to Claude becomes part of the conversation, which is sent to Anthropic and saved so it can be resumed; a key in code ends up on GitHub. Put keys in .env yourself and refer to them by name.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SQLite -->
                 <div class="content-block" id="advanced-sqlite">
                     <h3>Working with SQLite Databases</h3>
-                    <p><strong>What it is:</strong> SQLite is a lightweight database stored as a single file. Claude often creates these automatically when your data is too large for Excel or needs relational queries.</p>
-
-                    <p><strong>When you'll encounter it:</strong></p>
-                    <ul>
-                        <li>Claude says "I'll store this in a SQLite database for better performance"</li>
-                        <li>You see a <code>.db</code> or <code>.sqlite</code> file appear in your project</li>
-                        <li>You want to inspect what Claude built without asking it to query</li>
-                    </ul>
-
-                    <p><strong>How to view SQLite databases in VS Code:</strong></p>
-                    <ol class="step-list">
-                        <li>Open VS Code Extensions (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>)</li>
-                        <li>Search for <strong>"SQLite Viewer"</strong> by Florian Klampfer</li>
-                        <li>Click Install</li>
-                        <li>Click any <code>.db</code> file in your project — it opens as a spreadsheet view</li>
-                    </ol>
-
-                    <div class="callout callout-tip">
-                        <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
-                        <div class="callout-content">
-                            <strong>Pro tip:</strong> You don't usually need to query SQLite directly. Just ask Claude: "Show me all records where status is 'pending'" — it will write and run the query for you.
-                        </div>
-                    </div>
-                </div>
-
-                <!-- SQL Server / Azure SQL -->
-                <div class="content-block" id="advanced-sqlserver">
-                    <h3>Connecting to SQL Server / Azure SQL</h3>
-                    <p><strong>What it is:</strong> Enterprise databases your company likely uses. Unlike SQLite (a file), these run on servers and require connection credentials.</p>
-
-                    <p><strong>When you'll need this:</strong></p>
-                    <ul>
-                        <li>Your company has existing data in SQL Server or Azure SQL</li>
-                        <li>You want Claude to query production data (read-only recommended!)</li>
-                        <li>You're building dashboards that connect to company databases</li>
-                    </ul>
-
-                    <p><strong>Browse the database in VS Code:</strong></p>
-                    <ol class="step-list">
-                        <li>Install the <strong>"SQL Server (mssql)"</strong> extension by Microsoft</li>
-                        <li>Click the SQL Server icon in the sidebar</li>
-                        <li>Add a connection with your server details</li>
-                        <li>Browse tables, run queries directly in VS Code</li>
-                    </ol>
-                    <p class="code-note">Microsoft retired the standalone Azure Data Studio app in February 2026 — the VS Code extension is now the supported tool. (For full database administration, DBAs use SQL Server Management Studio.)</p>
-
-                    <div class="callout callout-warning">
-                        <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
-                        <div class="callout-content">
-                            <strong>Be careful:</strong> When connecting Claude to production databases, always use read-only credentials. One wrong UPDATE statement can ruin your day.
-                        </div>
-                    </div>
-                </div>
-
-                <!-- API Keys Deep Dive -->
-                <div class="content-block" id="advanced-api-keys">
-                    <h3>Managing API Keys & Secrets</h3>
-                    <p>The basics covered <code>.env</code> files. Here's more depth for when you're juggling multiple APIs.</p>
-
-                    <p><strong>Best practices:</strong></p>
-                    <ul>
-                        <li><strong>One .env per project</strong> — Don't share across projects</li>
-                        <li><strong>Never commit .env</strong> — Your <code>.gitignore</code> should already exclude it</li>
-                        <li><strong>Use descriptive names</strong> — <code>OPENAI_API_KEY</code> not <code>KEY1</code></li>
-                        <li><strong>Document required keys</strong> — Add a <code>.env.example</code> file with placeholder values</li>
-                    </ul>
-
-                    <p><strong>Example .env.example file:</strong></p>
-                    <div class="code-block">
-                        <div class="code-header">
-                            <span class="code-label">.env.example</span>
-                        </div>
-                        <pre><code># Copy this file to .env and fill in your actual keys
-OPENAI_API_KEY=sk-your-key-here
-AIRTABLE_API_KEY=pat-your-key-here
-DATABASE_URL=your-connection-string</code></pre>
-                    </div>
-
-                    <p><strong>Loading in Python:</strong></p>
-                    <div class="code-block">
-                        <div class="code-header">
-                            <span class="code-label">Python</span>
-                        </div>
-                        <pre><code>from dotenv import load_dotenv
-import os
-
-load_dotenv()  # Reads .env file
-
-api_key = os.getenv("OPENAI_API_KEY")
-if not api_key:
-    raise ValueError("Missing OPENAI_API_KEY in .env")</code></pre>
-                    </div>
-
-                    <div class="callout callout-tip">
-                        <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
-                        <div class="callout-content">
-                            <strong>Tell Claude about your .env:</strong> When starting a session, mention "I have API keys in .env" — Claude will use <code>python-dotenv</code> automatically.
-                        </div>
-                    </div>
+                    <p><strong>What it is:</strong> a database stored as a single file (<code>.db</code> or <code>.sqlite</code>). Claude often creates one when data is too big for Excel or needs to be joined across tables.</p>
+                    <p>To look inside, install the <strong>SQLite Viewer</strong> extension (by Florian Klampfer) in VS Code and click the file: it opens like a spreadsheet. Often you won't need to: ask Claude "Show me all records where status is pending" and it writes and runs the query.</p>
                 </div>
 
                 <!-- Working with Large Files -->
                 <div class="content-block" id="advanced-large-files">
                     <h3>Working with Large Files</h3>
-                    <p>Excel has limits. Here's what to do when your data outgrows spreadsheets.</p>
+                    <p>Signs you've outgrown Excel: files over about 50 MB or 500,000 rows, Excel freezing, joining several large files, or the same analysis every month. Claude can help with:</p>
 
-                    <p><strong>Signs you've outgrown Excel:</strong></p>
-                    <ul>
-                        <li>Files over 50MB or 500K+ rows</li>
-                        <li>Excel crashes or freezes during analysis</li>
-                        <li>You need to join data from multiple large files</li>
-                        <li>Repeated analyses that could be automated</li>
-                    </ul>
-
-                    <p><strong>Solutions Claude can help with:</strong></p>
                     <table class="info-table">
                         <tr>
                             <td><strong>Chunked processing</strong></td>
-                            <td>Read large files in pieces, process, combine results</td>
+                            <td>Read a large file in pieces, process each, combine the results</td>
                         </tr>
                         <tr>
                             <td><strong>SQLite conversion</strong></td>
-                            <td>Import CSV/Excel into SQLite for fast queries</td>
+                            <td>Import CSV or Excel into SQLite for fast queries</td>
                         </tr>
                         <tr>
                             <td><strong>Parquet files</strong></td>
-                            <td>Compressed columnar format — 10x smaller, 10x faster</td>
+                            <td>A compressed format for data tables, often far smaller and faster than CSV</td>
                         </tr>
                         <tr>
                             <td><strong>Sampling</strong></td>
@@ -2603,7 +2528,6 @@ if not api_key:
                         </tr>
                     </table>
 
-                    <p><strong>Example prompt:</strong></p>
                     <div class="code-block">
                         <div class="code-header">
                             <span class="code-label">Ask Claude</span>
@@ -2616,68 +2540,25 @@ Excel. Help me:
                     </div>
                 </div>
 
-                <!-- Working with APIs -->
-                <div class="content-block" id="advanced-apis">
-                    <h3>Working with APIs</h3>
-                    <p><strong>What it is:</strong> APIs let your scripts connect to external services — pull data from Airtable, send emails through SendGrid, sync with HubSpot, or query any web service that offers an API. (For everyday services, check <a href="#advanced-connectors" class="inline-link">Connectors</a> first — no code at all. The API route is for services without a connector, or for scripts that must run on their own.)</p>
+                <!-- Share a Result as a Page -->
+                <div class="content-block" id="advanced-artifacts">
+                    <h3>Share a Result as a Page</h3>
+                    <p><strong>What it is:</strong> an <strong>artifact</strong> is a live, interactive page that Claude publishes to a private address on claude.ai: a dashboard, a chart, options side by side. Send the link instead of pasting results into an email. It works in Claude Code and in the Claude app.</p>
 
-                    <p><strong>When you'll need this:</strong></p>
-                    <ul>
-                        <li>You want to pull live data instead of downloading CSV exports</li>
-                        <li>You need to automate updates across systems (CRM, accounting, databases)</li>
-                        <li>You're building dashboards that refresh from real-time data sources</li>
-                    </ul>
-
-                    <p><strong>The pattern is always the same:</strong></p>
-                    <ol class="step-list">
-                        <li><strong>Get your API key</strong> from the service's developer/settings page</li>
-                        <li><strong>Store it in .env</strong> — never in your code</li>
-                        <li><strong>Tell Claude what you want</strong> — it will write the connection code</li>
-                    </ol>
-
-                    <p><strong>Example prompt:</strong></p>
                     <div class="code-block">
                         <div class="code-header">
                             <span class="code-label">Ask Claude</span>
                         </div>
-                        <pre><code>I have an Airtable base with a "Contacts" table. My API key is
-in .env as AIRTABLE_API_KEY. Pull all records where Status is
-"Active", and create an Excel summary grouped by company name
-with a count of contacts per company.</code></pre>
+                        <pre><code>Make an artifact that shows this as a dashboard: monthly revenue
+by product line, with a filter for region.</code></pre>
                     </div>
 
-                    <p><strong>Common APIs Claude can connect to:</strong></p>
-                    <table class="info-table">
-                        <tr>
-                            <td><strong>Airtable</strong></td>
-                            <td>Databases, CRM, project tracking</td>
-                        </tr>
-                        <tr>
-                            <td><strong>HubSpot</strong></td>
-                            <td>CRM contacts, deals, marketing data</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Google Sheets</strong></td>
-                            <td>Read/write spreadsheet data programmatically</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Notion</strong></td>
-                            <td>Database queries, page creation, content management</td>
-                        </tr>
-                        <tr>
-                            <td><strong>OpenAI / Claude API</strong></td>
-                            <td>AI-powered analysis, text generation, classification</td>
-                        </tr>
-                        <tr>
-                            <td><strong>PandaDoc</strong></td>
-                            <td>Document tracking, e-signatures, proposals</td>
-                        </tr>
-                    </table>
+                    <p>An artifact is one page with no database behind it. If several people need to enter or change data, that's an app: <a href="#level3" class="inline-link">Level 3</a>.</p>
 
                     <div class="callout callout-warning">
                         <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
                         <div class="callout-content">
-                            <strong>API rate limits are real.</strong> Most services limit how many requests you can make per minute/hour. When working with APIs, ask Claude to add rate limiting and error handling. "If the API returns a rate limit error, wait and retry."
+                            <strong>It stays private until you share it.</strong> On personal plans, sharing (the Share button on the page) makes a link anyone can open. Check your company's rules before putting client data on a shared page.
                         </div>
                     </div>
                 </div>
@@ -2780,7 +2661,7 @@ with a count of contacts per company.</code></pre>
                 <div class="content-block" id="level2-next">
                     <div class="graduation-block">
                         <h3>Ready to Build Something Real?</h3>
-                        <p>You've sharpened your skills — smarter prompts, project memory, API connections, remote access, and real debugging chops. If you're ready to go from scripts and analysis to <strong>full web applications with databases, cloud hosting, and professional UI</strong>, Level 3 is your next step.</p>
+                        <p>When people need to sign in, enter data and share it, you're building an app. Level 3 covers <strong>web apps, databases, cloud hosting and safe releases</strong>.</p>
                         <p style="margin-top: 12px;"><a href="#level3" class="btn-primary" style="text-decoration: none;">Go to Level 3: Building Real Apps →</a></p>
                     </div>
                 </div>
@@ -2893,22 +2774,14 @@ routes, services, and templates folders.</code></pre>
                 <!-- Databases Beyond SQLite -->
                 <div class="content-block" id="level3-databases">
                     <h3>Databases Beyond SQLite</h3>
-                    <p><strong>What it is:</strong> SQLite is a single file on your computer — great for development and small apps. When you need multiple users, network access, or enterprise-grade reliability, you move to a server-based database like Azure SQL or PostgreSQL.</p>
+                    <p><strong>What it is:</strong> SQLite is one file on one computer. When several people use the app at once, when it runs in the cloud, or when you need your company's existing data, you move to a server database such as Azure SQL, SQL Server or PostgreSQL.</p>
 
-                    <p><strong>When to upgrade from SQLite:</strong></p>
-                    <ul>
-                        <li>Multiple people need to access the same data simultaneously</li>
-                        <li>Your app will be deployed to the cloud (not just your laptop)</li>
-                        <li>You need to connect to existing company databases</li>
-                        <li>Data is critical and needs automated backups and recovery</li>
-                    </ul>
-
-                    <p><strong>Azure SQL setup (the proven pattern):</strong></p>
+                    <p><strong>Connecting to Azure SQL or SQL Server:</strong></p>
                     <ol class="step-list">
-                        <li><strong>Create the database</strong> — Azure Portal or <code>az sql</code> CLI commands</li>
-                        <li><strong>Store credentials in .env</strong> — Server, database name, username, password</li>
-                        <li><strong>Connect with pyodbc</strong> — Claude writes the connection code using your .env values</li>
-                        <li><strong>Set firewall rules</strong> — Allow your IP for development, allow Azure services for deployment</li>
+                        <li><strong>Create or find the database:</strong> in the Azure Portal, or ask Claude to do it with the Azure command-line tool</li>
+                        <li><strong>Put the connection details in .env:</strong> server, database name, user name, password</li>
+                        <li><strong>Let Claude write the connection code,</strong> reading those values from .env</li>
+                        <li><strong>Open the database firewall</strong> to your own computer for development, and to Azure for the deployed app</li>
                     </ol>
 
                     <div class="code-block">
@@ -2931,10 +2804,12 @@ handling and retry logic for cold starts. The database uses the
 "app" schema. Show me how to query it.</code></pre>
                     </div>
 
+                    <p>To browse tables and run queries yourself, install Microsoft's <strong>SQL Server (mssql)</strong> extension in VS Code and add a connection.</p>
+
                     <div class="callout callout-warning">
                         <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
                         <div class="callout-content">
-                            <strong>Always use parameterized queries.</strong> Never build SQL strings by concatenating user input — this creates SQL injection vulnerabilities. Tell Claude: "Use parameterized queries for all database operations."
+                            <strong>Read-only first; back up before you change live data.</strong> Connect Claude to a company database with a read-only login. For a change to live data: back up, try it on a copy, then run it once. Have Claude use parameterized queries (values passed separately from the SQL text, which blocks a common attack called SQL injection).
                         </div>
                     </div>
                 </div>
@@ -3619,28 +3494,15 @@ base.html with:
 }</code></pre>
                         </div>
 
-                        <h4 style="margin-top: 24px;">APIs and Environment Variables</h4>
-                        <p>As you build more powerful tools, you may want to connect to external services (Airtable, HubSpot, Google Sheets, etc.). These connections use <strong>API keys</strong>—secret passwords that grant access.</p>
+                        <h4 style="margin-top: 24px;">APIs and Keys</h4>
+                        <p>An API key is a password your script uses to reach another service (Airtable, HubSpot, Google Sheets). Keys live in your project's <code>.env</code> file, which the <code>.gitignore</code> from Phase 3 keeps off GitHub. <a href="#advanced-apis" class="inline-link">The full pattern, with an example prompt →</a></p>
 
                         <div class="callout callout-warning" style="margin: 12px 0;">
                             <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
                             <div class="callout-content">
-                                <strong>Never put API keys directly in your code.</strong> Anyone who sees your code would have your keys. Instead, store them in a <code>.env</code> file.
+                                <strong>Never paste a key into the conversation or into code.</strong> A key typed to Claude becomes part of the conversation, which is sent to Anthropic and saved so it can be resumed; a key in code ends up on GitHub. Put keys in .env yourself and refer to them by name.
                             </div>
                         </div>
-
-                        <p>Create a file called <code>.env</code> in your project root:</p>
-                        <div class="code-block">
-                            <div class="code-header">
-                                <span class="code-label">.env file</span>
-                            </div>
-                            <pre><code># My API Keys (never commit this file!)
-AIRTABLE_API_KEY=your_key_here
-OPENAI_API_KEY=your_key_here
-HUBSPOT_API_KEY=your_key_here</code></pre>
-                        </div>
-
-                        <p>Your <code>.gitignore</code> file (from the templates) already includes <code>.env</code>, so it won't be uploaded to GitHub. Ask Claude to help you set up any API connections—it will use the <code>.env</code> pattern automatically.</p>
 
                         <h4 style="margin-top: 24px;">Refactoring Existing Code</h4>
                         <p>When you need to restructure or improve an existing project, Claude can help—but refactoring requires a disciplined approach:</p>
