@@ -1102,7 +1102,8 @@ a:hover {
     flex: 1;
 }
 
-.callout-content strong {
+/* Only a callout's leading bold is its title; bold words later in the text stay inline. */
+.callout-content > strong:first-child {
     display: block;
     margin-bottom: var(--space-xs);
 }
@@ -1703,6 +1704,14 @@ kbd {
     padding: 2px 6px;
     border-radius: var(--radius-sm);
     font-size: 0.875rem;
+}
+
+/* Key caps on the dark checkpoint panel: light text needs a dark key in both themes */
+.checkpoint kbd {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.45);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .checkpoint-complete {
@@ -2306,6 +2315,20 @@ body[data-os="windows"] .os-specific.windows {
 
 body[data-os="windows"] li.os-specific.windows {
     display: list-item;
+}
+
+/* Inline and table pieces keep their own display when shown */
+body[data-os="windows"] span.os-specific.windows,
+body[data-os="windows"] code.os-specific.windows {
+    display: inline;
+}
+
+body[data-os="windows"] kbd.os-specific.windows {
+    display: inline-block;
+}
+
+body[data-os="windows"] tr.os-specific.windows {
+    display: table-row;
 }
 
 /* ==========================================================================
