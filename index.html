@@ -2154,8 +2154,10 @@
                         <span class="topic-sep">·</span>
                         <a href="#advanced-api-keys">Managing API Keys</a>
                     </div>
-                    <h4>Working Remotely</h4>
+                    <h4>Working While You're Away</h4>
                     <div class="topic-links">
+                        <a href="#advanced-schedule">Jobs on a Schedule</a>
+                        <span class="topic-sep">·</span>
                         <a href="#advanced-remote">Accessing Claude from Anywhere</a>
                     </div>
                 </div>
@@ -2641,13 +2643,50 @@ with a count of contacts per company.</code></pre>
                     </div>
                 </div>
 
-                <!-- ======================== WORKING REMOTELY ======================== -->
-                <h4 class="section-group-heading">Working Remotely</h4>
+                <!-- ======================== WORKING WHILE YOU'RE AWAY ======================== -->
+                <h4 class="section-group-heading">Working While You're Away</h4>
+
+                <!-- Jobs on a Schedule -->
+                <div class="content-block" id="advanced-schedule">
+                    <h3>Jobs on a Schedule</h3>
+                    <p><strong>What it is:</strong> a scheduled task starts Claude on a job at a time you choose: every Monday at 7, every morning, the first of the month. Good first jobs read and summarise, such as a Monday summary of last week's sales file or a morning list of emails that need a reply.</p>
+
+                    <p><strong>Set one up:</strong> in the desktop app's <strong>Code</strong> tab, click <strong>Scheduled</strong> in the sidebar, then <strong>New task</strong> (older versions say Routines). In Claude Code, type <code>/schedule</code>.</p>
+
+                    <table class="info-table">
+                        <thead>
+                            <tr>
+                                <th style="text-align: left;">Kind</th>
+                                <th style="text-align: left;">Runs</th>
+                                <th style="text-align: left;">Can reach</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Local task</strong> (desktop app)</td>
+                                <td>Only while the app is open and your computer is awake</td>
+                                <td>Files and tools on your computer</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cloud task</strong> (desktop app or <code>/schedule</code>)</td>
+                                <td>Even with your computer off</td>
+                                <td>Your GitHub projects and the connectors you include, not files on your computer</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="callout callout-warning">
+                        <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
+                        <div class="callout-content">
+                            <strong>Start with jobs that read and summarise.</strong> Don't schedule anything that sends, buys or deletes. A cloud task includes all your connectors unless you remove them, so remove the ones it doesn't need. Read the first few results before you rely on it.
+                        </div>
+                    </div>
+                </div>
 
                 <!-- Accessing Claude from Anywhere -->
                 <div class="content-block" id="advanced-remote">
                     <h3>Accessing Claude from Anywhere</h3>
-                    <p><strong>What it is:</strong> Once you're comfortable with Claude Code on your desktop, the next question is: what if you're away from your desk? Claude has three ways to stay connected to your running session remotely — from your phone, a browser, or a messaging app.</p>
+                    <p><strong>What it is:</strong> three ways to start, check or steer Claude Code work when you're away from your desk.</p>
 
                     <table class="info-table">
                         <thead>
@@ -2660,50 +2699,40 @@ with a count of contacts per company.</code></pre>
                         <tbody>
                             <tr>
                                 <td><strong>Remote Control</strong></td>
-                                <td>Drive your local session from a browser or phone — full two-way conversation</td>
-                                <td>Steering work in progress while away from your desk</td>
+                                <td>Drive the Claude Code session on your computer from the Claude phone app or a browser, with all its files and tools</td>
+                                <td>Steering work in progress</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cloud sessions</strong></td>
+                                <td>Start or check a task at claude.ai/code or in the Claude phone app's <strong>Code</strong> tab. It runs on Anthropic's computers from your project's copy on GitHub, so it keeps going with your laptop closed</td>
+                                <td>Handing off a task and walking away</td>
                             </tr>
                             <tr>
                                 <td><strong>Channels</strong></td>
-                                <td>Chat with your Claude session via Telegram, Discord, or iMessage</td>
-                                <td>Quick messages and check-ins from anywhere</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Dispatch</strong> (Desktop app)</td>
-                                <td>A standing conversation in the Desktop app's Cowork tab that you can message from the Claude mobile app; it runs tasks on your computer while you're away</td>
-                                <td>Delegating a task while you're away — fire and forget</td>
+                                <td>Message your running session through <span class="os-text" data-mac="Telegram, Discord or iMessage" data-windows="Telegram or Discord">Telegram, Discord or iMessage</span></td>
+                                <td>Quick check-ins from a chat app</td>
                             </tr>
                         </tbody>
                     </table>
 
-                    <p><strong>Remote Control</strong> (available on all plans):</p>
-                    <ol class="step-list">
-                        <li>Start a remote session: <code>claude --remote-control</code> (or <code>/remote-control</code> from an existing session)</li>
-                        <li>Scan the QR code with your phone, or open the session URL in any browser</li>
-                        <li>You're now driving the same local session — your files, tools, and MCP servers are all there</li>
-                    </ol>
+                    <p><strong>Remote Control:</strong> start Claude with <code>claude --remote-control</code> (or type <code>/remote-control</code> in a session), then scan the QR code with your phone or open the link in any browser. On Team and Enterprise plans an owner has to switch it on first.</p>
 
-                    <p><strong>Channels — Telegram example</strong> (research preview; on Team/Enterprise an admin has to enable it):</p>
-                    <ol class="step-list">
-                        <li>Create a Telegram bot via <a href="https://t.me/BotFather" target="_blank">BotFather</a> — copy the token</li>
-                        <li>Install the plugin: <code>/plugin install telegram@claude-plugins-official</code></li>
-                        <li>Configure: <code>/telegram:configure &lt;token&gt;</code></li>
-                        <li>Restart with channels: <code>claude --channels plugin:telegram@claude-plugins-official</code></li>
-                        <li>Text your bot on Telegram — pair with the code it returns, then lock access to your account</li>
-                    </ol>
-                    <p>Discord and iMessage follow the same pattern. iMessage requires no bot setup on macOS — it reads your Messages database directly.</p>
+                    <p><strong>Channels</strong> are a research preview and take more setup: they need <a href="https://bun.sh" target="_blank">Bun</a> (a small program the channel plugins run on; check with <code>bun --version</code>, or ask Claude to install it), a plugin, and for Telegram or Discord a bot of your own. Follow the <a href="https://code.claude.com/docs/en/channels" target="_blank">Channels guide</a>.</p>
+                    <p class="os-specific mac">iMessage needs no bot. On first use, macOS asks to give VS Code Full Disk Access so the plugin can read your Messages: click Allow.</p>
 
                     <div class="callout callout-warning">
                         <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
                         <div class="callout-content">
-                            <strong>Your machine must stay on.</strong> All three methods run against your local Claude Code session. If your computer sleeps or the session closes, the connection drops. For always-on access, run Claude in a persistent terminal (e.g., <code>tmux</code> or <code>screen</code>).
+                            <strong>Remote Control and Channels need your computer.</strong> They run against the Claude session on your computer, so it must stay on with that session open. Cloud sessions don't need your computer.
+                            <span class="os-specific mac">To stop the Mac sleeping when idle, start Claude with <code>caffeinate -i claude --remote-control</code>.</span>
+                            <span class="os-specific windows">In Windows Settings, search for "sleep" and set the PC never to sleep while plugged in.</span>
                         </div>
                     </div>
 
                     <div class="callout callout-tip">
                         <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
                         <div class="callout-content">
-                            <strong>Start with Remote Control.</strong> It requires no extra installs and gives you the fullest experience. Try Channels later when you want a lighter, message-based workflow.
+                            <strong>Start with Remote Control.</strong> It needs no extra installs and gives you the full session. Try Channels later if you want a lighter, message-based check-in.
                         </div>
                     </div>
                 </div>
