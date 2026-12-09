@@ -3,6 +3,7 @@
 Run after any change to sections, steps, topics or tabs:
     ../venv/bin/python tools/section_links.py      (needs beautifulsoup4)
 """
+import copy
 import datetime
 import pathlib
 
@@ -12,20 +13,29 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://sjmoorad1.github.io/scottAI_guide/"
 
 
-def heading_text(h):
-    """Heading text with Mac/Windows variants shown as 'Mac / Windows'."""
+def _text(h, os_name):
+    """Visible heading text as one OS view shows it."""
+    h = copy.copy(h)
     for span in h.select(".os-text[data-mac][data-windows]"):
-        mac, win = span["data-mac"], span["data-windows"]
-        span.replace_with(mac if mac == win else f"{mac} (Mac) / {win} (Windows)")
-    mac = h.select_one(".os-specific.mac")
-    win = h.select_one(".os-specific.windows")
-    if mac and win:
-        m, w = mac.get_text(" ", strip=True), win.get_text(" ", strip=True)
-        for span in h.select(".os-specific"):
-            span.decompose()
-        rest = h.get_text(" ", strip=True)
-        return f"{m} Mac / {w} Windows {rest}".replace("  ", " ").strip()
+        span.replace_with(span[f"data-{os_name}"])
+    other = "windows" if os_name == "mac" else "mac"
+    for span in h.select(f".os-specific.{other}"):
+        span.decompose()
     return " ".join(h.get_text("", strip=False).split())
+
+
+def heading_text(h, el=None):
+    """Heading text; where the views differ, 'Mac text (Mac) / Windows text (Windows): shared rest'."""
+    m, w = _text(h, "mac"), _text(h, "windows")
+    if m == w:
+        text = m
+    else:
+        (mp, _, mr), (wp, _, wr) = m.partition(":"), w.partition(":")
+        text = f"{mp} (Mac) / {wp} (Windows):{mr}" if mr == wr and mr else f"{m} (Mac) / {w} (Windows)"
+    classes = (el or h).get("class") or []
+    if "os-specific" in classes:
+        text += " (Mac only)" if "mac" in classes else " (Windows only)" if "windows" in classes else ""
+    return text
 
 
 def main():
@@ -49,12 +59,13 @@ def main():
         h2 = s.find("h2")
         items = []
         for el in s.select("[id]"):
-            if el is s or el.name in ("span", "input", "button", "svg", "use") or el["id"].endswith("-status"):
+            if (el is s or el.name in ("span", "input", "button", "svg", "use") or el["id"].endswith("-status")
+                    or "tab-content" in (el.get("class") or [])):  # tabs are named in Reference Tabs below
                 continue
             h = el if el.name in ("h3", "h4") else el.find(["h3", "h4"])
             if not h:
                 continue
-            items.append((heading_text(h), el["id"]))
+            items.append((heading_text(h, el), el["id"]))
         if items:
             out += ["---", "", f"## {heading_text(h2) if h2 else s['id']}", ""]
             for title, anchor in items:

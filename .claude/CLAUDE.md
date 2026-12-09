@@ -65,7 +65,7 @@ Tips appear in TWO places by design (training reinforcement, not a DRY violation
 1. **In-context** within the relevant Phase (where they're actionable during setup)
 2. **In the Tips tab** within Reference (where they're browsable later)
 
-**When updating a tip, update BOTH locations.** Search for the tip text to find both instances.
+**When updating a tip, update BOTH locations.** Both copies' outer elements carry the same `data-tip="key"`: search for the key to find them. A new pair gets a new key on both copies. `python3 tools/tipcheck.py` fails when a pair differs; run it before committing a tip change.
 
 ## Session Log
 `SESSION_LOG.md` prevents amnesia between sessions. **Keep entries brief** - 2-4 bullet points max. Just enough to resume context, not documentation.

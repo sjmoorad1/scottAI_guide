@@ -84,16 +84,16 @@ https://sjmoorad1.github.io/scottAI_guide/#step-1-1
 **Step 1.2: Find the Terminal**
 https://sjmoorad1.github.io/scottAI_guide/#step-1-2
 
-**Step 1.3: Install Homebrew**
+**Step 1.3: Install Homebrew (Mac only)**
 https://sjmoorad1.github.io/scottAI_guide/#step-1-3-mac
 
-**Step 1.4 (Mac) / 3 (Windows): Install Python**
+**Step 1.4 (Mac) / Step 1.3 (Windows): Install Python**
 https://sjmoorad1.github.io/scottAI_guide/#step-1-4
 
-**Step 1.5 (Mac) / 4 (Windows): Install Git**
+**Step 1.5 (Mac) / Step 1.4 (Windows): Install Git**
 https://sjmoorad1.github.io/scottAI_guide/#step-1-5
 
-**Step 1.6 (Mac) / 5 (Windows): Create Projects Folder**
+**Step 1.6 (Mac) / Step 1.5 (Windows): Create Projects Folder**
 https://sjmoorad1.github.io/scottAI_guide/#step-1-6
 
 ---
@@ -236,9 +236,6 @@ https://sjmoorad1.github.io/scottAI_guide/#level3-complete
 ## Reference
 
 **From Theory to Reality: What Actually Works**
-https://sjmoorad1.github.io/scottAI_guide/#tab-tips
-
-**From Theory to Reality: What Actually Works**
 https://sjmoorad1.github.io/scottAI_guide/#tips-theory
 
 **Working with Claude**
@@ -264,12 +261,6 @@ https://sjmoorad1.github.io/scottAI_guide/#tips-shortcuts
 
 **Safety Basics**
 https://sjmoorad1.github.io/scottAI_guide/#tips-safety
-
-**Navigation**
-https://sjmoorad1.github.io/scottAI_guide/#tab-commands
-
-**What a good spec holds**
-https://sjmoorad1.github.io/scottAI_guide/#tab-prd
 
 ---
 

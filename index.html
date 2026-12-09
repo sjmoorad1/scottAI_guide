@@ -2027,7 +2027,7 @@
 
                     <p><strong>What carries to a fresh conversation:</strong> files on disk, CLAUDE.md, SESSION_LOG.md, Claude's own notes (<code>/memory</code>) and git history. <strong>What doesn't:</strong> the conversation itself. If it isn't in a file, it isn't kept.</p>
 
-                    <div class="callout callout-tip">
+                    <div class="callout callout-tip" data-tip="fresh-start">
                         <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
                         <div class="callout-content">
                             <strong>Two failed corrections? Start clean.</strong> Type <code>/clear</code> and send one better request that folds in what you learned, instead of correcting a third time.
@@ -2170,6 +2170,7 @@ with the Q3 file. What's different and how do I fix it?</code></pre>
 
                 <!-- APIs and Keys -->
                 <div class="content-block" id="advanced-apis">
+                    <span id="advanced-api-keys" aria-hidden="true"></span><!-- earlier anchor, kept so shared links still land here -->
                     <h3>APIs and Keys</h3>
                     <p><strong>What it is:</strong> an API lets a script talk to another service: pull records from Airtable, send email through SendGrid, sync with HubSpot. Check <a href="#advanced-connectors" class="inline-link">Connectors</a> first, which need no code. Use an API when a service has no connector, or when a script must run on its own.</p>
 
@@ -2193,7 +2194,7 @@ requests too fast, wait and retry.</code></pre>
 
                     <p><strong>Several services?</strong> Use clear names (<code>HUBSPOT_API_KEY</code>, not <code>KEY1</code>) and ask Claude for a <code>.env.example</code> file listing the names without values, so a colleague knows which keys to get.</p>
 
-                    <div class="callout callout-warning">
+                    <div class="callout callout-warning" data-tip="api-key-warning">
                         <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
                         <div class="callout-content">
                             <strong>Never paste a key into the conversation or into code.</strong> A key typed to Claude becomes part of the conversation, which is sent to Anthropic and saved so it can be resumed; a key in code ends up on GitHub. Put keys in .env yourself and refer to them by name.
@@ -2468,6 +2469,7 @@ routes, services, and templates folders.</code></pre>
 
                 <!-- Databases Beyond SQLite -->
                 <div class="content-block" id="level3-databases">
+                    <span id="advanced-sqlserver" aria-hidden="true"></span><!-- earlier anchor, kept so shared links still land here -->
                     <h3>Databases Beyond SQLite</h3>
                     <p><strong>What it is:</strong> SQLite is one file on one computer. When several people use the app at once, when it runs in the cloud, or when you need your company's existing data, you move to a server database such as Azure SQL, SQL Server or PostgreSQL.</p>
 
@@ -2511,6 +2513,7 @@ handling and retry logic for cold starts. The database uses the
 
                 <!-- Deploying to the Cloud (one route: GitHub Actions) -->
                 <div class="content-block" id="level3-deploy">
+                    <span id="level3-cicd" aria-hidden="true"></span><!-- earlier anchor, kept so shared links still land here -->
                     <h3>Deploying to the Cloud</h3>
                     <p><strong>What it is:</strong> moving your app from your computer (<code>localhost</code>) to a server that's always on. Azure App Service is managed hosting: you hand it your code and it runs it. This guide uses one route, <strong>GitHub Actions</strong>: a GitHub feature that runs your checks and deploys the app each time you push to main (developers call this CI/CD).</p>
 
@@ -2884,7 +2887,7 @@ base.html with:
                         <h4 id="tips-apis" style="margin-top: 24px;">APIs and Keys</h4>
                         <p>An API key is a password your script uses to reach another service (Airtable, HubSpot, Google Sheets). Keys live in your project's <code>.env</code> file, which the <code>.gitignore</code> from Phase 3 keeps off GitHub. <a href="#advanced-apis" class="inline-link">The full pattern, with an example prompt →</a></p>
 
-                        <div class="callout callout-warning" style="margin: 12px 0;">
+                        <div class="callout callout-warning" style="margin: 12px 0;" data-tip="api-key-warning">
                             <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
                             <div class="callout-content">
                                 <strong>Never paste a key into the conversation or into code.</strong> A key typed to Claude becomes part of the conversation, which is sent to Anthropic and saved so it can be resumed; a key in code ends up on GitHub. Put keys in .env yourself and refer to them by name.
@@ -2952,7 +2955,7 @@ base.html with:
                             </div>
                         </div>
 
-                        <div class="callout callout-tip">
+                        <div class="callout callout-tip" data-tip="fresh-start">
                             <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
                             <div class="callout-content">
                                 <strong>Two failed corrections? Start clean.</strong> Type <code>/clear</code> and send one better request that folds in what you learned, instead of correcting a third time.
