@@ -2872,7 +2872,7 @@ base.html with:
                     <div class="tab-buttons">
                         <button class="tab-btn active" data-tab="tips">Tips & Best Practices</button>
                         <button class="tab-btn" data-tab="commands">Commands</button>
-                        <button class="tab-btn" data-tab="prd">PRD Template</button>
+                        <button class="tab-btn" data-tab="prd">Spec Template</button>
                         <button class="tab-btn" data-tab="glossary">Glossary</button>
                         <button class="tab-btn" data-tab="troubleshoot">Troubleshooting</button>
                         <button class="tab-btn" data-tab="resources">Resources</button>
@@ -3246,9 +3246,9 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                             <h4>Navigation</h4>
                             <table class="command-table">
                                 <tr>
-                                    <td><code class="os-text" data-mac="pwd" data-windows="cd">pwd</code></td>
-                                    <td>Show current folder</td>
-                                    <td><button class="copy-btn small" data-copy-mac="pwd" data-copy-windows="cd">Copy</button></td>
+                                    <td><code>pwd</code></td>
+                                    <td>Show the terminal's current folder</td>
+                                    <td><button class="copy-btn small" data-copy="pwd">Copy</button></td>
                                 </tr>
                                 <tr>
                                     <td><code class="os-text" data-mac="ls" data-windows="dir">ls</code></td>
@@ -3269,7 +3269,7 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                         </div>
 
                         <div class="command-category">
-                            <h4>Python & Virtual Environment</h4>
+                            <h4>Python &amp; Virtual Environment</h4>
                             <table class="command-table">
                                 <tr>
                                     <td><code class="os-text" data-mac="python3 -m venv venv" data-windows="python -m venv venv">python3 -m venv venv</code></td>
@@ -3290,62 +3290,12 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                         </div>
 
                         <div class="command-category">
-                            <h4>Claude CLI</h4>
+                            <h4>Claude Code</h4>
                             <table class="command-table">
                                 <tr>
                                     <td><code>claude</code></td>
-                                    <td>Start Claude</td>
+                                    <td>(Terminal) Start Claude</td>
                                     <td><button class="copy-btn small" data-copy="claude">Copy</button></td>
-                                </tr>
-                                <tr>
-                                    <td><code>/exit</code></td>
-                                    <td>Exit Claude</td>
-                                    <td><button class="copy-btn small" data-copy="/exit">Copy</button></td>
-                                </tr>
-                                <tr>
-                                    <td><code>/model</code></td>
-                                    <td>Switch model mid-session</td>
-                                    <td><button class="copy-btn small" data-copy="/model">Copy</button></td>
-                                </tr>
-                                <tr>
-                                    <td><code>/effort</code></td>
-                                    <td>Set effort level (low, medium, high, xhigh, max)</td>
-                                    <td><button class="copy-btn small" data-copy="/effort">Copy</button></td>
-                                </tr>
-                                <tr>
-                                    <td><code>/plan</code></td>
-                                    <td>Run the request that follows in Plan mode (propose first, act after you approve)</td>
-                                    <td><button class="copy-btn small" data-copy="/plan ">Copy</button></td>
-                                </tr>
-                                <tr>
-                                    <td><code>/rewind</code></td>
-                                    <td>Roll back Claude's file edits and/or the conversation to an earlier point (same as <kbd>Esc</kbd> <kbd>Esc</kbd>)</td>
-                                    <td><button class="copy-btn small" data-copy="/rewind">Copy</button></td>
-                                </tr>
-                                <tr>
-                                    <td><code>/compact</code></td>
-                                    <td>Summarize conversation to save context</td>
-                                    <td><button class="copy-btn small" data-copy="/compact">Copy</button></td>
-                                </tr>
-                                <tr>
-                                    <td><code>/clear</code></td>
-                                    <td>Start a fresh conversation in the same session</td>
-                                    <td><button class="copy-btn small" data-copy="/clear">Copy</button></td>
-                                </tr>
-                                <tr>
-                                    <td><code>/mcp</code></td>
-                                    <td>See and toggle connected tools (Google Drive, Slack, databases…)</td>
-                                    <td><button class="copy-btn small" data-copy="/mcp">Copy</button></td>
-                                </tr>
-                                <tr>
-                                    <td><code>/config</code></td>
-                                    <td>Settings menu (theme, thinking, notifications…)</td>
-                                    <td><button class="copy-btn small" data-copy="/config">Copy</button></td>
-                                </tr>
-                                <tr>
-                                    <td><code>/help</code></td>
-                                    <td>Show help</td>
-                                    <td><button class="copy-btn small" data-copy="/help">Copy</button></td>
                                 </tr>
                                 <tr>
                                     <td><code>claude --continue</code></td>
@@ -3358,9 +3308,84 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                                     <td><button class="copy-btn small" data-copy="claude --resume">Copy</button></td>
                                 </tr>
                                 <tr>
-                                    <td><code>claude doctor</code></td>
-                                    <td>(Terminal) Check the installation and settings</td>
-                                    <td><button class="copy-btn small" data-copy="claude doctor">Copy</button></td>
+                                    <td><code>/exit</code></td>
+                                    <td>Leave Claude</td>
+                                    <td><button class="copy-btn small" data-copy="/exit">Copy</button></td>
+                                </tr>
+                                <tr>
+                                    <td><code>/clear</code></td>
+                                    <td>Start a new conversation with empty context</td>
+                                    <td><button class="copy-btn small" data-copy="/clear">Copy</button></td>
+                                </tr>
+                                <tr>
+                                    <td><code>/compact</code></td>
+                                    <td>Summarize the conversation so far to free up room</td>
+                                    <td><button class="copy-btn small" data-copy="/compact">Copy</button></td>
+                                </tr>
+                                <tr>
+                                    <td><code>/rename</code></td>
+                                    <td>Name this conversation so you can find it in <code>claude --resume</code></td>
+                                    <td><button class="copy-btn small" data-copy="/rename ">Copy</button></td>
+                                </tr>
+                                <tr>
+                                    <td><code>/btw</code></td>
+                                    <td>Ask a side question without adding it to the conversation</td>
+                                    <td><button class="copy-btn small" data-copy="/btw ">Copy</button></td>
+                                </tr>
+                                <tr>
+                                    <td><code>/plan</code></td>
+                                    <td>Run the request that follows in Plan mode (propose first, act after you approve)</td>
+                                    <td><button class="copy-btn small" data-copy="/plan ">Copy</button></td>
+                                </tr>
+                                <tr>
+                                    <td><code>/rewind</code></td>
+                                    <td>Roll back Claude's file edits, the conversation, or both, to an earlier point (same as <kbd>Esc</kbd> <kbd>Esc</kbd>)</td>
+                                    <td><button class="copy-btn small" data-copy="/rewind">Copy</button></td>
+                                </tr>
+                                <tr>
+                                    <td><code>/model</code></td>
+                                    <td>Change the model; press <kbd>s</kbd> in the list to switch for this session only</td>
+                                    <td><button class="copy-btn small" data-copy="/model">Copy</button></td>
+                                </tr>
+                                <tr>
+                                    <td><code>/effort</code></td>
+                                    <td>Set effort: low, medium, high, xhigh, max, or auto for the default</td>
+                                    <td><button class="copy-btn small" data-copy="/effort">Copy</button></td>
+                                </tr>
+                                <tr>
+                                    <td><code>/code-review</code></td>
+                                    <td>A fresh reviewer checks your current changes for bugs</td>
+                                    <td><button class="copy-btn small" data-copy="/code-review">Copy</button></td>
+                                </tr>
+                                <tr>
+                                    <td><code>/memory</code></td>
+                                    <td>Open your CLAUDE.md files and Claude's own memory notes</td>
+                                    <td><button class="copy-btn small" data-copy="/memory">Copy</button></td>
+                                </tr>
+                                <tr>
+                                    <td><code>/usage</code></td>
+                                    <td>See your plan's usage limits and where you stand</td>
+                                    <td><button class="copy-btn small" data-copy="/usage">Copy</button></td>
+                                </tr>
+                                <tr>
+                                    <td><code>/mcp</code></td>
+                                    <td>See and toggle connected tools (Google Drive, Slack, databases)</td>
+                                    <td><button class="copy-btn small" data-copy="/mcp">Copy</button></td>
+                                </tr>
+                                <tr>
+                                    <td><code>/config</code></td>
+                                    <td>Settings menu (theme, notifications and more)</td>
+                                    <td><button class="copy-btn small" data-copy="/config">Copy</button></td>
+                                </tr>
+                                <tr>
+                                    <td><code>/doctor</code></td>
+                                    <td>Check your installation, settings and CLAUDE.md files, and fix problems (<code>claude doctor</code> in the terminal)</td>
+                                    <td><button class="copy-btn small" data-copy="/doctor">Copy</button></td>
+                                </tr>
+                                <tr>
+                                    <td><code>/help</code></td>
+                                    <td>Show help</td>
+                                    <td><button class="copy-btn small" data-copy="/help">Copy</button></td>
                                 </tr>
                             </table>
                         </div>
@@ -3422,7 +3447,7 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                                 </tr>
                                 <tr>
                                     <td><kbd>Esc</kbd> <kbd>Esc</kbd></td>
-                                    <td>Rewind — roll back edits and/or conversation (input box must be empty)</td>
+                                    <td>Rewind: roll back edits, the conversation, or both (input box must be empty)</td>
                                     <td></td>
                                 </tr>
                                 <tr>
@@ -3452,17 +3477,17 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                                     <td></td>
                                 </tr>
                                 <tr>
-                                    <td><kbd>Ctrl</kbd>+<kbd>U</kbd></td>
-                                    <td>Delete entire line</td>
+                                    <td><kbd class="os-text" data-mac="Ctrl+U" data-windows="Esc">Ctrl+U</kbd></td>
+                                    <td>Clear the whole line</td>
                                     <td></td>
                                 </tr>
                                 <tr>
-                                    <td><kbd>Ctrl</kbd>+<kbd>A</kbd></td>
+                                    <td><kbd class="os-text" data-mac="Ctrl+A" data-windows="Home">Ctrl+A</kbd></td>
                                     <td>Jump to start of line</td>
                                     <td></td>
                                 </tr>
                                 <tr>
-                                    <td><kbd>Ctrl</kbd>+<kbd>E</kbd></td>
+                                    <td><kbd class="os-text" data-mac="Ctrl+E" data-windows="End">Ctrl+E</kbd></td>
                                     <td>Jump to end of line</td>
                                     <td></td>
                                 </tr>
@@ -3472,50 +3497,48 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
 
                     <div class="tab-content" id="tab-prd">
                         <div class="prd-content">
-                            <p><strong>A PRD (Product Requirements Document)</strong> helps you define initial requirements before building. For complex projects, spending 10 minutes on a PRD saves hours of rework.</p>
+                            <p><strong>A spec (SPEC.md) is the brief for a piece of work:</strong> what problem it solves, for whom, and what "done" means. Ten minutes on it saves hours of rework. Don't write it from a blank page: let Claude interview you and write it, then read it and correct anything it got wrong.</p>
 
-                            <div class="callout callout-info">
-                                <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-info"/></svg>
-                                <div class="callout-content">
-                                    <strong>PRD → PROJECT.md</strong><br>
-                                    A PRD is great for initial planning, but it gets stale as the project evolves. Once you've captured your requirements, transfer the key points into <code>PROJECT.md</code>—that's the living document you and Claude maintain throughout the project. Your project templates include a <code>PROJECT.md</code> ready for this.
+                            <div class="code-block example-prompt-block">
+                                <div class="code-header">
+                                    <span class="code-label">Inside Claude</span>
+                                    <button class="copy-btn" data-copy="Interview me about this project, one question at a time, until you could write its brief. Save the brief as SPEC.md (the problem, who uses it, what it must do, the data, real examples, what done means, out of scope, open questions). Then fill in the placeholders in CLAUDE.md.">
+                                        <span class="copy-text">Copy</span>
+                                        <span class="copied-text">Copied!</span>
+                                    </button>
                                 </div>
+                                <pre><code>Interview me about this project, one question at a time, until you could write its brief. Save the brief as SPEC.md (the problem, who uses it, what it must do, the data, real examples, what done means, out of scope, open questions). Then fill in the placeholders in CLAUDE.md.</code></pre>
                             </div>
 
-                            <h4>Key Sections</h4>
+                            <h4>What a good spec holds</h4>
                             <div class="prd-template">
                                 <div class="prd-section">
-                                    <strong>1. Problem Statement</strong>
-                                    <p>What problem are you solving? Why does it matter? Who feels this pain?</p>
+                                    <strong>1. The problem</strong>
+                                    <p>What is slow, wrong or missing today, who feels it, and what it costs.</p>
                                 </div>
                                 <div class="prd-section">
-                                    <strong>2. Goals & Success Metrics</strong>
-                                    <p>What does success look like? How will you measure it?</p>
+                                    <strong>2. Who uses it</strong>
+                                    <p>Each kind of user, what they need to get done, and how often.</p>
                                 </div>
                                 <div class="prd-section">
-                                    <strong>3. User Stories</strong>
-                                    <p>As a [type of user], I want to [action] so that [benefit].</p>
+                                    <strong>3. What it must do</strong>
+                                    <p>A short numbered list, each item something you could check.</p>
                                 </div>
                                 <div class="prd-section">
-                                    <strong>4. Functional Requirements</strong>
-                                    <p>What must it do? List specific features and behaviors.</p>
+                                    <strong>4. The data</strong>
+                                    <p>Where each input comes from and who owns it, and which figure is the official one when two sources disagree.</p>
                                 </div>
                                 <div class="prd-section">
-                                    <strong>5. Non-Functional Requirements</strong>
-                                    <p>Performance, security, compatibility, constraints.</p>
+                                    <strong>5. Real examples and done means</strong>
+                                    <p>Two or three real cases with the answer you expect: the test the finished work must pass.</p>
                                 </div>
                                 <div class="prd-section">
-                                    <strong>6. Out of Scope</strong>
-                                    <p>What are you explicitly NOT building? Prevents scope creep.</p>
+                                    <strong>6. Out of scope and open questions</strong>
+                                    <p>What you are not building yet, and what still needs an answer, with who owns it.</p>
                                 </div>
                             </div>
 
-                            <div class="callout callout-tip">
-                                <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
-                                <div class="callout-content">
-                                    <strong>Let Claude help write it.</strong> Start with: "Help me write a PRD for [your project idea]. Ask me questions to clarify requirements."
-                                </div>
-                            </div>
+                            <p>Prefer to fill it in yourself? <a href="templates/SPEC.md" download class="download-link">Download SPEC.md</a> and save it in the project folder. Keep it current: when a decision changes the brief, ask Claude to update SPEC.md in the same piece of work.</p>
                         </div>
                     </div>
 
@@ -3655,14 +3678,59 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                     <div class="tab-content" id="tab-troubleshoot">
                         <div class="troubleshoot-list">
                             <details class="troubleshoot-item">
-                                <summary><strong>"Command not found"</strong></summary>
+                                <summary><strong class="os-text" data-mac="&quot;claude: command not found&quot;" data-windows="&quot;claude is not recognized&quot;">"claude: command not found"</strong></summary>
                                 <div class="troubleshoot-content">
-                                    <p>The tool isn't installed or isn't in your PATH.</p>
+                                    <p>The terminal can't find Claude on its PATH (the list of folders it searches for commands).</p>
+                                    <ul>
+                                        <li><span class="os-text" data-mac="Type exit and open a fresh terminal (Ctrl+`): terminals that were already open don't see new PATH entries." data-windows="Close and reopen VS Code completely: terminals that were already open don't see new PATH entries.">Type exit and open a fresh terminal (Ctrl+`): terminals that were already open don't see new PATH entries.</span></li>
+                                        <li>Still not found? Run the PATH fix in <a href="#step-2-1" class="inline-link">Step 2.1</a>, then try again.</li>
+                                        <li>Still stuck? <code>claude doctor</code> checks the installation and says what's wrong.</li>
+                                    </ul>
+                                </div>
+                            </details>
+                            <details class="troubleshoot-item">
+                                <summary><strong>Other tools: "command not found"</strong></summary>
+                                <div class="troubleshoot-content">
+                                    <p>The tool isn't installed or isn't on your PATH.</p>
                                     <ul>
                                         <li>Close and reopen VS Code</li>
-                                        <li class="os-specific mac">Make sure you ran the "Next steps" after Homebrew</li>
+                                        <li class="os-specific mac">Make sure you ran the "Next steps" after Homebrew (<a href="#step-1-3-mac" class="inline-link">Step 1.3</a>)</li>
                                         <li>Try reinstalling the tool</li>
                                     </ul>
+                                </div>
+                            </details>
+                            <details class="troubleshoot-item os-specific mac">
+                                <summary><strong>Installed Claude with Homebrew earlier?</strong></summary>
+                                <div class="troubleshoot-content">
+                                    <p>Homebrew installs of Claude Code don't update themselves, and the standard <code>claude-code</code> cask runs about a week behind. Switch to the official installer, which updates in the background. Your settings in <code>~/.claude</code> are untouched.</p>
+                                    <div class="code-block">
+                                        <div class="code-header">
+                                            <span class="code-label">Terminal</span>
+                                            <button class="copy-btn" data-copy="brew uninstall --cask claude-code 2>/dev/null; brew uninstall --cask claude-code@latest 2>/dev/null; curl -fsSL https://claude.ai/install.sh | bash">
+                                                <span class="copy-text">Copy</span>
+                                                <span class="copied-text">Copied!</span>
+                                            </button>
+                                        </div>
+                                        <pre><code>brew uninstall --cask claude-code 2>/dev/null; brew uninstall --cask claude-code@latest 2>/dev/null; curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+                                    </div>
+                                    <p>Open a fresh terminal and check with <code>claude --version</code>. From then on, don't <code>brew upgrade</code> Claude.</p>
+                                </div>
+                            </details>
+                            <details class="troubleshoot-item">
+                                <summary><strong>The installer is blocked on your computer</strong></summary>
+                                <div class="troubleshoot-content">
+                                    <p>Install with npm instead. It needs Node.js 22 or later: <span class="os-text" data-mac="run brew install node first." data-windows="download the LTS installer from nodejs.org, accept the defaults, then close and reopen VS Code.">run brew install node first.</span> Then:</p>
+                                    <div class="code-block">
+                                        <div class="code-header">
+                                            <span class="code-label">Terminal</span>
+                                            <button class="copy-btn" data-copy="npm install -g @anthropic-ai/claude-code@latest">
+                                                <span class="copy-text">Copy</span>
+                                                <span class="copied-text">Copied!</span>
+                                            </button>
+                                        </div>
+                                        <pre><code>npm install -g @anthropic-ai/claude-code@latest</code></pre>
+                                    </div>
+                                    <p class="os-specific mac">Never put <code>sudo</code> in front of it: an install that needs <code>sudo</code> can't update itself.</p>
                                 </div>
                             </details>
                             <details class="troubleshoot-item">
@@ -3679,73 +3747,52 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                             <details class="troubleshoot-item">
                                 <summary><strong>Claude made a mistake</strong></summary>
                                 <div class="troubleshoot-content">
-                                    <p>This is normal! AI isn't perfect. In order of how much it undoes:</p>
+                                    <p>This is normal. In order of how much it undoes:</p>
                                     <ul>
-                                        <li>Press <kbd>Esc</kbd> <kbd>Esc</kbd> with the input box empty (or type <code>/rewind</code>) and pick the message to roll back to — files, conversation, or both</li>
-                                        <li>Or just tell Claude: "That's not right. Undo that change." / "That broke something. Here's the error: [paste]. Fix it." / "Try a different approach."</li>
-                                        <li>If a command Claude ran changed something outside the project (a database, a file elsewhere), or a helper agent made the edit, rewind can't reach it — that's what your Git history is for (<code>git checkout -- .</code> restores committed files)</li>
+                                        <li>Press <kbd>Esc</kbd> <kbd>Esc</kbd> with the input box empty (or type <code>/rewind</code>) and pick the message to roll back to: files, conversation, or both</li>
+                                        <li>Or tell Claude: "That's not right. Undo that change." / "That broke something. Here's the error: [paste]. Fix it." / "Try a different approach."</li>
+                                        <li>If a command Claude ran or a helper agent changed a project file, rewind can't reach it: ask Claude to restore the file from your last commit. Git can't undo changes outside the project, such as a database, so switch to Plan or Manual before that kind of work.</li>
                                     </ul>
                                 </div>
                             </details>
                             <details class="troubleshoot-item">
-                                <summary><strong>Missing packages error</strong></summary>
+                                <summary><strong>"No module named ..." (missing packages)</strong></summary>
                                 <div class="troubleshoot-content">
-                                    <p>You probably forgot to activate your virtual environment.</p>
-                                    <p>Run: <code class="os-text" data-mac="source venv/bin/activate" data-windows="venv\Scripts\activate">source venv/bin/activate</code></p>
-                                    <p>Look for (venv) at the start of your prompt.</p>
+                                    <p>The project's venv probably isn't active. Run <code class="os-text" data-mac="source venv/bin/activate" data-windows="venv\Scripts\activate">source venv/bin/activate</code> and look for (venv) at the start of the prompt. If it's active and the error stays, ask Claude to install the missing package into the venv.</p>
                                 </div>
                             </details>
                             <details class="troubleshoot-item os-specific windows">
-                                <summary><strong>"Running scripts is disabled on this system" (PowerShell execution policy)</strong></summary>
+                                <summary><strong>"Running scripts is disabled on this system" after the execution policy step</strong></summary>
                                 <div class="troubleshoot-content">
-                                    <p>Run this once:</p>
-                                    <code>Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser</code>
-                                    <p style="margin-top: 10px;"><strong>Ran it, still blocked?</strong> Type <code>Get-ExecutionPolicy -List</code>. If <code>MachinePolicy</code> or <code>UserPolicy</code> shows anything other than <code>Undefined</code>, a company group policy is overriding you and the command above silently does nothing. Two ways out: ask IT to allow <code>RemoteSigned</code> for your account, or activate your venv from Command Prompt instead — open a <strong>Command Prompt</strong> terminal in VS Code (the dropdown next to <code>+</code>) and run <code>venv\Scripts\activate.bat</code>.</p>
+                                    <p>Type <code>Get-ExecutionPolicy -List</code>. If <code>MachinePolicy</code> or <code>UserPolicy</code> shows anything other than <code>Undefined</code>, a company policy overrides the setting from <a href="#step-3-1" class="inline-link">Step 3.1</a>. Ask IT to allow <code>RemoteSigned</code> for your account, or use a <strong>Command Prompt</strong> terminal (the dropdown next to <code>+</code>) and run <code>venv\Scripts\activate.bat</code>.</p>
                                 </div>
                             </details>
                             <details class="troubleshoot-item os-specific windows">
                                 <summary><strong>"Windows protected your PC" when running an installer</strong></summary>
                                 <div class="troubleshoot-content">
-                                    <p>That's SmartScreen being cautious about a download. Click <strong>More info</strong>, then <strong>Run anyway</strong>. If the button isn't there, your IT policy blocks unsigned installers — send IT the download link and ask them to install it (all the tools in this guide are standard, free developer software).</p>
+                                    <p>That's SmartScreen being cautious about a download. Click <strong>More info</strong>, then <strong>Run anyway</strong>. If the button isn't there, your IT policy blocks the installer: send IT the download link and ask them to install it (every tool in this guide is standard, free developer software).</p>
                                 </div>
                             </details>
                             <details class="troubleshoot-item os-specific windows">
-                                <summary><strong>Installer fails with a certificate / SSL / proxy error</strong></summary>
+                                <summary><strong>Installer fails with a certificate, SSL or proxy error</strong></summary>
                                 <div class="troubleshoot-content">
-                                    <p>Corporate networks often inspect web traffic, which breaks the <code>irm</code>, <code>curl</code>, <code>pip</code>, and <code>npm</code> downloads these tools rely on. Don't disable security to get around it. Try again off the corporate network (home Wi-Fi or a phone hotspot) — if it works there, ask IT to allow <code>claude.ai</code>, <code>github.com</code>, <code>pypi.org</code>, and <code>python.org</code> through the proxy.</p>
+                                    <p>Company networks often inspect web traffic, which breaks the <code>irm</code>, <code>pip</code> and <code>npm</code> downloads these tools rely on. Don't turn security off to get around it. Try again off the company network (home Wi-Fi or a phone hotspot); if it works there, ask IT to allow <code>claude.ai</code>, <code>github.com</code>, <code>pypi.org</code> and <code>python.org</code> through the proxy.</p>
                                 </div>
                             </details>
                             <details class="troubleshoot-item os-specific windows">
-                                <summary><strong>Typing <code>python</code> opens the Microsoft Store</strong></summary>
+                                <summary><strong><code>python</code> opens the Microsoft Store, or "python is not recognized"</strong></summary>
                                 <div class="troubleshoot-content">
-                                    <p>Windows ships a placeholder <code>python</code> that opens the Store when the real thing isn't on your PATH. Close and reopen VS Code first (installs don't reach open terminals). If it persists, follow "python is not recognized" below and reinstall with <strong>Add Python to PATH</strong> checked. <code>py --version</code> works regardless and confirms Python is installed.</p>
+                                    <ul>
+                                        <li>Close and reopen VS Code (installs don't reach terminals that were already open).</li>
+                                        <li>Click Start, open <strong>Manage app execution aliases</strong>, and check that <strong>Python (default)</strong> is on. If it already is, turn it off and on again.</li>
+                                        <li>If <code>py --version</code> shows a version, Python is installed and you can type <code>py</code> wherever this guide says <code>python</code>.</li>
+                                    </ul>
                                 </div>
                             </details>
                             <details class="troubleshoot-item os-specific windows">
                                 <summary><strong>Can't find the projects folder in File Explorer</strong></summary>
                                 <div class="troubleshoot-content">
-                                    <p>It's in your home folder, not Documents: <strong>This PC → C: → Users → your username → projects</strong>. (If Documents is synced to OneDrive, the Documents you see in File Explorer isn't the one the terminal uses — which is exactly why the guide keeps projects out of it.)</p>
-                                </div>
-                            </details>
-                            <details class="troubleshoot-item os-specific windows">
-                                <summary><strong>"claude is not recognized"</strong></summary>
-                                <div class="troubleshoot-content">
-                                    <p>Close and reopen VS Code completely — new PATH entries don't reach terminals that were already open. Still not recognized? The PATH fix is in <a href="#step-2-1" class="inline-link">Step 2.1 → Troubleshooting</a>.</p>
-                                </div>
-                            </details>
-                            <details class="troubleshoot-item os-specific windows">
-                                <summary><strong>"python is not recognized"</strong></summary>
-                                <div class="troubleshoot-content">
-                                    <p>You missed the "Add Python to PATH" checkbox during installation.</p>
-                                    <p><strong>To fix:</strong></p>
-                                    <ol>
-                                        <li>Open Settings → Apps → Installed apps</li>
-                                        <li>Find Python, click the three dots, and select Uninstall</li>
-                                        <li>Re-download from <a href="https://www.python.org/downloads/" target="_blank">python.org/downloads</a></li>
-                                        <li>Run the installer and <strong>check "Add Python to PATH"</strong> at the bottom</li>
-                                        <li>Click "Install Now"</li>
-                                        <li>Close and reopen VS Code</li>
-                                    </ol>
+                                    <p>It's in your home folder, not Documents: <strong>This PC, C:, Users, your username, projects</strong>. (If Documents is synced to OneDrive, the Documents you see in File Explorer isn't the one the terminal uses, which is why the guide keeps projects out of it.)</p>
                                 </div>
                             </details>
                         </div>

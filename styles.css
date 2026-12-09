@@ -1965,6 +1965,18 @@ kbd {
     width: 60px;
 }
 
+/* Copy buttons on the light command tables (the base button is styled for dark code blocks) */
+.command-table .copy-btn {
+    display: inline-flex;
+    background: var(--bg-tertiary);
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+}
+
+.command-table .copy-btn:hover {
+    background: var(--border-color);
+}
+
 /* Topic Index (anchor link lists at top of L2/L3) */
 .topic-index {
     background: var(--bg-secondary);
