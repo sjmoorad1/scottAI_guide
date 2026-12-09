@@ -218,7 +218,6 @@
         initExpandableContent();
         initTabs();
         initSearchFilter();
-        initGitignoreModal();
         updateProgressBar();
         applyOSSelection(state.os);
         applyTheme(state.theme);
@@ -803,41 +802,6 @@
     // Gitignore Download Modal
     // ==========================================
 
-    function initGitignoreModal() {
-        const downloadBtn = document.getElementById('gitignore-download-btn');
-        const modal = document.getElementById('gitignore-modal');
-        const cancelBtn = document.getElementById('gitignore-cancel');
-        const confirmBtn = document.getElementById('gitignore-confirm');
-
-        if (!downloadBtn || !modal) return;
-
-        downloadBtn.addEventListener('click', function(e) {
-            e.preventDefault();
-            modal.style.display = 'flex';
-        });
-
-        cancelBtn.addEventListener('click', function() {
-            modal.style.display = 'none';
-        });
-
-        confirmBtn.addEventListener('click', function() {
-            modal.style.display = 'none';
-        });
-
-        // Close on overlay click
-        modal.addEventListener('click', function(e) {
-            if (e.target === modal) {
-                modal.style.display = 'none';
-            }
-        });
-
-        // Close on Escape key
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && modal.style.display === 'flex') {
-                modal.style.display = 'none';
-            }
-        });
-    }
 
     // ==========================================
     // What's New Modal (fetches from CHANGELOG.md)

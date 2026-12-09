@@ -646,7 +646,7 @@
                     </div>
                 </div>
 
-                <p class="section-intro">Install the basic tools. Each step ends with a version check: if a tool is already installed and its check works, skip that step. You can stop after this phase and come back later.</p>
+                <p class="section-intro">Phases 1 to 5 set up Claude Code for building software. Using only the desktop app? You can stop after the <a href="#desktop" class="inline-link">Claude Desktop App</a> section. Install the basic tools. Each step ends with a version check: if a tool is already installed and its check works, skip that step. You can stop after this phase and come back later.</p>
 
                 <!-- Step 1.1: VS Code -->
                 <div class="step" id="step-1-1">
@@ -918,7 +918,7 @@
                 </div>
             </section>
 
-            <!-- PHASE 2: CLAUDE CLI -->
+            <!-- PHASE 2: CLAUDE CODE -->
             <section id="phase2" class="section">
                 <div class="section-header">
                     <span class="section-number">02</span>
@@ -1066,7 +1066,7 @@
                         <div class="callout callout-warning">
                             <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
                             <div class="callout-content">
-                                <strong>Working with company data?</strong> Turn off model training in <a href="https://claude.ai/settings/data-privacy-controls" target="_blank" class="inline-link">claude.ai Settings, Privacy</a> first. The details are in <a href="#overview" class="inline-link">Before you start</a>.
+                                <strong>Working with company data?</strong> Turn off model training in <a href="https://claude.ai/settings/data-privacy-controls" target="_blank" class="inline-link">claude.ai Settings, Privacy</a> first. The details are in <a href="#before-you-start" class="inline-link">Before you start</a>.
                             </div>
                         </div>
                     </div>
@@ -1269,10 +1269,6 @@
                                 </button>
                             </div>
                             <pre><code>Create a Python script called hello.py that prints "Hello! My AI assistant is working!"</code></pre>
-                        </div>
-
-                        <div class="screenshot">
-                            <img src="images/claude-code-demo.gif" alt="Claude Code in action" class="screenshot-gif">
                         </div>
 
                         <h4 style="margin: 20px 0 10px 0; color: var(--text-color);">Part C: Run it yourself (outside Claude)</h4>
@@ -1941,7 +1937,7 @@
                         <li><strong>Fresh start:</strong> type <code>/clear</code>, then "Build what SPEC.md describes." The build starts with a clean conversation and a written definition of done.</li>
                         <li><strong>Review against it:</strong> "Have a separate reviewer check the work against SPEC.md and report only what's wrong or missing, with an example for each."</li>
                     </ol>
-                    <p>SPEC.md takes the place of the PROJECT.md and ARCHITECTURE.md files earlier versions of this guide installed. For a checklist of what a good spec covers, see the <a href="#tab-prd" class="inline-link">PRD Template</a>.</p>
+                    <p>SPEC.md takes the place of the PROJECT.md and ARCHITECTURE.md files earlier versions of this guide installed. For a checklist of what a good spec covers, see the <a href="#tab-prd" class="inline-link">Spec Template</a>.</p>
                 </div>
 
                 <!-- Where Claude Remembers Things -->
@@ -2796,8 +2792,8 @@ base.html with:
                         <h4 id="tips-working">Working with Claude</h4>
                         <div class="tip-cards">
                             <div class="tip-card">
-                                <h4>Be Specific About Quality</h4>
-                                <p>Add phrases like "be thorough versus fast" or "test it thoroughly before telling me it's done." Claude will put in more effort when you signal that quality matters.</p>
+                                <h4>Ask for Proof, Not Effort</h4>
+                                <p>Phrases like "be thorough" add little: effort is a setting. Tell Claude how you will both know it worked, then ask for the proof. See <a href="#tips-theory" class="inline-link">Give Claude a Check, Then Ask for Proof</a>.</p>
                             </div>
                             <div class="tip-card">
                                 <h4>Ask for the Full Solution</h4>
@@ -3419,7 +3415,7 @@ base.html with:
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>PRD (Product Requirements Document)</strong></summary>
-                                <p>A structured document that captures what you're building, why, and how it should work. Essential for complex projects.</p>
+                                <p>Another name for a spec: what you're building, for whom, and how you'll know it works. This guide's version is SPEC.md, written by having Claude interview you (see the Spec Template tab).</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Project</strong></summary>
