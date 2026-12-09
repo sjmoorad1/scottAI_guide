@@ -1,58 +1,20 @@
-# Project Guidelines
+# <Project name>
 
-> **Claude — READ THIS FIRST:** This is your primary instruction file for this project. Follow these rules every session.
+## What this is
+<Two or three sentences: what it does, who uses it, what a wrong answer would cost.>
+Out of scope: <what we are not building>
+Full brief: SPEC.md, when there is one. Read it before you build a new feature.
 
-## What This Is
-Brief description of the project. *(Fill this in when setting up.)*
+## Commands
+- Python: ./venv/bin/python (Mac) or venv\Scripts\python.exe (Windows)
+- Run: <for example ./venv/bin/python main.py>
+- Check it works: <the one command or step that proves it>
 
-## Key Facts
-- **Venv:** `source venv/bin/activate` (Mac) / `venv\Scripts\activate` (Windows PowerShell)
-- **Run:** *(Fill in: e.g., `python main.py`, `streamlit run app.py`)*
-- **Gotchas:** *(Fill in: any quirks or things that will bite you)*
+## What you cannot tell from the files
+- <Where the source data comes from, and which figure is the official one>
+- <Business rules and definitions, for example "revenue means invoiced, not booked">
+- <Anything that has gone wrong twice>
 
----
-
-## Auto-Loaded Context
-
-The following files in `.claude/rules/` are **automatically loaded** into your context at session start:
-- `PROJECT.md` — Business scope, goals, constraints
-- `ARCHITECTURE.md` — Technical specs, stack, patterns
-- `AI_CODING_GUIDELINES.md` — Coding standards and principles
-- `CODE_REVIEW_REQUIREMENTS.md` — Code review and refactor protocol
-
-You do NOT need to manually read these files — they're already in your context.
-
----
-
-## Session Start Checklist
-
-**Before executing any task, you MUST:**
-1. Skim the last 2-3 entries in `SESSION_LOG.md` for recent context
-2. Confirm you understand the task scope — ask if unclear
-
-Do not skip these steps. Do not assume.
-
----
-
-## Session End Checklist
-
-**Before the session closes, you MUST:**
-1. Update `rules/PROJECT.md` if scope, goals, or features changed
-2. Update `rules/ARCHITECTURE.md` if tech decisions or patterns changed
-3. Offer to push changes to GitHub if any code was written
-4. Add a dated entry to `SESSION_LOG.md` (2-4 bullets max)
-
----
-
-## File Structure
-
-```
-.claude/
-├── CLAUDE.md              ← This file (auto-loaded)
-├── SESSION_LOG.md         ← Session history (read on demand)
-└── rules/                 ← Everything here is auto-loaded
-    ├── PROJECT.md
-    ├── ARCHITECTURE.md
-    ├── AI_CODING_GUIDELINES.md
-    └── CODE_REVIEW_REQUIREMENTS.md
-```
+## Session log
+Before starting, skim the newest two or three entries of SESSION_LOG.md.
+When you commit a finished piece of work, add an entry in the same commit.
