@@ -376,6 +376,265 @@
                 </div>
             </section>
 
+            <!-- CLAUDE DESKTOP APP -->
+            <section id="desktop" class="section">
+                <div class="section-header">
+                    <span class="section-number">APP</span>
+                    <h2>Claude Desktop App</h2>
+                    <div class="section-meta">
+                        <span class="time-estimate"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/></svg> 15 minutes</span>
+                    </div>
+                </div>
+
+                <p class="section-intro">For documents, spreadsheets, decks, research and reports that repeat. No terminal, nothing else to install. Building software instead? Go to <a href="#phase1">Level 1</a>.</p>
+
+                <div class="topic-index">
+                    <h4>Set Up</h4>
+                    <div class="topic-links">
+                        <a href="#desktop-what">What the App Does</a>
+                        <span class="topic-sep">·</span>
+                        <a href="#desktop-install">Install and Sign In</a>
+                        <span class="topic-sep">·</span>
+                        <a href="#desktop-settings">Day-One Settings</a>
+                        <span class="topic-sep">·</span>
+                        <a href="#desktop-connect">Connect Your Apps</a>
+                        <span class="topic-sep">·</span>
+                        <a href="#desktop-folder">Give Claude a Folder</a>
+                    </div>
+                    <h4>Use It</h4>
+                    <div class="topic-links">
+                        <a href="#desktop-try">Eight Things to Try</a>
+                        <span class="topic-sep">·</span>
+                        <a href="#desktop-handoff">Hand It Off</a>
+                        <span class="topic-sep">·</span>
+                        <a href="#desktop-safe">Stay Safe</a>
+                    </div>
+                </div>
+
+                <!-- 1. What the app does -->
+                <div class="content-block" id="desktop-what">
+                    <h3>What the App Does</h3>
+                    <table class="info-table">
+                        <tbody>
+                            <tr>
+                                <td>Claude</td>
+                                <td>One conversation for quick questions and whole tasks. Describe the outcome and Claude plans the steps, works through them and hands back finished Excel, Word, PowerPoint or PDF files, using the folders and apps you connect. Bigger tasks run on Anthropic's servers, so they keep going when you close your laptop.</td>
+                            </tr>
+                            <tr>
+                                <td>Code tab</td>
+                                <td>Claude Code with a visual layout: changes side by side, previews, several sessions at once. It runs on your computer and comes with the app. Pro plan and up.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>Still see separate <em>Chat</em> and <em>Cowork</em> choices in the message box? Your account hasn't moved to the combined version yet. Pick Cowork for whole tasks; everything below still applies.</p>
+                    <p>Connectors, skills and plugins you add in the app also work in Claude Code. Claude Code's own settings and skills, saved on your computer, don't reach the app's conversations.</p>
+                </div>
+
+                <!-- 2. Install and sign in -->
+                <div class="content-block" id="desktop-install">
+                    <h3>Install and Sign In</h3>
+                    <ol class="step-list">
+                        <li class="os-specific mac">Download Claude for macOS from <a href="https://claude.com/download" target="_blank">claude.com/download</a>. It needs macOS 13 (Ventura) or later.</li>
+                        <li class="os-specific mac">Open the download and launch Claude from Applications.</li>
+                        <li class="os-specific windows">From <a href="https://claude.com/download" target="_blank">claude.com/download</a>, choose <strong>Windows</strong>, or <strong>Windows (arm 64)</strong> if your laptop has an ARM processor. The Microsoft Store version works too. It needs Windows 10 or later.</li>
+                        <li class="os-specific windows">Run the installer and launch Claude from the Start menu.</li>
+                        <li>Sign in. Setting up Claude Code as well? Use the same account for both.</li>
+                    </ol>
+                </div>
+
+                <!-- 3. Day-one settings -->
+                <div class="content-block" id="desktop-settings">
+                    <h3>Day-One Settings</h3>
+                    <p>The app's menus are mid-redesign, so older names are given too.</p>
+                    <table class="info-table">
+                        <thead>
+                            <tr>
+                                <th>Setting</th>
+                                <th>Where</th>
+                                <th>Choose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Model training</td>
+                                <td>Settings → Privacy</td>
+                                <td>Decide on <em>Help improve our AI models</em> before company data goes in (see <a href="#before-you-start">Before You Start</a>).</td>
+                            </tr>
+                            <tr>
+                                <td>Your instructions</td>
+                                <td>Settings → Your Claude (older: Account)</td>
+                                <td>Write standing instructions once: your role, tone, the file formats you want. <em>Manage</em>, next to Your memory, shows what Claude remembers about you.</td>
+                            </tr>
+                            <tr>
+                                <td>File creation</td>
+                                <td>Settings → Capabilities</td>
+                                <td>Keep <em>Create and edit files</em> (older: Code execution and file creation) on. Excel, Word, decks and skills need it.</td>
+                            </tr>
+                            <tr>
+                                <td>Approvals</td>
+                                <td>Permission setting in the message box</td>
+                                <td><em>Auto</em> for everyday work: a safety check reviews actions before they run. <em>Manual</em> for anything that sends, buys, deletes or touches sensitive files.</td>
+                            </tr>
+                            <tr>
+                                <td>Send and delete tools</td>
+                                <td>Customize → Connectors → a connector → Permissions</td>
+                                <td>Set tools that send email, post messages or delete to <em>Always ask</em>.</td>
+                            </tr>
+                            <tr>
+                                <td>Computer use</td>
+                                <td>Settings → Capabilities</td>
+                                <td>Leave off until a task needs it (see <a href="#desktop-safe">Stay Safe</a>).</td>
+                            </tr>
+                            <tr class="os-specific mac">
+                                <td>Quick entry</td>
+                                <td>Settings → Desktop app (older: System)</td>
+                                <td>Optional: double-tap Option to ask Claude from any app.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="os-specific windows">Quick entry (asking Claude from any app with a shortcut) is Mac only.</p>
+                </div>
+
+                <!-- 4. Connect your apps -->
+                <div class="content-block" id="desktop-connect">
+                    <h3>Connect Your Apps</h3>
+                    <p>Connectors let Claude search, read and, if you allow it, act in your apps, with your own access. Add the ones you use daily in Customize → Connectors (in the new look, Explore): Google Workspace (Gmail, Calendar, Drive) or Microsoft 365 (Outlook, OneDrive; SharePoint and Teams with a work account), then Slack.</p>
+                    <ul>
+                        <li><strong>Microsoft work account:</strong> your IT team (a Microsoft Entra Global Administrator) approves Claude once for the company. Until then, connecting shows an error.</li>
+                        <li><strong>Team or Enterprise plan:</strong> an owner turns on each connector first.</li>
+                        <li><strong>Files and apps on your computer:</strong> use a desktop extension instead (Settings → Desktop app → Extensions). Extensions work in the desktop app and Claude Code only.</li>
+                    </ul>
+                    <div class="callout callout-warning">
+                        <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
+                        <div class="callout-content">
+                            <strong>Read freely, act sparingly</strong>
+                            Emails, web pages and shared documents can carry hidden instructions written to trick an AI. Set tools that send or delete to <em>Always ask</em>, and switch off connectors a task doesn't need (the + menu in the message box).
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Give Claude a folder -->
+                <div class="content-block" id="desktop-folder">
+                    <h3>Give Claude a Folder</h3>
+                    <p>Make one working folder for Claude and give it access to that, not all of Documents. Keep bank statements, payroll, HR records and passwords out of it, and keep backups of anything important.</p>
+                    <ul>
+                        <li>Claude can read, create, change and delete files there. It asks before permanently deleting one.</li>
+                        <li>It reaches the folder only while the desktop app is open on that computer.</li>
+                        <li>A task runs on Anthropic's servers and fetches a copy of each file it needs. The Code tab runs on your computer: use it for confidential files that must stay on your machine.</li>
+                    </ul>
+                </div>
+
+                <!-- 6. Eight things to try -->
+                <div class="content-block" id="desktop-try">
+                    <h3>Eight Things to Try</h3>
+                    <table class="info-table">
+                        <thead>
+                            <tr>
+                                <th>Use</th>
+                                <th>Try this</th>
+                                <th>Needs</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Folder to report</td>
+                                <td>"In the Receipts-November folder, build an expense report in Excel: one row per receipt, totals by category, flag anything over $500 or missing a date."</td>
+                                <td>Paid plan, a folder</td>
+                            </tr>
+                            <tr>
+                                <td>Working model</td>
+                                <td>"Build a 13-week cash forecast from this A/R aging and A/P list: inputs tab, formula tabs, one chart, and a notes tab explaining each assumption."</td>
+                                <td>Any plan</td>
+                            </tr>
+                            <tr>
+                                <td>Meeting prep</td>
+                                <td>"Before Thursday's board call, find the last two weeks of email with our CFO and the draft deck in Drive. List open questions and who owes what."</td>
+                                <td>Any plan, connectors</td>
+                            </tr>
+                            <tr>
+                                <td>Weekly report</td>
+                                <td>"Every Monday at 7 am, compare last week's sales export in Drive to the week before, flag any region down more than 10%, and save a one-page summary."</td>
+                                <td>Paid plan</td>
+                            </tr>
+                            <tr>
+                                <td>Research</td>
+                                <td>"Compare three payroll providers for a 60-person company: pricing, QuickBooks integration, contract terms. Cite every source."</td>
+                                <td>Paid plan</td>
+                            </tr>
+                            <tr>
+                                <td>Contract review</td>
+                                <td>"Review the 12 vendor agreements in this folder against our standard-terms memo. One row per contract: auto-renewal, notice period, liability cap, anything unusual."</td>
+                                <td>Paid plan, a folder</td>
+                            </tr>
+                            <tr>
+                                <td>Deck from notes</td>
+                                <td>"Turn these meeting notes and the Q3 numbers into a 10-slide deck I can present Monday."</td>
+                                <td>Any plan</td>
+                            </tr>
+                            <tr>
+                                <td>Repeat work</td>
+                                <td>Make a "Month-end close" project holding the chart of accounts, last month's commentary and standing instructions, so each month starts with full context.</td>
+                                <td>Any plan (Free: 5 projects)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>US finance teams: the Intuit QuickBooks plugin lets Claude categorize transactions, reconcile accounts and manage bills. It writes to your books, so review each change before you approve it.</p>
+                </div>
+
+                <!-- 7. Hand it off -->
+                <div class="content-block" id="desktop-handoff">
+                    <h3>Hand It Off</h3>
+                    <ul>
+                        <li><strong>Put a job on a schedule.</strong> In any conversation, describe the job and how often (or type <code>/schedule</code>), check what Claude proposes, then click <em>Schedule</em>. Jobs live under <em>Scheduled</em> in the sidebar and run in the cloud with your computer off, unless they use a folder on your computer: then only while it's awake and the app is open.</li>
+                        <li><strong>Check in from your phone.</strong> A task you start at your desk shows up in the Claude phone app. See progress, answer Claude's questions, redirect it, or start a new task there. You get a notification when it's done.</li>
+                    </ul>
+                    <div class="callout callout-tip">
+                        <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
+                        <div class="callout-content">
+                            <strong>Start with jobs that read and summarize</strong>
+                            Don't schedule anything that sends messages, buys or deletes. Read the first few results before you rely on a job.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. Stay safe and know your plan -->
+                <div class="content-block" id="desktop-safe">
+                    <h3>Stay Safe</h3>
+                    <ul>
+                        <li><strong>Match oversight to the stakes.</strong> Reading is low risk. Sending, deleting, paying and posting are where a mistake costs: use Manual for those and stay close. Stop any task that wanders into files or sites you didn't mention.</li>
+                        <li><strong>Computer use</strong> lets Claude click and type in apps you approve, one app at a time. It isn't limited to your working folder, the delete safeguard doesn't cover it, and its screenshots are saved with the chat. Block banking and health apps.</li>
+                        <li class="os-specific mac">On a Mac, computer use needs macOS 14 or later and runs in the background on macOS 15 or later.</li>
+                        <li><strong>Built-in browser.</strong> Claude can browse in a browser inside the app and can import your website sign-ins <span class="os-text" data-mac="from Chrome, Edge, Brave or Firefox" data-windows="from Firefox">from Chrome, Edge, Brave or Firefox</span>. Import only the sites you want Claude to use, and leave banking and medical sites out.</li>
+                        <li><strong>Your plan.</strong> Whole tasks, scheduled tasks, Research, computer use and the Code tab need Pro or above (<a href="#before-you-start">plans</a>). On Team and Enterprise plans, owners choose which of these you get.</li>
+                        <li>You stay responsible for what Claude does on your behalf, scheduled jobs included.</li>
+                    </ul>
+                    <p>More in the Claude Help Center: <a href="https://support.claude.com/en/articles/13364135-use-claude-cowork-safely" target="_blank">Use Claude Cowork safely</a>.</p>
+                </div>
+
+                <!-- Desktop checkpoint -->
+                <div class="checkpoint">
+                    <h3><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="vertical-align: -3px; margin-right: 6px;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Desktop App Checkpoint</h3>
+                    <p>You're set up when:</p>
+                    <ul class="checkpoint-list">
+                        <li>
+                            <label><input type="checkbox" data-checkpoint="d-a"> You've decided the model training setting</label>
+                        </li>
+                        <li>
+                            <label><input type="checkbox" data-checkpoint="d-b"> Your standing instructions are written, and one area of work has its own project</label>
+                        </li>
+                        <li>
+                            <label><input type="checkbox" data-checkpoint="d-c"> One working folder is connected, with nothing sensitive in it</label>
+                        </li>
+                        <li>
+                            <label><input type="checkbox" data-checkpoint="d-d"> Tools that send or delete are set to Always ask</label>
+                        </li>
+                        <li>
+                            <label><input type="checkbox" data-checkpoint="d-e"> You've run one of the eight tasks and checked the result against its source</label>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
             <!-- PHASE 1: FOUNDATION -->
             <section id="phase1" class="section">
                 <div class="section-header">
