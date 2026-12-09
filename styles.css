@@ -127,6 +127,14 @@ a:hover {
     color: var(--brand-orange-light);
 }
 
+/* Links inside running text: underline them so they read as links */
+.inline-link {
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
 /* ==========================================================================
    Welcome Back Banner
    ========================================================================== */
@@ -1040,6 +1048,11 @@ a:hover {
     background: var(--brand-blue);
 }
 
+/* Prompts are sentences: wrap them instead of scrolling sideways */
+.example-prompt-block pre {
+    white-space: pre-wrap;
+}
+
 /* Copy Button */
 .copy-btn {
     display: flex;
@@ -1121,6 +1134,11 @@ a:hover {
 .callout-important {
     background: rgba(81, 84, 113, 0.1);
     border: 1px solid rgba(81, 84, 113, 0.3);
+}
+
+.callout-info {
+    background: rgba(59, 130, 246, 0.08);
+    border: 1px solid rgba(59, 130, 246, 0.3);
 }
 
 .callout-link {
@@ -1731,6 +1749,12 @@ kbd {
     color: white;
     border-color: rgba(255, 255, 255, 0.45);
     box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Links on the dark checkpoint panel */
+.checkpoint a {
+    color: white;
+    text-decoration: underline;
 }
 
 .checkpoint-complete {

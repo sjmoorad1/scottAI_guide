@@ -645,7 +645,7 @@
                         <div class="callout callout-warning">
                             <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
                             <div class="callout-content">
-                                <strong>Not in Documents.</strong> On most company laptops Documents is synced to <span class="os-text" data-mac="iCloud Drive" data-windows="OneDrive">iCloud Drive</span>, which chokes on the thousands of small files a project makes. GitHub (Phase 4) is your backup instead. Use hyphens, not spaces, in folder names: <code>my-sales-dashboard</code>.
+                                <strong>Not in Documents.</strong> Documents is often synced to <span class="os-text" data-mac="iCloud Drive" data-windows="OneDrive">iCloud Drive</span>, which chokes on the thousands of small files a project makes. GitHub (Phase 4) is your backup instead. Use hyphens, not spaces, in folder names: <code>my-sales-dashboard</code>.
                             </div>
                         </div>
 
@@ -790,7 +790,7 @@
                                 <strong>Success:</strong> You see a version number like "2.x.x"
                             </div>
                         </div>
-                        <p class="code-note">Still not found, installed earlier with Homebrew, or the installer is blocked? See <a href="#tab-troubleshoot" class="inline-link" onclick="document.querySelector('[data-tab=troubleshoot]').click(); return false;">Troubleshooting</a>, or run <code>claude doctor</code>.</p>
+                        <p class="code-note"><span class="os-text" data-mac="Still not found, installed earlier with Homebrew, or the installer is blocked?" data-windows="Still not found, or the installer is blocked?">Still not found, installed earlier with Homebrew, or the installer is blocked?</span> See <a href="#tab-troubleshoot" class="inline-link" onclick="document.querySelector('[data-tab=troubleshoot]').click(); return false;">Troubleshooting</a>, or run <code>claude doctor</code>.</p>
                     </div>
                 </div>
 
@@ -876,8 +876,8 @@
                             </div>
                         </div>
 
-                        <div class="callout-box info">
-                            <span class="callout-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></span>
+                        <div class="callout callout-info">
+                            <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-info"/></svg>
                             <div class="callout-content">
                                 <strong>Inside Claude vs. the terminal</strong>
                                 You're now <em>inside</em> Claude: type requests in plain English ("create a file", "run the tests") and Claude runs the commands. Outside Claude, in the regular terminal (its prompt ends in <code class="os-text" data-mac="%" data-windows="&gt;">%</code>), you type commands yourself, like <code>mkdir</code> or <code>cd</code>. This guide labels every box <strong>Inside Claude</strong> or <strong>Terminal (outside Claude)</strong>. Type <code>/exit</code> to leave Claude; press <kbd>Esc</kbd> to stop Claude mid-task without leaving.
@@ -917,7 +917,6 @@
 
                         <h4 style="margin: 24px 0 12px 0;">How Claude asks permission</h4>
                         <p data-tip="permission-mode">A <strong>permission mode</strong> decides what Claude may do without asking you. New sessions start in <strong>Auto</strong>: Claude keeps working while a separate safety check reviews each action. <strong>Plan</strong> makes it propose before it changes anything. <kbd>Shift</kbd>+<kbd>Tab</kbd> switches modes; drop to Plan for anything big, unclear or risky.</p>
-                        <p>The safety check blocks anything beyond what you asked, anything risky, and anything that looks driven by something Claude read rather than by you. The status bar shows the mode, for example <code>⏵⏵ auto mode on</code>.</p>
                         <table class="info-table" style="margin-bottom: var(--space-md);">
                             <thead>
                                 <tr>
@@ -949,19 +948,19 @@
                                 </tr>
                             </tbody>
                         </table>
-                        <p><kbd>Shift</kbd>+<kbd>Tab</kbd> cycles Auto, Manual, Accept Edits, Plan. To plan just one request, start it with <code>/plan</code>.</p>
+                        <p>The status bar shows the mode you're in. To plan just one request, start it with <code>/plan</code>.</p>
 
                         <div class="callout callout-warning">
                             <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
                             <div class="callout-content">
-                                <strong>Auto mode is not a safety guarantee.</strong> Anthropic's advice is to use it "for tasks where you trust the general direction, not as a replacement for review on sensitive operations." For live data, passwords or deletes, switch to Plan or Manual first. GitHub (Phase 4) is your real undo.
+                                <strong>Auto mode is not a safety guarantee.</strong> Use it where you trust the general direction. For live data, passwords or deletes, switch to Plan or Manual first.
                             </div>
                         </div>
 
                         <div class="callout callout-tip">
                             <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
                             <div class="callout-content">
-                                <strong>Made a wrong turn?</strong> Press <kbd>Esc</kbd> twice with the input box empty (or type <code>/rewind</code>) and pick the message to go back to. It restores Claude's own file edits, not what a command changed (a database, say) or what a helper agent edited. Git covers those.
+                                <strong>Made a wrong turn?</strong> Press <kbd>Esc</kbd> twice with the input box empty (or type <code>/rewind</code>) and pick the message to go back to. It restores Claude's own file edits, not files a command or a helper agent changed; Git (Phase 4) covers those.
                             </div>
                         </div>
 
@@ -1016,7 +1015,7 @@
                             </div>
                             <pre><code class="os-text" data-mac="cd ~/projects && mkdir my-first-project && cd my-first-project" data-windows="cd $env:USERPROFILE\projects ; mkdir my-first-project ; cd my-first-project">cd ~/projects && mkdir my-first-project && cd my-first-project</code></pre>
                         </div>
-                        <p class="code-note"><code>cd</code> changes the terminal's current folder; <code>mkdir</code> makes a folder. <span class="os-text" data-mac="&& runs the next command only if the one before it worked." data-windows="; runs the commands one after another.">&& runs the next command only if the one before it worked.</span></p>
+                        <p class="code-note"><code>cd</code> changes the terminal's current folder; <code>mkdir</code> makes a folder. <span class="os-text" data-mac="&& runs the next command only if the one before it worked." data-windows="The semicolons run the commands one after another.">&& runs the next command only if the one before it worked.</span></p>
 
                         <h4 style="margin: 20px 0 10px 0; color: var(--text-color);">Part B: With Claude (inside Claude)</h4>
                         <div class="code-block">
@@ -1074,7 +1073,7 @@
                 <div class="callout callout-info">
                     <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-info"/></svg>
                     <div class="callout-content">
-                        <strong>Optional: the Claude Code panel in VS Code.</strong> Prefer a chat panel to the terminal? Press <kbd class="os-text" data-mac="Cmd+Shift+X" data-windows="Ctrl+Shift+X">Cmd+Shift+X</kbd>, search for <strong>Claude Code</strong>, click <strong>Install</strong>, then open a file and click the Spark icon at its top right. You get a chat panel with visual diffs and plan review, using the same settings and project rules as the terminal. A few commands are terminal-only, and this guide uses the terminal throughout.
+                        <strong>Optional: the Claude Code panel in VS Code.</strong> Prefer a chat panel to the terminal? Press <kbd class="os-text" data-mac="Cmd+Shift+X" data-windows="Ctrl+Shift+X">Cmd+Shift+X</kbd>, search for <strong>Claude Code</strong>, click <strong>Install</strong>, then open a file and click the Spark icon at its top right. It uses the same settings and project rules; this guide uses the terminal throughout.
                     </div>
                 </div>
 
