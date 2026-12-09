@@ -1,8 +1,12 @@
 # Session Log
+Newest first. Two to four lines per entry, added in the same commit as the work.
+Past about 50 entries, ask Claude to fold the oldest into a short summary at the top.
 
-Prevents amnesia between sessions. **Keep entries to 2-4 bullets max.** Just enough to resume context, not documentation.
+## Open now
+- <item>: <who owns it>, <needed by>
 
-## YYYY-MM-DD: [Title]
-- What was done (1 line)
-- Key decision or gotcha (if any)
-- Next step (if any)
+## YYYY-MM-DD: <what was done>
+- Done:
+- Decided, and why:
+- Watch out:
+- Next:
