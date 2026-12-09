@@ -416,14 +416,7 @@
                     </div>
                 </div>
 
-                <p class="section-intro">Install the basic tools and get comfortable with VS Code's layout. You can stop after this phase and return later.</p>
-
-                <div class="callout callout-tip">
-                    <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
-                    <div class="callout-content">
-                        <strong>Already have some tools installed?</strong> Run the verification command for each step. If it works, skip to the next step.
-                    </div>
-                </div>
+                <p class="section-intro">Install the basic tools. Each step ends with a version check: if a tool is already installed and its check works, skip that step. You can stop after this phase and come back later.</p>
 
                 <!-- Step 1.1: VS Code -->
                 <div class="step" id="step-1-1">
@@ -435,27 +428,8 @@
                         <h3>Step 1.1: Install VS Code</h3>
                     </div>
                     <div class="step-content">
-                        <ol class="step-list">
-                            <li>Open your browser and go to: <a href="https://code.visualstudio.com/Download" target="_blank">code.visualstudio.com/Download</a></li>
-                            <li>Click the big blue <strong><span class="os-text" data-mac="Mac" data-windows="Windows">Mac</span></strong> button to download</li>
-                            <li class="os-specific mac">Wait for the download, then double-click the .zip file to extract it</li>
-                            <li class="os-specific mac">Drag "Visual Studio Code" to your Applications folder</li>
-                            <li class="os-specific windows">Run the downloaded installer (VSCodeUserSetup-x64-x.xx.x.exe)</li>
-                            <li class="os-specific windows">Accept the license agreement and click Next</li>
-                            <li class="os-specific windows"><strong>IMPORTANT:</strong> On "Select Additional Tasks," check ALL boxes, especially "Add to PATH"</li>
-                            <li>Open VS Code: <span class="os-text" data-mac="Go to Applications folder and double-click Visual Studio Code" data-windows="Click Start menu, type 'Visual Studio Code', press Enter">Go to Applications folder and double-click Visual Studio Code</span></li>
-                        </ol>
-
-                        <div class="screenshot">
-                            <img src="images/vscode-welcome.png" alt="VS Code Welcome Screen" class="screenshot-img">
-                        </div>
-
-                        <div class="success-box">
-                            <span class="success-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></span>
-                            <div class="success-content">
-                                <strong>Success looks like:</strong> A window opens with "Welcome" tab. You'll see an interface with icons on the left side.
-                            </div>
-                        </div>
+                        <p>Download VS Code from <a href="https://code.visualstudio.com/Download" target="_blank">code.visualstudio.com/Download</a> and install it <span class="os-text" data-mac="(unzip it and drag it to Applications)." data-windows="(run the installer).">(unzip it and drag it to Applications).</span></p>
+                        <p class="os-specific windows">On <strong>Select Additional Tasks</strong>, check <strong>Add to PATH</strong>. PATH is the list of folders Windows searches when you type a command, so a tool on it works from any folder.</p>
                     </div>
                 </div>
 
@@ -466,43 +440,16 @@
                             <input type="checkbox" data-step="1-2">
                             <span class="checkmark"></span>
                         </label>
-                        <h3>Step 1.2: Learn the VS Code Layout</h3>
+                        <h3>Step 1.2: Find the Terminal</h3>
                     </div>
                     <div class="step-content">
-                        <p>Spend 5 minutes understanding the interface—it'll make everything easier.</p>
+                        <p>Open VS Code. The <strong>terminal</strong> is the panel at the bottom where you type commands, and where you will talk to Claude. Press <kbd>Ctrl</kbd>+<kbd>`</kbd> (the key left of 1<span class="os-text" data-mac=", Ctrl on Mac too" data-windows="">, Ctrl on Mac too</span>) to show or hide it.</p>
 
                         <div class="screenshot">
                             <img src="images/vscode-interface.png" alt="VS Code Interface Layout" class="screenshot-img">
                         </div>
 
-                        <div class="vscode-layout-diagram">
-                            <div class="layout-item" data-area="activity">
-                                <span class="layout-label">Activity Bar</span>
-                                <span class="layout-desc">Far left icons. The files icon (Explorer) is most important.</span>
-                            </div>
-                            <div class="layout-item" data-area="sidebar">
-                                <span class="layout-label">Sidebar</span>
-                                <span class="layout-desc">Shows your folders and files, like <span class="os-text" data-mac="Finder" data-windows="File Explorer">Finder</span>.</span>
-                            </div>
-                            <div class="layout-item" data-area="editor">
-                                <span class="layout-label">Editor Area</span>
-                                <span class="layout-desc">Where you view and edit files. Files open in tabs.</span>
-                            </div>
-                            <div class="layout-item highlight" data-area="terminal">
-                                <span class="layout-label">⭐ Terminal</span>
-                                <span class="layout-desc">THE IMPORTANT ONE. You'll interact with Claude here. Press Ctrl+` to toggle.</span>
-                            </div>
-                        </div>
-
-                        <div class="try-it-box">
-                            <h4><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align: -2px; margin-right: 6px;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/><circle cx="12" cy="12" r="5"/></svg>Try it now:</h4>
-                            <ol>
-                                <li>Press <kbd>Ctrl</kbd>+<kbd>`</kbd> (backtick key, left of 1). Terminal appears at bottom.</li>
-                                <li>Press <kbd>Ctrl</kbd>+<kbd>`</kbd> again. Terminal hides.</li>
-                                <li>Press <kbd>Ctrl</kbd>+<kbd>`</kbd> once more. Click in the Terminal area.</li>
-                            </ol>
-                        </div>
-
+                        <p>The terminal always works inside one folder, its <strong>current folder</strong>, and commands act on that folder. VS Code starts each new terminal in the folder you have open (File, Open Folder).</p>
                     </div>
                 </div>
 
@@ -516,12 +463,7 @@
                         <h3>Step 1.3: Install Homebrew</h3>
                     </div>
                     <div class="step-content">
-                        <p><strong>Homebrew</strong> is like an "app store" for developer tools on Mac. Instead of downloading installers from different websites, you can install most tools with a single command. It handles all the complexity for you.</p>
-
-                        <ol class="step-list">
-                            <li>Open VS Code with Terminal visible (<kbd>Ctrl</kbd>+<kbd>`</kbd>)</li>
-                            <li>Copy and paste this command, then press Enter:</li>
-                        </ol>
+                        <p><strong>Homebrew</strong> installs developer tools on a Mac with one command each. Paste this into the terminal and press Enter:</p>
 
                         <div class="code-block">
                             <div class="code-header">
@@ -534,25 +476,9 @@
                             <pre><code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></pre>
                         </div>
 
-                        <ol class="step-list" start="3">
-                            <li>Enter your Mac password when prompted (you won't see characters—that's normal)</li>
-                            <li>Press Enter when asked to continue</li>
-                            <li>Wait 2-5 minutes for installation</li>
-                            <li><strong>CRITICAL:</strong> Look for "Next steps" at the end and run those commands!</li>
-                        </ol>
+                        <p>It asks for your Mac password (nothing shows as you type) and takes a few minutes. <strong>When it finishes, run the commands it prints under "Next steps".</strong> They put <code>brew</code> on your PATH (the list of folders your Mac searches when you type a command), and the exact path differs between Apple Silicon and Intel Macs, so copy what your terminal shows.</p>
 
-                        <div class="callout callout-warning">
-                            <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
-                            <div class="callout-content">
-                                <strong>Don't skip the "Next steps" commands!</strong> Copy and run what YOUR terminal shows—the exact path depends on your Mac (Apple Silicon uses <code>/opt/homebrew</code>, Intel uses <code>/usr/local</code>).
-                            </div>
-                        </div>
-
-                        <ol class="step-list" start="7">
-                            <li><strong>Restart your terminal:</strong> Type <code>exit</code> and press Enter to close the terminal, then open a fresh one (<kbd>Ctrl</kbd>+<kbd>`</kbd>)</li>
-                        </ol>
-
-                        <p>Verify Homebrew works:</p>
+                        <p>Then type <code>exit</code>, open a fresh terminal (<kbd>Ctrl</kbd>+<kbd>`</kbd>) and check:</p>
                         <div class="code-block">
                             <div class="code-header">
                                 <span class="code-label">Terminal</span>
@@ -567,14 +493,14 @@
                         <div class="success-box">
                             <span class="success-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></span>
                             <div class="success-content">
-                                <strong>Success:</strong> You see "Homebrew 6.x.x" (or newer)
+                                <strong>Success:</strong> You see "Homebrew 7.x.x" (or newer)
                             </div>
                         </div>
 
                         <details class="troubleshoot-accordion">
                             <summary><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="vertical-align: -2px; margin-right: 4px;"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>Troubleshooting</summary>
                             <div class="accordion-content">
-                                <p><strong>"command not found"</strong> - You missed the "Next steps." Close Terminal, reopen, and run the commands shown at the end of Homebrew installation.</p>
+                                <p><strong>"command not found"</strong>: the "Next steps" commands didn't run. Scroll up in the install output, run them, then open a fresh terminal.</p>
                             </div>
                         </details>
                     </div>
@@ -591,7 +517,6 @@
                     </div>
                     <div class="step-content">
                         <div class="os-specific mac">
-                            <p>Use Homebrew to install Python:</p>
                             <div class="code-block">
                                 <div class="code-header">
                                     <span class="code-label">Terminal</span>
@@ -606,21 +531,12 @@
 
                         <div class="os-specific windows">
                             <ol class="step-list">
-                                <li>Go to: <a href="https://www.python.org/downloads/" target="_blank">python.org/downloads</a></li>
-                                <li>Click the yellow "Download Python 3.x.x" button (if you're offered a choice, pick the standard 64-bit installer)</li>
-                                <li>Run the downloaded installer</li>
-                                <li><strong>CRITICAL:</strong> Check "Add Python to PATH" at the bottom!</li>
-                                <li>Click "Install Now"</li>
+                                <li>On <a href="https://www.python.org/downloads/" target="_blank">python.org/downloads</a>, click <strong>Download Python install manager</strong>, open the file and click <strong>Install</strong>.</li>
+                                <li>Close and reopen VS Code, then run the check below. The first time, the install manager downloads the latest Python. If it asks to add a folder to your PATH, say yes.</li>
                             </ol>
-                            <div class="callout callout-warning">
-                                <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
-                                <div class="callout-content">
-                                    If you miss "Add Python to PATH," uninstall and reinstall with that box checked.
-                                </div>
-                            </div>
                         </div>
 
-                        <p>Verify installation <span class="os-text" data-mac="(wait for install to finish)" data-windows="(close and reopen VS Code first)">(wait for install to finish)</span>:</p>
+                        <p>Check it <span class="os-text" data-mac="(once the install finishes)" data-windows="(in the reopened VS Code)">(once the install finishes)</span>:</p>
                         <div class="code-block">
                             <div class="code-header">
                                 <span class="code-label">Terminal</span>
@@ -635,25 +551,18 @@
                         <div class="success-box">
                             <span class="success-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></span>
                             <div class="success-content">
-                                <strong>Success:</strong> You see "Python 3.12.x" or higher (a fresh install today shows "Python 3.14.x")
+                                <strong>Success:</strong> You see "Python 3.12" or higher (a fresh install today shows "Python 3.15.x")
                             </div>
                         </div>
-                        <p class="code-note os-specific windows">If typing <code>python</code> opens the Microsoft Store instead, Python isn't on your PATH yet — close and reopen VS Code, and if it persists see "python is not recognized" in the Troubleshooting tab. (<code>py --version</code> works either way.)</p>
+                        <p class="code-note os-specific mac">On Mac, always type <code>python3</code>, not <code>python</code>.</p>
+                        <p class="code-note os-specific windows"><code>python</code> opens the Microsoft Store or isn't found? See <a href="#tab-troubleshoot" class="inline-link" onclick="document.querySelector('[data-tab=troubleshoot]').click(); return false;">Troubleshooting</a>. Meanwhile <code>py</code> is the same tool: <code>py --version</code>.</p>
 
                         <details class="troubleshoot-accordion os-specific mac">
                             <summary><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="vertical-align: -2px; margin-right: 4px;"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>Still showing an old version (3.9 or 3.10)?</summary>
                             <div class="accordion-content">
-                                <p>Mac comes with a pre-installed Python. Your terminal is still using the old one.</p>
-                                <p><strong>Fix:</strong> Type <code>exit</code>, open a fresh terminal (<kbd>Ctrl</kbd>+<kbd>`</kbd>), and try <code>python3 --version</code> again.</p>
+                                <p>That's the Python your Mac came with; the terminal hasn't picked up the new one yet. Type <code>exit</code>, open a fresh terminal (<kbd>Ctrl</kbd>+<kbd>`</kbd>) and check again.</p>
                             </div>
                         </details>
-
-                        <div class="callout callout-tip os-specific mac">
-                            <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
-                            <div class="callout-content">
-                                On Mac, always use <code>python3</code> (not just <code>python</code>).
-                            </div>
-                        </div>
                     </div>
                 </div>
 
@@ -667,7 +576,7 @@
                         <h3>Step 1.<span class="os-text" data-mac="5" data-windows="4">5</span>: Install Git</h3>
                     </div>
                     <div class="step-content">
-                        <p>Git tracks changes to your work—like version history for your files.</p>
+                        <p><strong>Git</strong> keeps a version history of your project: each saved snapshot (a <em>commit</em>) can be brought back later.</p>
 
                         <div class="os-specific mac">
                             <div class="code-block">
@@ -683,17 +592,10 @@
                         </div>
 
                         <div class="os-specific windows">
-                            <ol class="step-list">
-                                <li>Go to: <a href="https://git-scm.com/download/win" target="_blank">git-scm.com/download/win</a></li>
-                                <li>Download should start automatically</li>
-                                <li>Run installer, click Next through screens (defaults are fine)</li>
-                                <li>On "Choosing the default editor," select VS Code if available</li>
-                                <li>Click Install, then Finish</li>
-                                <li><strong>Close and reopen VS Code</strong></li>
-                            </ol>
+                            <p>On <a href="https://git-scm.com/install/windows" target="_blank">git-scm.com/install/windows</a>, click <strong>Click here to download</strong> and run the installer. The defaults are fine; when it asks for a default editor, pick VS Code. Then close and reopen VS Code.</p>
                         </div>
 
-                        <p>Verify Git installed:</p>
+                        <p>Check it:</p>
                         <div class="code-block">
                             <div class="code-header">
                                 <span class="code-label">Terminal</span>
@@ -712,7 +614,7 @@
                             </div>
                         </div>
 
-                        <p class="code-note">We'll configure Git with your name and email in Phase 4 after you create a GitHub account.</p>
+                        <p class="code-note">Phase 4 sets Git up with your name and email.</p>
                     </div>
                 </div>
 
@@ -726,7 +628,7 @@
                         <h3>Step 1.<span class="os-text" data-mac="6" data-windows="5">6</span>: Create Projects Folder</h3>
                     </div>
                     <div class="step-content">
-                        <p>Create a dedicated folder for all your projects:</p>
+                        <p>Make one folder for all your projects, in your home folder:</p>
 
                         <div class="code-block">
                             <div class="code-header">
@@ -738,28 +640,16 @@
                             </div>
                             <pre><code class="os-text" data-mac="mkdir -p ~/projects" data-windows="mkdir $env:USERPROFILE\projects">mkdir -p ~/projects</code></pre>
                         </div>
-                        <p class="code-note"><code>mkdir</code> = "make directory" (creates a new folder). This puts <code>projects</code> directly in your home folder — <span class="os-text" data-mac="/Users/yourname/projects" data-windows="C:\Users\yourname\projects">/Users/yourname/projects</span>.</p>
+                        <p class="code-note"><code>mkdir</code> makes a folder: <span class="os-text" data-mac="/Users/yourname/projects" data-windows="C:\Users\yourname\projects">/Users/yourname/projects</span>.</p>
 
                         <div class="callout callout-warning">
                             <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
                             <div class="callout-content">
-                                <strong>Why not Documents?</strong> On most company laptops Documents is synced to <span class="os-text" data-mac="iCloud Drive" data-windows="OneDrive">iCloud Drive</span>, and the "Documents" you see in <span class="os-text" data-mac="Finder" data-windows="File Explorer">Finder</span> may not be the same folder the terminal calls Documents. Sync also chokes on the thousands of small files a project creates. Keeping projects in your home folder avoids both problems; GitHub (Phase 4) is your backup.
+                                <strong>Not in Documents.</strong> On most company laptops Documents is synced to <span class="os-text" data-mac="iCloud Drive" data-windows="OneDrive">iCloud Drive</span>, which chokes on the thousands of small files a project makes. GitHub (Phase 4) is your backup instead. Use hyphens, not spaces, in folder names: <code>my-sales-dashboard</code>.
                             </div>
                         </div>
 
-                        <div class="callout callout-tip">
-                            <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
-                            <div class="callout-content">
-                                <strong>Naming tip:</strong> Avoid spaces in folder and project names. Use hyphens instead: <code>my-sales-dashboard</code> not <code>my sales dashboard</code>. Spaces in paths can cause command-line headaches.
-                            </div>
-                        </div>
-
-                        <p>Open this folder in VS Code:</p>
-                        <ol>
-                            <li>Click <strong>File → Open Folder</strong> (shortcut: <kbd class="os-text" data-mac="Cmd+O" data-windows="Ctrl+K, then Ctrl+O">Cmd+O</kbd>)</li>
-                            <li>Navigate to <strong class="os-text" data-mac="your home folder (the one with your username, under Macintosh HD → Users) → projects" data-windows="This PC → C: → Users → your username → projects">your home folder (the one with your username, under Macintosh HD → Users) → projects</strong></li>
-                            <li>Click <strong>Open</strong></li>
-                        </ol>
+                        <p>Open it in VS Code: <strong>File, Open Folder</strong> (<kbd class="os-text" data-mac="Cmd+O" data-windows="Ctrl+K, then Ctrl+O">Cmd+O</kbd>), go to <strong class="os-text" data-mac="your home folder (Macintosh HD, Users, your username), then projects" data-windows="This PC, C:, Users, your username, then projects">your home folder (Macintosh HD, Users, your username), then projects</strong>, and click <strong>Open</strong>.</p>
 
                         <div class="success-box">
                             <span class="success-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></span>
@@ -793,7 +683,7 @@
                     </ul>
                     <div class="checkpoint-complete" id="phase1-complete">
                         <span class="celebration"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg></span>
-                        <strong>Phase 1 Complete!</strong> Great stopping point. Take a break if needed—Phase 2 is where Claude enters!
+                        <strong>Phase 1 Complete!</strong> Good stopping point. Phase 2 is where Claude comes in.
                     </div>
                 </div>
             </section>
@@ -802,33 +692,26 @@
             <section id="phase2" class="section">
                 <div class="section-header">
                     <span class="section-number">02</span>
-                    <h2>Phase 2: Claude CLI Setup</h2>
+                    <h2>Phase 2: Claude Code Setup</h2>
                     <div class="section-meta">
-                        <span class="time-estimate"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/></svg> 15-20 minutes</span>
+                        <span class="time-estimate"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/></svg> 20-30 minutes</span>
                         <span class="phase-status" id="phase2-status">Not started</span>
                     </div>
                 </div>
 
-                <p class="section-intro">Install Claude CLI, create your account, set it up the way you want it, and have your first AI-assisted session.</p>
+                <p class="section-intro">Install Claude Code (Claude in your terminal), sign in, add your working rules once, and run your first session.</p>
 
-                <div class="callout callout-info os-specific windows">
-                    <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-info"/></svg>
-                    <div class="callout-content">
-                        <strong>About your Terminal:</strong> Windows has two command-line tools: <strong>PowerShell</strong> and <strong>Command Prompt</strong>. They look similar but work differently. This guide requires <strong>PowerShell</strong> — it's the modern one that handles the installation commands correctly.
-                    </div>
-                </div>
-
-                <!-- Step 2.1: Install Claude CLI -->
+                <!-- Step 2.1: Install Claude Code -->
                 <div class="step" id="step-2-1">
                     <div class="step-header">
                         <label class="step-checkbox">
                             <input type="checkbox" data-step="2-1">
                             <span class="checkmark"></span>
                         </label>
-                        <h3>Step 2.1: Install Claude CLI</h3>
+                        <h3>Step 2.1: Install Claude Code</h3>
                     </div>
                     <div class="step-content">
-                        <p>Install Claude CLI with the official installer. It puts a single program on your computer and keeps itself up to date automatically — nothing else to install first.</p>
+                        <p>The official installer puts one program on your computer and keeps it up to date by itself.</p>
 
                         <div class="os-specific mac">
                             <div class="code-block">
@@ -845,7 +728,7 @@
                             <div class="warning-box" style="margin-top: 16px;">
                                 <span class="warning-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg></span>
                                 <div class="warning-content">
-                                    <strong>If you see a message about PATH:</strong> The installer may say <code>~/.local/bin is not in your PATH</code>. Run this command to fix it:
+                                    <strong>If the installer says <code>~/.local/bin is not in your PATH</code>,</strong> run this once (it adds Claude's folder to the list of folders your Mac searches for commands):
                                     <div class="code-block" style="margin: 12px 0 8px 0;">
                                         <div class="code-header">
                                             <span class="code-label">Terminal</span>
@@ -858,34 +741,10 @@
                                     </div>
                                 </div>
                             </div>
-
-                            <details class="troubleshoot-accordion">
-                                <summary>Already installed Claude with Homebrew?</summary>
-                                <div class="accordion-content">
-                                    <p>Homebrew copies of Claude <strong>cannot auto-update</strong> — Homebrew owns the files, so Claude isn't allowed to replace them. Worse, the standard <code>claude-code</code> cask lags about a week behind, so <code>brew upgrade claude-code</code> will often say "up to date" while you're missing the newest features. Switch to the native installer (which updates itself automatically in the background):</p>
-                                    <div class="code-block">
-                                        <div class="code-header">
-                                            <span class="code-label">Terminal</span>
-                                            <button class="copy-btn" data-copy="brew uninstall --cask claude-code 2>/dev/null; brew uninstall --cask claude-code@latest 2>/dev/null; curl -fsSL https://claude.ai/install.sh | bash">
-                                                <span class="copy-text">Copy</span>
-                                                <span class="copied-text">Copied!</span>
-                                            </button>
-                                        </div>
-                                        <pre><code>brew uninstall --cask claude-code 2>/dev/null; brew uninstall --cask claude-code@latest 2>/dev/null; curl -fsSL https://claude.ai/install.sh | bash</code></pre>
-                                    </div>
-                                    <p style="margin-top: 8px;">This removes whichever Homebrew cask you have, installs the native version, and keeps all your settings and login. Restart your terminal afterward and verify with <code>claude --version</code>. From then on, don't run <code>brew upgrade</code> for Claude — updates happen automatically.</p>
-                                </div>
-                            </details>
                         </div>
 
                         <div class="os-specific windows">
-                            <p><strong>First, confirm you're in PowerShell</strong> (not Command Prompt):</p>
-                            <ol class="step-list" style="margin-bottom: 16px;">
-                                <li>Look at the top-right of your terminal panel in VS Code</li>
-                                <li>Click the small dropdown arrow (next to the <code>+</code> button)</li>
-                                <li>Select <strong>PowerShell</strong> if it's not already selected — the tab label at the right of the terminal panel should read "powershell" or "pwsh"</li>
-                            </ol>
-                            <p style="margin-top: 16px;">Now run the installer:</p>
+                            <p>Check the terminal is <strong>PowerShell</strong>: the tab name at the right of the terminal panel reads <code>powershell</code> or <code>pwsh</code>. If it says <code>cmd</code>, pick PowerShell from the dropdown next to <code>+</code>. Then run:</p>
                             <div class="code-block">
                                 <div class="code-header">
                                     <span class="code-label">PowerShell</span>
@@ -897,32 +756,23 @@
                                 <pre><code>irm https://claude.ai/install.ps1 | iex</code></pre>
                             </div>
 
-                            <div class="callout callout-info" style="margin-top: 16px;">
-                                <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-info"/></svg>
-                                <div class="callout-content">
-                                    <strong>SmartScreen or "Windows protected your PC"?</strong> Corporate laptops sometimes flag the installer. Click <em>More info</em>, then <em>Run anyway</em>. If PowerShell refuses to run the command at all (a red "running scripts is disabled" message), see the <a href="#tab-troubleshoot" class="inline-link" onclick="document.querySelector('[data-tab=troubleshoot]').click(); return false;">Troubleshooting tab</a>.
+                            <p style="margin-top: 16px;">Close and reopen VS Code, then run the check below. If it says <code>claude</code> is not recognized, add Claude's folder to your PATH (the list of folders Windows searches for commands). Run these two lines once, then reopen VS Code and check again:</p>
+                            <div class="code-block">
+                                <div class="code-header">
+                                    <span class="code-label">PowerShell</span>
+                                    <button class="copy-btn" data-copy="$currentPath = [Environment]::GetEnvironmentVariable('PATH', 'User')
+[Environment]::SetEnvironmentVariable('PATH', &quot;$currentPath;$env:USERPROFILE\.local\bin&quot;, 'User')">
+                                        <span class="copy-text">Copy</span>
+                                        <span class="copied-text">Copied!</span>
+                                    </button>
                                 </div>
+                                <pre><code>$currentPath = [Environment]::GetEnvironmentVariable('PATH', 'User')
+[Environment]::SetEnvironmentVariable('PATH', "$currentPath;$env:USERPROFILE\.local\bin", 'User')</code></pre>
                             </div>
+                            <p class="code-note">A "Windows protected your PC" warning, or a certificate or proxy error? See <a href="#tab-troubleshoot" class="inline-link" onclick="document.querySelector('[data-tab=troubleshoot]').click(); return false;">Troubleshooting</a>.</p>
                         </div>
 
-                        <details class="troubleshoot-accordion">
-                            <summary>Alternative installation method (npm)</summary>
-                            <div class="accordion-content">
-                                <p>If the native installer is blocked on your machine, npm is the fallback. It needs <strong>Node.js</strong> first: <span class="os-text" data-mac="run brew install node in the terminal" data-windows="download the LTS installer from nodejs.org, accept the defaults, then close and reopen VS Code">run brew install node in the terminal</span>. Note: npm installs don't auto-update.</p>
-                                <div class="code-block">
-                                    <div class="code-header">
-                                        <span class="code-label">Terminal</span>
-                                        <button class="copy-btn" data-copy="npm install -g @anthropic-ai/claude-code">
-                                            <span class="copy-text">Copy</span>
-                                            <span class="copied-text">Copied!</span>
-                                        </button>
-                                    </div>
-                                    <pre><code>npm install -g @anthropic-ai/claude-code</code></pre>
-                                </div>
-                            </div>
-                        </details>
-
-                        <p><strong>Restart your terminal</strong> (type <code>exit</code>, then open a fresh one with <kbd>Ctrl</kbd>+<kbd>`</kbd>; on Windows, close and reopen VS Code completely so it picks up the new PATH), then verify:</p>
+                        <p><span class="os-text" data-mac="Type exit and open a fresh terminal (Ctrl+`), then check:" data-windows="Check it in the reopened VS Code:">Type exit and open a fresh terminal (Ctrl+`), then check:</span></p>
                         <div class="code-block">
                             <div class="code-header">
                                 <span class="code-label">Terminal</span>
@@ -940,94 +790,53 @@
                                 <strong>Success:</strong> You see a version number like "2.x.x"
                             </div>
                         </div>
-
-                        <details class="troubleshoot-accordion">
-                            <summary><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="vertical-align: -2px; margin-right: 4px;"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>Troubleshooting</summary>
-                            <div class="accordion-content">
-                                <p><strong class="os-text" data-mac="&quot;claude: command not found&quot;" data-windows="&quot;The term 'claude' is not recognized&quot;">"claude: command not found"</strong> - Your terminal can't find Claude on its PATH.</p>
-                                <div class="os-specific mac">
-                                    <p>Run this, then restart terminal again:</p>
-                                    <div class="code-block">
-                                        <div class="code-header">
-                                            <span class="code-label">Terminal</span>
-                                            <button class="copy-btn" data-copy="echo 'export PATH=&quot;$HOME/.local/bin:$PATH&quot;' >> ~/.zshrc && source ~/.zshrc">
-                                                <span class="copy-text">Copy</span>
-                                                <span class="copied-text">Copied!</span>
-                                            </button>
-                                        </div>
-                                        <pre><code>echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc</code></pre>
-                                    </div>
-                                </div>
-                                <div class="os-specific windows">
-                                    <p>The installer normally adds Claude to your PATH itself, so first make sure you closed and reopened VS Code completely. If it still isn't recognized, run this in PowerShell:</p>
-                                    <div class="code-block">
-                                        <div class="code-header">
-                                            <span class="code-label">PowerShell</span>
-                                            <button class="copy-btn" data-copy="[Environment]::SetEnvironmentVariable('Path', $env:Path + ';' + $env:USERPROFILE + '\.local\bin', 'User')">
-                                                <span class="copy-text">Copy</span>
-                                                <span class="copied-text">Copied!</span>
-                                            </button>
-                                        </div>
-                                        <pre><code>[Environment]::SetEnvironmentVariable('Path', $env:Path + ';' + $env:USERPROFILE + '\.local\bin', 'User')</code></pre>
-                                    </div>
-                                    <p style="margin-top: 8px;">Then close and reopen VS Code completely. (Manual alternative: Windows key → type <strong>environment variables</strong> → Environment Variables… → under User variables edit <strong>Path</strong> → New → <code>%USERPROFILE%\.local\bin</code> → OK.)</p>
-                                </div>
-                                <p style="margin-top: 12px;"><strong>Still having issues?</strong> Run <code>claude doctor</code> to diagnose your installation.</p>
-                            </div>
-                        </details>
-
+                        <p class="code-note">Still not found, installed earlier with Homebrew, or the installer is blocked? See <a href="#tab-troubleshoot" class="inline-link" onclick="document.querySelector('[data-tab=troubleshoot]').click(); return false;">Troubleshooting</a>, or run <code>claude doctor</code>.</p>
                     </div>
                 </div>
 
-                <!-- Step 2.2: Anthropic Account -->
+                <!-- Step 2.2: Choose a plan -->
                 <div class="step" id="step-2-2">
                     <div class="step-header">
                         <label class="step-checkbox">
                             <input type="checkbox" data-step="2-2">
                             <span class="checkmark"></span>
                         </label>
-                        <h3>Step 2.2: Create Anthropic Account</h3>
+                        <h3>Step 2.2: Choose a Plan</h3>
                     </div>
                     <div class="step-content">
-                        <ol class="step-list">
-                            <li>Go to: <a href="https://claude.ai/" target="_blank">claude.ai</a></li>
-                            <li>Click "Sign Up" or "Get Started" and create an account</li>
-                            <li>Verify your email address</li>
-                            <li>Choose a subscription plan (see below)</li>
-                        </ol>
+                        <p>Sign up at <a href="https://claude.ai/" target="_blank">claude.ai</a> and choose a paid plan (Claude Code isn't on the free plan; a company Team or Enterprise seat also works). Every plan has usage limits; type <code>/usage</code> inside Claude to see where you stand.</p>
 
-                        <h4>Choose Your Plan</h4>
                         <div class="plan-comparison">
                             <div class="plan-card recommended">
                                 <span class="recommended-badge">Start Here</span>
-                                <h4>Pro Plan ($20/month)</h4>
+                                <h4>Pro ($20/month)</h4>
                                 <ul>
-                                    <li>Plenty for getting started</li>
-                                    <li>Good for learning and lighter use</li>
-                                    <li>Upgrade anytime if you need more</li>
+                                    <li>Plenty for learning and lighter use</li>
+                                    <li>Fable, the top model, is billed as extra usage credits</li>
                                 </ul>
                             </div>
                             <div class="plan-card">
-                                <h4>Max Plan ($100 or $200/month)</h4>
+                                <h4>Max ($100/month)</h4>
                                 <ul>
-                                    <li>Two tiers: <strong>5&times;</strong> Pro's limits ($100) or <strong>20&times;</strong> ($200)</li>
-                                    <li>Much higher usage — best for heavy, daily building</li>
-                                    <li>Runs on a 5-hour rolling window + weekly cap (not truly unlimited)</li>
+                                    <li>5&times; Pro's usage, every 5 hours and every week</li>
+                                    <li>Includes Fable (up to half your weekly limit)</li>
+                                </ul>
+                            </div>
+                            <div class="plan-card">
+                                <h4>Ultra ($200/month)</h4>
+                                <ul>
+                                    <li>10&times; Pro's weekly usage, no 5-hour limit once your account is verified</li>
+                                    <li>For all-day work with several sessions at once</li>
                                 </ul>
                             </div>
                         </div>
 
-                        <div class="callout callout-tip">
-                            <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
-                            <div class="callout-content">
-                                <strong>Our recommendation:</strong> Start with Pro. You can always upgrade to Max later if you find yourself running out of usage regularly. Check <a href="https://claude.ai" target="_blank" class="inline-link">claude.ai</a> for current pricing.
-                            </div>
-                        </div>
+                        <p>Start with Pro and move up if you keep hitting the limit. Current prices: <a href="https://claude.com/pricing" target="_blank" class="inline-link">claude.com/pricing</a>.</p>
 
                         <div class="callout callout-warning">
                             <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
                             <div class="callout-content">
-                                <strong>Working with company data? Check one privacy setting.</strong> On Pro and Max accounts, Anthropic may use your conversations — including Claude Code sessions — to train future models when the model-training setting is on. Open <a href="https://claude.ai/settings/privacy" target="_blank" class="inline-link">claude.ai → Settings → Privacy</a> and turn it off before you start pasting spreadsheets and contracts into Claude.
+                                <strong>Working with company data?</strong> Turn off model training in <a href="https://claude.ai/settings/data-privacy-controls" target="_blank" class="inline-link">claude.ai Settings, Privacy</a> first. The details are in <a href="#overview" class="inline-link">Before you start</a>.
                             </div>
                         </div>
                     </div>
@@ -1040,13 +849,13 @@
                             <input type="checkbox" data-step="2-3">
                             <span class="checkmark"></span>
                         </label>
-                        <h3>Step 2.3: Authenticate Claude</h3>
+                        <h3>Step 2.3: Sign In</h3>
                     </div>
                     <div class="step-content">
-                        <p>Start Claude for the first time:</p>
+                        <p>Start Claude Code:</p>
                         <div class="code-block">
                             <div class="code-header">
-                                <span class="code-label">Terminal</span>
+                                <span class="code-label">Terminal (outside Claude)</span>
                                 <button class="copy-btn" data-copy="claude">
                                     <span class="copy-text">Copy</span>
                                     <span class="copied-text">Copied!</span>
@@ -1055,32 +864,23 @@
                             <pre><code>claude</code></pre>
                         </div>
 
-                        <p>Follow the authentication prompts:</p>
                         <ol class="step-list">
-                            <li>Press Enter when prompted</li>
-                            <li>A browser window opens—log in to your Anthropic account</li>
-                            <li>Click "Authorize"</li>
-                            <li>Return to VS Code</li>
+                            <li>When it asks how to sign in, choose <strong>Claude account with subscription</strong>. Sign in in the browser window that opens, click <strong>Authorize</strong>, and come back to VS Code.</li>
+                            <li>The first time you start Claude in a folder, it asks whether you trust the folder ("Quick safety check"). For your own project folders, choose <strong>Yes, I trust this folder</strong>.</li>
                         </ol>
 
                         <div class="success-box">
                             <span class="success-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></span>
                             <div class="success-content">
-                                <strong>Success:</strong> You see a prompt waiting for your input, or a welcome message from Claude.
+                                <strong>Success:</strong> You see Claude's prompt waiting for your input.
                             </div>
                         </div>
 
                         <div class="callout-box info">
                             <span class="callout-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></span>
                             <div class="callout-content">
-                                <strong>Inside Claude vs. Terminal</strong><br>
-                                You're now <em>inside</em> Claude—your prompt shows <code>&gt;</code> waiting for your request. This is different from the regular terminal (which shows <code class="os-text" data-mac="$" data-windows="PS C:\>">$</code> or your system prompt).<br><br>
-                                <strong>Key difference:</strong>
-                                <ul style="margin: 8px 0 0 16px;">
-                                    <li><strong>Inside Claude:</strong> Talk naturally—"create a file", "run the tests", etc. Claude runs commands for you.</li>
-                                    <li><strong>Regular terminal:</strong> You type commands directly like <code>mkdir</code>, <code>cd</code>, <code>python</code>.</li>
-                                </ul>
-                                Type <code>/exit</code> to leave Claude and return to the regular terminal. Press <kbd>Esc</kbd> to stop Claude mid-task without leaving.
+                                <strong>Inside Claude vs. the terminal</strong>
+                                You're now <em>inside</em> Claude: type requests in plain English ("create a file", "run the tests") and Claude runs the commands. Outside Claude, in the regular terminal (its prompt ends in <code class="os-text" data-mac="%" data-windows="&gt;">%</code>), you type commands yourself, like <code>mkdir</code> or <code>cd</code>. This guide labels every box <strong>Inside Claude</strong> or <strong>Terminal (outside Claude)</strong>. Type <code>/exit</code> to leave Claude; press <kbd>Esc</kbd> to stop Claude mid-task without leaving.
                             </div>
                         </div>
                     </div>
@@ -1096,83 +896,28 @@
                         <h3>Step 2.4: Configure Claude</h3>
                     </div>
                     <div class="step-content">
-                        <p>Three settings shape every session: which model answers, how hard it thinks, and how much it does before checking with you. Set them once now.</p>
+                        <p>Claude Code's defaults are good. Add one file of working rules, learn how Claude asks permission, and optionally add a sound.</p>
 
-                        <h4 style="margin: 24px 0 12px 0;">Set Your Default Model</h4>
-                        <p>Claude offers several models. <strong>Opus</strong> is the workhorse — strong results on real work at a sensible quota cost — and it's our recommended default. <strong>Sonnet</strong> is faster and cheaper on quota, but you'll notice the difference on harder tasks. Above both sits <strong>Fable</strong>, the most capable tier: reach for it on genuinely hard problems (it isn't the default on any plan and may draw on paid usage credits). Your plan sets the starting model — Pro starts on Sonnet, Max on Opus — so set your default explicitly. Setting it happens <em>inside</em> a Claude session. You're already in one from Step 2.3; if not, type <code>claude</code> in the terminal, then run:</p>
-                        <div class="code-block">
+                        <h4 style="margin: 24px 0 12px 0;">Your personal instructions (once)</h4>
+                        <p><code>~/.claude/CLAUDE.md</code> is a short file about how you like to work. Claude reads it at the start of every session, in every project. Our starter tells Claude that technical choices are its call, to ask you before it deletes, publishes, sends or spends, and to show proof that its work was checked. <a href="templates/personal-CLAUDE.md" download class="download-link">Download personal-CLAUDE.md</a>, then ask Claude:</p>
+                        <div class="code-block example-prompt-block">
                             <div class="code-header">
                                 <span class="code-label">Inside Claude</span>
-                                <button class="copy-btn" data-copy="/model opus">
+                                <button class="copy-btn" data-copy="Move personal-CLAUDE.md from my Downloads folder to ~/.claude/CLAUDE.md. If that file already exists, show me both and ask before replacing it.">
                                     <span class="copy-text">Copy</span>
                                     <span class="copied-text">Copied!</span>
                                 </button>
                             </div>
-                            <pre><code>/model opus</code></pre>
+                            <pre><code>Move personal-CLAUDE.md from my Downloads folder to ~/.claude/CLAUDE.md. If that file already exists, show me both and ask before replacing it.</code></pre>
                         </div>
-                        <p>This saves Opus as your default for all future sessions. You can also run <code>/model</code> with nothing after it to open an interactive picker — browse the models with arrow keys and press <kbd>Enter</kbd> to switch and save.</p>
+                        <p class="code-note">If Claude asks to edit its <code>~/.claude</code> folder, choose Yes.<span class="os-specific mac"> If your Mac asks whether VS Code may use your Downloads folder, allow it.</span> Then type <code>/memory</code> to open the file and change any line that isn't you.</p>
 
-                        <div class="callout callout-tip">
-                            <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
-                            <div class="callout-content">
-                                <strong>Switching for one task:</strong> Burning through quota? <code>/model sonnet</code> for routine work — quick questions, simple edits, boilerplate. Stuck on something hard? <code>/model fable</code>, then back to <code>/model opus</code>. Using an alias (<code>sonnet</code>, <code>opus</code>, <code>fable</code>) always gets the latest version of that model. <a href="https://platform.claude.com/docs/en/models/overview" target="_blank" class="inline-link">Learn more about Claude's models →</a>
-                            </div>
-                        </div>
+                        <h4 style="margin: 24px 0 12px 0;">Model and effort: leave the defaults</h4>
+                        <p data-tip="model-effort">Every paid plan starts on <strong>Opus</strong> at <strong>medium</strong> effort (how hard Claude thinks before it answers), which is right for most work. For one hard question, put the word <code>ultrathink</code> in your message: that turn thinks deeper and your setting doesn't change. For a long hard stretch, type <code>/effort xhigh</code>, then <code>/effort auto</code> to go back to the default. <strong>Fable</strong> is the most capable model: type <code>/model</code>, highlight Fable and press <kbd>s</kbd> to use it for this session only. On Max and Ultra it's included (up to half your weekly limit); on Pro every Fable message is billed as extra usage credits.</p>
 
-                        <h4 style="margin: 24px 0 12px 0;">Set Your Effort Level</h4>
-                        <p>Effort controls how deeply Claude reasons before responding. Higher effort means more thorough results but slower responses and more quota usage.</p>
-                        <table class="info-table" style="margin-bottom: var(--space-md);">
-                            <thead>
-                                <tr>
-                                    <th style="text-align: left;">Level</th>
-                                    <th style="text-align: left;">Best For</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><code>low</code></td>
-                                    <td>Quick questions, simple lookups</td>
-                                </tr>
-                                <tr>
-                                    <td><code>medium</code></td>
-                                    <td>Routine tasks, straightforward code</td>
-                                </tr>
-                                <tr>
-                                    <td><strong><code>high</code></strong></td>
-                                    <td>Recommended default — thorough analysis and quality code</td>
-                                </tr>
-                                <tr>
-                                    <td><code>xhigh</code></td>
-                                    <td>Complex debugging, architecture &amp; refactoring — deeper reasoning</td>
-                                </tr>
-                                <tr>
-                                    <td><code>max</code></td>
-                                    <td>The hardest one-off tasks — maximum depth (heaviest quota use)</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <p>Set <code>high</code> as your default — like <code>/model</code>, this runs inside a Claude session:</p>
-                        <div class="code-block">
-                            <div class="code-header">
-                                <span class="code-label">Inside Claude</span>
-                                <button class="copy-btn" data-copy="/effort high">
-                                    <span class="copy-text">Copy</span>
-                                    <span class="copied-text">Copied!</span>
-                                </button>
-                            </div>
-                            <pre><code>/effort high</code></pre>
-                        </div>
-
-                        <div class="callout callout-tip">
-                            <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
-                            <div class="callout-content">
-                                <strong>Switching mid-session:</strong> Type <code>/effort xhigh</code> inside Claude for a hard debugging or design problem (or <code>/effort max</code> for a one-off that really matters), then <code>/effort high</code> to return to normal. <code>/model</code> and <code>/effort</code> remember your choice for future sessions — except <code>max</code>, which applies to the current session only. <a href="#tab-tips" class="inline-link" onclick="document.querySelector('[data-tab=tips]').click(); return false;">More quality tuning tips →</a>
-                            </div>
-                        </div>
-
-                        <h4 style="margin: 24px 0 12px 0;">How Claude Asks Permission</h4>
-                        <p>Claude Code has a <strong>permission mode</strong> that decides what it may do without checking with you first. On Pro and Max plans a new session starts in <strong>Auto mode</strong>: Claude keeps working without routine approval prompts, and a separate safety model (the "classifier") reviews each action in the background, blocking anything that goes beyond what you asked, touches unfamiliar systems, or looks driven by something Claude read rather than by you. You'll see <code>⏵⏵ auto mode on</code> in the status bar, and a one-time notice the first time it happens.</p>
-                        <p>Press <kbd>Shift</kbd>+<kbd>Tab</kbd> to change mode at any time. The four you'll use:</p>
+                        <h4 style="margin: 24px 0 12px 0;">How Claude asks permission</h4>
+                        <p data-tip="permission-mode">A <strong>permission mode</strong> decides what Claude may do without asking you. New sessions start in <strong>Auto</strong>: Claude keeps working while a separate safety check reviews each action. <strong>Plan</strong> makes it propose before it changes anything. <kbd>Shift</kbd>+<kbd>Tab</kbd> switches modes; drop to Plan for anything big, unclear or risky.</p>
+                        <p>The safety check blocks anything beyond what you asked, anything risky, and anything that looks driven by something Claude read rather than by you. The status bar shows the mode, for example <code>⏵⏵ auto mode on</code>.</p>
                         <table class="info-table" style="margin-bottom: var(--space-md);">
                             <thead>
                                 <tr>
@@ -1184,147 +929,53 @@
                             <tbody>
                                 <tr>
                                     <td><strong>Auto</strong><br><code>⏵⏵ auto mode on</code></td>
-                                    <td>Everything, with background safety checks</td>
-                                    <td>Long tasks where you trust the direction</td>
+                                    <td>Everything, with a safety check on each action</td>
+                                    <td>Most work, where you trust the direction</td>
                                 </tr>
                                 <tr>
                                     <td><strong>Manual</strong><br><code>⏸ manual mode on</code></td>
-                                    <td>Reads only — asks before every edit or command</td>
+                                    <td>Reads and looks around; asks before any edit or any command that changes something</td>
                                     <td>Sensitive work, or when you want to see each step</td>
                                 </tr>
                                 <tr>
                                     <td><strong>Accept Edits</strong><br><code>⏵⏵ accept edits on</code></td>
-                                    <td>File edits and everyday file commands — create, move, copy, <em>and delete</em>; asks before other commands</td>
-                                    <td>Iterating on code you're reviewing as it lands</td>
+                                    <td>File edits and everyday file commands (create, copy, delete); asks before moves and other commands</td>
+                                    <td>Iterating on work you review as it lands</td>
                                 </tr>
                                 <tr>
                                     <td><strong>Plan</strong><br><code>⏸ plan mode on</code></td>
-                                    <td>Reads and explores (it may run read-only commands) — no edits until you approve its plan</td>
-                                    <td>Any multi-file, ambiguous, or risky task</td>
+                                    <td>Investigates (runs commands the safety check approves); no edits until you approve its plan</td>
+                                    <td>Anything big, unclear or risky</td>
                                 </tr>
                             </tbody>
                         </table>
-                        <p>From Auto, one <kbd>Shift</kbd>+<kbd>Tab</kbd> press takes you to Manual; the cycle then runs Manual → Accept Edits → Plan → Auto. You can also run a single request in Plan mode by typing <code>/plan</code> in front of it.</p>
+                        <p><kbd>Shift</kbd>+<kbd>Tab</kbd> cycles Auto, Manual, Accept Edits, Plan. To plan just one request, start it with <code>/plan</code>.</p>
 
                         <div class="callout callout-warning">
                             <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
                             <div class="callout-content">
-                                <strong>Auto mode is not a safety guarantee.</strong> Anthropic's own wording: use it "for tasks where you trust the general direction, not as a replacement for review on sensitive operations." For anything touching production data, credentials, or deletes, drop to Plan or Manual first — and remember GitHub (Phase 4) is your real undo button.
+                                <strong>Auto mode is not a safety guarantee.</strong> Anthropic's advice is to use it "for tasks where you trust the general direction, not as a replacement for review on sensitive operations." For live data, passwords or deletes, switch to Plan or Manual first. GitHub (Phase 4) is your real undo.
                             </div>
                         </div>
 
                         <div class="callout callout-tip">
                             <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
                             <div class="callout-content">
-                                <strong>Made a wrong turn?</strong> Press <kbd>Esc</kbd> twice with the input box empty (or type <code>/rewind</code>) and pick the message to roll back to — Claude Code saves a checkpoint of your files before every message you send. It only restores edits Claude made directly — not the side effects of commands it ran (a script that wrote to a database, say), and not edits made by helper agents. That's what Git is for.
+                                <strong>Made a wrong turn?</strong> Press <kbd>Esc</kbd> twice with the input box empty (or type <code>/rewind</code>) and pick the message to go back to. It restores Claude's own file edits, not what a command changed (a database, say) or what a helper agent edited. Git covers those.
                             </div>
                         </div>
 
-                        <h4 style="margin: 24px 0 12px 0;">Optional: Enable Audio Notifications</h4>
-                        <p>Even in Auto mode, Claude stops when it has a question for you or hits something the safety checks won't approve — and in Manual or Plan mode it stops often. If you're multitasking or step away, it's easy to miss and Claude sits idle. This optional setting plays a sound whenever Claude needs your attention.</p>
-
-                        <div class="os-specific mac">
-                            <p>Open (or create) your global settings file:</p>
-                            <div class="code-block">
-                                <div class="code-header">
-                                    <span class="code-label">Terminal</span>
-                                    <button class="copy-btn" data-copy-mac="open ~/.claude/settings.json">
-                                        <span class="copy-text">Copy</span>
-                                        <span class="copied-text">Copied!</span>
-                                    </button>
-                                </div>
-                                <pre><code>open ~/.claude/settings.json</code></pre>
+                        <h4 style="margin: 24px 0 12px 0;">Optional: a sound when Claude needs you</h4>
+                        <p data-tip="sound">Claude stops when it has a question or the safety check won't approve something. In VS Code you get no alert, so a waiting Claude is easy to miss. Ask Claude to add a sound:</p>
+                        <div class="code-block example-prompt-block">
+                            <div class="code-header">
+                                <span class="code-label">Inside Claude</span>
+                                <button class="copy-btn" data-copy="Add a Notification hook to my user settings (~/.claude/settings.json) that plays a sound whenever you need my attention. Keep everything already in that file.">
+                                    <span class="copy-text">Copy</span>
+                                    <span class="copied-text">Copied!</span>
+                                </button>
                             </div>
-                            <p>Add this to the file (or merge it with existing content):</p>
-                            <div class="code-block">
-                                <div class="code-header">
-                                    <span class="code-label">~/.claude/settings.json</span>
-                                    <button class="copy-btn" data-copy='{
-  "hooks": {
-    "Notification": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "afplay /System/Library/Sounds/Blow.aiff &"
-          }
-        ]
-      }
-    ]
-  }
-}'>
-                                        <span class="copy-text">Copy</span>
-                                        <span class="copied-text">Copied!</span>
-                                    </button>
-                                </div>
-                                <pre><code>{
-  "hooks": {
-    "Notification": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "afplay /System/Library/Sounds/Blow.aiff &"
-          }
-        ]
-      }
-    ]
-  }
-}</code></pre>
-                            </div>
-                            <p style="font-size: 0.9em; color: var(--text-muted);">Want a different sound? Try <code>Glass.aiff</code>, <code>Ping.aiff</code>, or <code>Submarine.aiff</code> — all in <code>/System/Library/Sounds/</code>.</p>
-                        </div>
-
-                        <div class="os-specific windows">
-                            <p>Open (or create) your global settings file. In PowerShell:</p>
-                            <div class="code-block">
-                                <div class="code-header">
-                                    <span class="code-label">PowerShell</span>
-                                    <button class="copy-btn" data-copy="notepad $env:USERPROFILE\.claude\settings.json">
-                                        <span class="copy-text">Copy</span>
-                                        <span class="copied-text">Copied!</span>
-                                    </button>
-                                </div>
-                                <pre><code>notepad $env:USERPROFILE\.claude\settings.json</code></pre>
-                            </div>
-                            <p>Add this to the file (or merge it with existing content):</p>
-                            <div class="code-block">
-                                <div class="code-header">
-                                    <span class="code-label">settings.json</span>
-                                    <button class="copy-btn" data-copy='{
-  "hooks": {
-    "Notification": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "powershell -C \"[System.Media.SystemSounds]::Beep.Play()\""
-          }
-        ]
-      }
-    ]
-  }
-}'>
-                                        <span class="copy-text">Copy</span>
-                                        <span class="copied-text">Copied!</span>
-                                    </button>
-                                </div>
-                                <pre><code>{
-  "hooks": {
-    "Notification": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "powershell -C \"[System.Media.SystemSounds]::Beep.Play()\""
-          }
-        ]
-      }
-    ]
-  }
-}</code></pre>
-                            </div>
-                            <p style="font-size: 0.9em; color: var(--text-muted);">Other sound options: replace <code>Beep</code> with <code>Asterisk</code>, <code>Exclamation</code>, or <code>Hand</code>.</p>
+                            <pre><code data-tip="sound-prompt">Add a Notification hook to my user settings (~/.claude/settings.json) that plays a sound whenever you need my attention. Keep everything already in that file.</code></pre>
                         </div>
                     </div>
                 </div>
@@ -1339,10 +990,10 @@
                         <h3>Step 2.5: Your First Claude Session</h3>
                     </div>
                     <div class="step-content">
-                        <p>Let's practice working both <em>inside</em> and <em>outside</em> Claude so you're comfortable with both.</p>
+                        <p>Practice working both <em>outside</em> and <em>inside</em> Claude.</p>
 
-                        <h4 style="margin: 20px 0 10px 0; color: var(--text-color);">Part A: Working in the Terminal (outside Claude)</h4>
-                        <p>First, exit Claude if you're still inside it:</p>
+                        <h4 style="margin: 20px 0 10px 0; color: var(--text-color);">Part A: In the terminal (outside Claude)</h4>
+                        <p>Leave Claude:</p>
                         <div class="code-block">
                             <div class="code-header">
                                 <span class="code-label">Inside Claude</span>
@@ -1354,7 +1005,7 @@
                             <pre><code>/exit</code></pre>
                         </div>
 
-                        <p>Now you're back in the regular terminal. Create a test project folder using terminal commands:</p>
+                        <p>Make a test project folder and move the terminal into it:</p>
                         <div class="code-block">
                             <div class="code-header">
                                 <span class="code-label">Terminal (outside Claude)</span>
@@ -1365,10 +1016,9 @@
                             </div>
                             <pre><code class="os-text" data-mac="cd ~/projects && mkdir my-first-project && cd my-first-project" data-windows="cd $env:USERPROFILE\projects ; mkdir my-first-project ; cd my-first-project">cd ~/projects && mkdir my-first-project && cd my-first-project</code></pre>
                         </div>
-                        <p class="code-note"><code>cd</code> = change directory, <code>mkdir</code> = make directory. The <code>&&</code> (Mac) or <code>;</code> (Windows PowerShell) chains the commands so they run one after another.</p>
+                        <p class="code-note"><code>cd</code> changes the terminal's current folder; <code>mkdir</code> makes a folder. <span class="os-text" data-mac="&& runs the next command only if the one before it worked." data-windows="; runs the commands one after another.">&& runs the next command only if the one before it worked.</span></p>
 
-                        <h4 style="margin: 20px 0 10px 0; color: var(--text-color);">Part B: Working with Claude (inside Claude)</h4>
-                        <p>Now start Claude to work on your project:</p>
+                        <h4 style="margin: 20px 0 10px 0; color: var(--text-color);">Part B: With Claude (inside Claude)</h4>
                         <div class="code-block">
                             <div class="code-header">
                                 <span class="code-label">Terminal (outside Claude)</span>
@@ -1380,7 +1030,7 @@
                             <pre><code>claude</code></pre>
                         </div>
 
-                        <p>Once you see Claude's <code>&gt;</code> prompt, try your first request:</p>
+                        <p>Then ask for your first piece of work:</p>
                         <div class="code-block example-prompt-block">
                             <div class="code-header">
                                 <span class="code-label">Inside Claude</span>
@@ -1392,30 +1042,12 @@
                             <pre><code>Create a Python script called hello.py that prints "Hello! My AI assistant is working!"</code></pre>
                         </div>
 
-                        <p>Watch what happens:</p>
                         <div class="screenshot">
                             <img src="images/claude-code-demo.gif" alt="Claude Code in action" class="screenshot-gif">
                         </div>
-                        <ol class="step-list">
-                            <li>Claude thinks about your request</li>
-                            <li>Claude creates a file (hello.py)</li>
-                            <li>You see the file appear in VS Code's sidebar</li>
-                            <li>Claude may offer to run it</li>
-                        </ol>
 
-                        <h4 style="margin: 20px 0 10px 0; color: var(--text-color);">Part C: Running the Script Yourself (back to terminal)</h4>
-                        <p>If Claude didn't run the script, you can do it yourself. First exit Claude:</p>
-                        <div class="code-block">
-                            <div class="code-header">
-                                <span class="code-label">Inside Claude</span>
-                                <button class="copy-btn" data-copy="/exit">
-                                    <span class="copy-text">Copy</span>
-                                    <span class="copied-text">Copied!</span>
-                                </button>
-                            </div>
-                            <pre><code>/exit</code></pre>
-                        </div>
-                        <p>Now run the script in the terminal:</p>
+                        <h4 style="margin: 20px 0 10px 0; color: var(--text-color);">Part C: Run it yourself (outside Claude)</h4>
+                        <p>Type <code>/exit</code>, then:</p>
                         <div class="code-block">
                             <div class="code-header">
                                 <span class="code-label">Terminal (outside Claude)</span>
@@ -1430,9 +1062,19 @@
                         <div class="success-box highlight">
                             <span class="success-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg></span>
                             <div class="success-content">
-                                <strong>Congratulations!</strong> You described what you wanted in English, and Claude built it!
+                                <strong>Congratulations!</strong> You described what you wanted in English, and Claude built it.
                             </div>
                         </div>
+
+                        <h4 style="margin: 20px 0 10px 0; color: var(--text-color);">Part D: Open the project in VS Code</h4>
+                        <p>In VS Code, <strong>File, Open Folder</strong>, and pick <strong>projects, then my-first-project</strong>. VS Code reopens with the terminal in that folder, which is where Phases 3 and 4 run.</p>
+                    </div>
+                </div>
+
+                <div class="callout callout-info">
+                    <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-info"/></svg>
+                    <div class="callout-content">
+                        <strong>Optional: the Claude Code panel in VS Code.</strong> Prefer a chat panel to the terminal? Press <kbd class="os-text" data-mac="Cmd+Shift+X" data-windows="Ctrl+Shift+X">Cmd+Shift+X</kbd>, search for <strong>Claude Code</strong>, click <strong>Install</strong>, then open a file and click the Spark icon at its top right. You get a chat panel with visual diffs and plan review, using the same settings and project rules as the terminal. A few commands are terminal-only, and this guide uses the terminal throughout.
                     </div>
                 </div>
 
@@ -1442,13 +1084,14 @@
                     <ul class="checkpoint-list">
                         <li><label><input type="checkbox" data-checkpoint="2-a"> <code>claude</code> starts the Claude interface</label></li>
                         <li><label><input type="checkbox" data-checkpoint="2-b"> Claude created hello.py when asked</label></li>
-                        <li><label><input type="checkbox" data-checkpoint="2-c"> You can see new files in VS Code's sidebar</label></li>
+                        <li><label><input type="checkbox" data-checkpoint="2-c"> my-first-project is open in VS Code and hello.py shows in the sidebar</label></li>
                         <li><label><input type="checkbox" data-checkpoint="2-d"> You know how to exit Claude (<code>/exit</code>)</label></li>
                         <li><label><input type="checkbox" data-checkpoint="2-e"> You can read which permission mode you're in and change it with <kbd>Shift</kbd>+<kbd>Tab</kbd></label></li>
+                        <li><label><input type="checkbox" data-checkpoint="2-f"> <code>/memory</code> shows your personal instructions file</label></li>
                     </ul>
                     <div class="checkpoint-complete" id="phase2-complete">
                         <span class="celebration"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg></span>
-                        <strong>Phase 2 Complete!</strong> You're now working with AI assistance!
+                        <strong>Phase 2 Complete!</strong> You're now working with AI assistance.
                     </div>
                 </div>
             </section>
