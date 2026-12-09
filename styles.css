@@ -1271,6 +1271,25 @@ a:hover {
     font-size: 0.9375rem;
 }
 
+.tip-card p + p {
+    margin-top: var(--space-sm);
+}
+
+/* Link index at the top of the Reference > Tips tab */
+.tips-index {
+    padding: var(--space-md) var(--space-lg);
+    margin-bottom: var(--space-lg);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 0.9375rem;
+    line-height: 1.8;
+}
+
+.tips-index strong {
+    margin-right: var(--space-xs);
+}
+
 /* ==========================================================================
    Key Principles
    ========================================================================== */

@@ -1481,85 +1481,40 @@
                     <h2>Phase 5: You're Ready</h2>
                 </div>
 
-                <p class="section-intro">Setup complete. Time to put Claude to work on something real.</p>
+                <p class="section-intro">Setup complete. Here is the daily routine, and the habits that make the results good.</p>
 
-                <!-- Returning to Your Project - Quick Reference -->
-                <div class="callout callout-important" id="returning" style="margin-bottom: 24px;">
-                    <svg class="callout-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
-                    <div class="callout-content">
-                        <strong>Returning to Your Project?</strong> Quick checklist for day 2 and beyond:<br>
-                        <ol style="margin: 8px 0 0 0; padding-left: 20px;">
-                            <li>Open VS Code</li>
-                            <li>File → Open Folder → select your project</li>
-                            <li>Open Terminal: <kbd>Ctrl</kbd>+<kbd>`</kbd></li>
-                            <li>Activate venv: <code class="os-text" data-mac="source venv/bin/activate" data-windows="venv\Scripts\activate">source venv/bin/activate</code></li>
-                            <li>Start Claude: <code>claude</code> — or <code>claude --continue</code> to pick up yesterday's conversation exactly where you left it</li>
-                        </ol>
-                        <p style="margin: 8px 0 0 0; font-size: 0.9em;"><strong>Why activate venv?</strong> Packages you installed yesterday live inside the venv. Without activating it, your scripts will fail with "module not found."</p>
-                    </div>
-                </div>
-
-                <div class="content-block">
+                <div class="content-block" id="returning">
                     <h3>Starting a Session</h3>
                     <ol class="workflow-list">
-                        <li><strong>Create or locate your project folder</strong> <span class="os-text" data-mac="(in Finder)" data-windows="(in File Explorer)">(in Finder)</span><br>
-                            <span class="step-detail">Example: <code class="os-text" data-mac="~/projects/my-project" data-windows="C:\Users\yourname\projects\my-project">~/projects/my-project</code></span></li>
-                        <li><strong>Open VS Code</strong></li>
-                        <li><strong>Open your project folder:</strong> File → Open Folder → select it</li>
-                        <li><strong>Open Terminal:</strong> <kbd>Ctrl</kbd>+<kbd>`</kbd></li>
-                        <li><strong>Activate venv:</strong> <code class="os-text" data-mac="source venv/bin/activate" data-windows="venv\Scripts\activate">source venv/bin/activate</code></li>
+                        <li><strong>Open the project:</strong> in VS Code, File, Open Folder, and pick it.</li>
+                        <li><strong>Open the terminal:</strong> <kbd>Ctrl</kbd>+<kbd>`</kbd>. It starts in the project folder (type <code>pwd</code> to check).</li>
+                        <li><strong>Activate the venv:</strong> <code class="os-text" data-mac="source venv/bin/activate" data-windows="venv\Scripts\activate">source venv/bin/activate</code>, so scripts you run yourself find their packages.</li>
                         <li><strong>Start Claude:</strong> <code>claude</code></li>
-                        <li><strong>Describe your task</strong> — be specific about what you need and what "done" looks like</li>
-                        <li><strong>Pick a permission mode</strong> — <kbd>Shift</kbd>+<kbd>Tab</kbd> to Plan for anything big or unfamiliar; Auto for routine work you've done before</li>
+                        <li><strong>Describe the task:</strong> what you need, what "done" looks like, and how you'll both check it (see below).</li>
+                        <li><strong>Pick a mode:</strong> <kbd>Shift</kbd>+<kbd>Tab</kbd> to Plan for anything big or unfamiliar; stay in Auto for routine work.</li>
                     </ol>
-                    <div class="callout callout-tip" style="margin-top: 12px;">
-                        <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
-                        <div class="callout-content">
-                            <strong>Your rules load automatically.</strong> Everything in <code>.claude/CLAUDE.md</code> and <code>.claude/rules/</code> is in Claude's context from the first message — you don't need to tell it to read them. What <em>is</em> worth saying, every time, in your own words: "Be my partner, not a yes-man — advise me on tradeoffs, and ask before you widen the scope."
-                        </div>
-                    </div>
+                    <p><strong>Switching projects:</strong> type <code>/exit</code>, then start again at step 1. <strong>New project:</strong> make a folder under projects and repeat Phase 3 there; a quick one-off analysis can live in an existing project that already has the data.</p>
+                </div>
+
+                <div class="content-block" id="continue-or-fresh">
+                    <h3>Continue or Start Fresh?</h3>
+                    <p>Start each new task with a fresh <code>claude</code>: your files, CLAUDE.md and SESSION_LOG.md carry what matters. Within a session, type <code>/clear</code> between unrelated tasks, and after two corrections that don't stick, <code>/clear</code> and ask once more, better. To finish yesterday's task, <code>claude --continue</code> reopens the last conversation; for a long one, a fresh <code>claude</code> plus your session log is usually cheaper, and Claude warns you when resuming would use a big share of your limit. For work that spans days, name the conversation with <code>/rename</code> so you can pick it from <code>claude --resume</code>.</p>
                 </div>
 
                 <div class="content-block">
                     <h3>Ending a Session</h3>
-                    <p><strong>Important:</strong> A conversation can be resumed (<code>claude --continue</code> picks up the most recent one, <code>claude --resume</code> lets you choose), but a resumed transcript is a drifted transcript. Your documentation files are the clean record — they're how the <em>next</em> session, and the next person, get the disciplined version.</p>
-                    <ol class="workflow-list">
-                        <li><strong>Update docs if needed:</strong> If scope or features changed, update <code>PROJECT.md</code>. If tech decisions changed, update <code>ARCHITECTURE.md</code>.</li>
-                        <li><strong>Update log:</strong> Tell Claude "Update SESSION_LOG with what we did"</li>
-                        <li><strong>Push to GitHub:</strong> Tell Claude "Push these updates to GitHub"</li>
-                        <li><strong>Exit Claude:</strong> <code>/exit</code></li>
-                    </ol>
-                    <div class="callout callout-tip" style="margin-top: 12px;">
-                        <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
-                        <div class="callout-content">
-                            <strong>Quick wrap-up prompt:</strong><br>
-                            "Okay, done. We are good. Push these updates to the GitHub repo and add an entry to SESSION_LOG.md."
-                        </div>
-                    </div>
-                    <div class="code-block">
+                    <p>Ask Claude to save and back up the work, then type <code>/exit</code>:</p>
+                    <div class="code-block example-prompt-block">
                         <div class="code-header">
-                            <span class="code-label">Terminal (outside Claude)</span>
-                            <button class="copy-btn" data-copy-mac='git add . && git commit -m "Description of changes" && git push' data-copy-windows='git add . ; git commit -m "Description of changes" ; git push'>
+                            <span class="code-label">Inside Claude</span>
+                            <button class="copy-btn" data-copy="Commit this work with an entry in SESSION_LOG.md, and push it to GitHub.">
                                 <span class="copy-text">Copy</span>
                                 <span class="copied-text">Copied!</span>
                             </button>
                         </div>
-                        <pre><code class="os-text" data-mac='git add . && git commit -m "Description of changes" && git push' data-windows='git add . ; git commit -m "Description of changes" ; git push'>git add . && git commit -m "Description of changes" && git push</code></pre>
+                        <pre><code>Commit this work with an entry in SESSION_LOG.md, and push it to GitHub.</code></pre>
                     </div>
-                    <p class="code-note"><code>git push</code> = upload your commits to GitHub (your backup)</p>
-                </div>
-
-                <div class="content-block">
-                    <h3>Switching Projects</h3>
-                    <p>Opening a new folder in VS Code doesn't automatically reset your terminal. Before working on a different project:</p>
-                    <ol class="workflow-list">
-                        <li><strong>Exit Claude if running:</strong> <code>/exit</code></li>
-                        <li><strong>Check your location:</strong> <code>pwd</code></li>
-                        <li><strong>Navigate to new project:</strong> <code class="os-text" data-mac="cd ~/projects/other-project" data-windows="cd $env:USERPROFILE\projects\other-project">cd ~/projects/other-project</code></li>
-                        <li><strong>Deactivate old venv:</strong> <code>deactivate</code></li>
-                        <li><strong>Activate new venv:</strong> <code class="os-text" data-mac="source venv/bin/activate" data-windows="venv\Scripts\activate">source venv/bin/activate</code></li>
-                        <li><strong>Start Claude:</strong> <code>claude</code></li>
-                    </ol>
+                    <p class="code-note"><code>git push</code> uploads your commits to GitHub, your backup. Your personal instructions have Claude ask before any push; this prompt is your yes.</p>
                 </div>
 
                 <!-- From Theory to Reality - THE magic sauce section -->
@@ -1569,54 +1524,62 @@
                         <span>The Single Most Important Section in This Guide</span>
                     </div>
                     <h3>From Theory to Reality: What Actually Works</h3>
-                    <p>Anyone can get Claude to produce <em>something</em>. The difference between "okay" results and genuinely useful output comes down to how you set up and guide the work. Here's what separates success from frustration:</p>
+                    <p data-tip="theory-intro">Anyone can get Claude to produce <em>something</em>. Useful results come from how you set up the work and how you check it.</p>
 
-                    <div class="key-principle">
+                    <div class="key-principle" data-tip="theory-check">
+                        <div class="principle-header">
+                            <span class="principle-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></span>
+                            <h4>Give Claude a Check, Then Ask for Proof</h4>
+                        </div>
+                        <p>Before Claude starts, tell it how you will both know it worked: "the total must match the March P&amp;L", "run it on last month's file and show me rows in and rows out", or "open the page and send me a screenshot". When it says done, ask for the proof: the command it ran and what came back. "Looks good" is not proof.</p>
+                        <p>For anything that matters, get a second opinion from a reviewer that didn't watch the work. Type <code>/code-review</code>, or say:</p>
+                        <div class="example-prompt-inline">"Have a separate reviewer check this against the brief and report only what is wrong or missing, with an example for each."</div>
+                        <p>Tell the reviewer which hat to wear: CFO for financial analysis, auditor for a reconciliation, first-time user for a screen.</p>
+                    </div>
+
+                    <div class="key-principle" data-tip="theory-start">
                         <div class="principle-header">
                             <span class="principle-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/><circle cx="12" cy="12" r="5"/></svg></span>
                             <h4>Start Strong: Spell Out Everything Up Front</h4>
                         </div>
                         <p>Before Claude writes a single line, clearly describe:</p>
                         <ul>
-                            <li><strong>The need</strong> — What problem are you solving? Why does this matter?</li>
-                            <li><strong>The functionality</strong> — What should it do, step by step?</li>
-                            <li><strong>The end result</strong> — What does "done" look like? What output do you expect?</li>
-                            <li><strong>The usage</strong> — Who will use this? How? How often?</li>
+                            <li><strong>The need:</strong> what problem are you solving, and why does it matter?</li>
+                            <li><strong>The functionality:</strong> what should it do, step by step?</li>
+                            <li><strong>The end result:</strong> what does "done" look like, and what output do you expect?</li>
+                            <li><strong>The usage:</strong> who will use this, how, and how often?</li>
                         </ul>
-                        <p>This upfront investment pays off massively. Claude makes better decisions when it understands the full picture.</p>
-                        <p>For larger projects, consider writing a <strong>PRD (Product Requirements Document)</strong> — a structured brief that captures all requirements in one place. Claude can help you write one. <a href="#tab-prd" class="inline-link" onclick="document.querySelector('[data-tab=prd]').click(); return false;">See PRD template →</a></p>
+                        <p>For bigger work, have Claude interview you and save the brief as SPEC.md, then build from it in a fresh conversation. <a href="#tab-prd" class="inline-link" onclick="document.querySelector('[data-tab=prd]').click(); return false;">See the Spec Template</a>.</p>
                     </div>
 
-                    <div class="key-principle">
+                    <div class="key-principle" data-tip="theory-decides">
                         <div class="principle-header">
                             <span class="principle-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>
-                            <h4>Review Like a Manager</h4>
+                            <h4>Who Decides What</h4>
                         </div>
-                        <p>After Claude completes work, don't just accept it. Ask Claude to review its own work <em>as if it were a manager</em>:</p>
-                        <div class="example-prompt-inline">"Now review this as if you were a senior app development manager. Evaluate the design, the code quality, and the results. What would you improve?"</div>
-                        <p>You can tailor the reviewer role: CFO for financial analysis, data architect for database design, UX expert for user-facing tools. This catches issues Claude missed the first time.</p>
+                        <p>You own the product; Claude is the engineer. Technical choices are Claude's: it decides, builds, and tells you each choice in one line with the reason. It asks you first before it deletes data or files it didn't create; pushes, deploys or publishes; sends anything to a person or another system; spends money; or changes a business rule or how a number is defined. Your personal instructions file (<a href="#step-2-4" class="inline-link">Step 2.4</a>) already says this.</p>
                     </div>
 
-                    <div class="key-principle">
+                    <div class="key-principle" data-tip="theory-partner">
                         <div class="principle-header">
                             <span class="principle-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span>
                             <h4>Partner, Not Yes-Man</h4>
                         </div>
-                        <p>Tell Claude explicitly: <strong>"Be my partner, not a yes-man."</strong> You want Claude to push back when something doesn't make sense, suggest better approaches, and challenge assumptions. A good partner tells you when you're heading in the wrong direction—before you've wasted hours.</p>
+                        <p>Tell Claude explicitly: <strong>"Be my partner, not a yes-man."</strong> You want Claude to push back when something doesn't make sense, suggest better approaches, and challenge assumptions. A good partner tells you when you're heading the wrong way, before you've wasted hours.</p>
                     </div>
 
-                    <div class="principles-grid">
+                    <div class="principles-grid" data-tip="theory-grid">
                         <div class="principle-card">
-                            <h4>Never Assume</h4>
-                            <p>Tell Claude: "If you're unsure about anything, ask me rather than guessing." Assumptions lead to rework. Questions lead to clarity.</p>
+                            <h4>Look It Up First</h4>
+                            <p>Claude should read the file, the data or the error before it guesses or asks you. Its questions should be ones only you can answer.</p>
                         </div>
                         <div class="principle-card">
-                            <h4>DRY — Don't Repeat Yourself</h4>
-                            <p>If Claude is duplicating logic or creating similar code in multiple places, call it out. One piece of code, one source of truth.</p>
+                            <h4>Build It Once</h4>
+                            <p>If Claude copies the same logic into several places, call it out. One piece of logic, used everywhere, means a fix lands everywhere at once.</p>
                         </div>
                         <div class="principle-card">
-                            <h4>SSOT — Single Source of Truth</h4>
-                            <p>Data should live in one place. If Claude creates multiple copies of information, it will eventually get out of sync. Insist on one authoritative source.</p>
+                            <h4>SSOT: Single Source of Truth</h4>
+                            <p>Data should live in one place. If Claude makes copies of information, they will drift apart. Insist on one official source.</p>
                         </div>
                         <div class="principle-card">
                             <h4>Iterate and Refine</h4>
@@ -1629,8 +1592,7 @@
                 <div class="content-block" id="level1-next">
                     <div class="graduation-block">
                         <h3>What's Next?</h3>
-                        <p>You've got the fundamentals — Claude is installed, you know how to work with it, your project is set up, and you're connected to GitHub. That's the foundation for everything else.</p>
-                        <p>When you're ready to sharpen your skills — better prompts, project memory, plan mode and helper agents, connecting Claude to Drive and Slack, and real debugging — Level 2 shows you how to get more out of every session.</p>
+                        <p>Claude is installed, your project is set up, and it's backed up on GitHub. Level 2 covers better prompts, where Claude remembers things, plan mode and helper agents, connecting Claude to Drive and Slack, and debugging.</p>
                         <p style="margin-top: 12px;"><a href="#advanced" class="btn-primary" style="text-decoration: none;">Go to Level 2: Leveling Up →</a></p>
                     </div>
                 </div>
@@ -2918,65 +2880,87 @@ base.html with:
 
                     <div class="tab-content active" id="tab-tips">
 
-                        <!-- From Theory to Reality — duplicated here for discoverability -->
-                        <h4 style="color: var(--brand-orange); margin-bottom: var(--space-sm);">From Theory to Reality: What Actually Works</h4>
-                        <p style="margin-bottom: var(--space-md);">The difference between "okay" results and genuinely useful output comes down to how you set up and guide the work.</p>
+                        <nav class="tips-index" aria-label="Tips on this tab">
+                            <strong>On this tab:</strong>
+                            <a href="#tips-theory" class="inline-link">What actually works</a> &middot;
+                            <a href="#tips-working" class="inline-link">Working with Claude</a> &middot;
+                            <a href="#tips-tuning" class="inline-link">Model, effort and permissions</a> &middot;
+                            <a href="#tips-guardrails" class="inline-link">Guardrails</a> &middot;
+                            <a href="#tips-apis" class="inline-link">APIs and keys</a> &middot;
+                            <a href="#tips-refactoring" class="inline-link">Refactoring</a> &middot;
+                            <a href="#tips-reviews" class="inline-link">Code reviews</a> &middot;
+                            <a href="#tips-shortcuts" class="inline-link">Catching shortcuts</a> &middot;
+                            <a href="#tips-safety" class="inline-link">Safety basics</a>
+                        </nav>
 
-                        <div class="key-principle">
+                        <!-- From Theory to Reality: same cards as Phase 5 (tip pair, keep identical) -->
+                        <h4 id="tips-theory" style="color: var(--brand-orange); margin-bottom: var(--space-sm);">From Theory to Reality: What Actually Works</h4>
+                        <p data-tip="theory-intro" style="margin-bottom: var(--space-md);">Anyone can get Claude to produce <em>something</em>. Useful results come from how you set up the work and how you check it.</p>
+
+                        <div class="key-principle" data-tip="theory-check">
+                            <div class="principle-header">
+                                <span class="principle-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></span>
+                                <h4>Give Claude a Check, Then Ask for Proof</h4>
+                            </div>
+                            <p>Before Claude starts, tell it how you will both know it worked: "the total must match the March P&amp;L", "run it on last month's file and show me rows in and rows out", or "open the page and send me a screenshot". When it says done, ask for the proof: the command it ran and what came back. "Looks good" is not proof.</p>
+                            <p>For anything that matters, get a second opinion from a reviewer that didn't watch the work. Type <code>/code-review</code>, or say:</p>
+                            <div class="example-prompt-inline">"Have a separate reviewer check this against the brief and report only what is wrong or missing, with an example for each."</div>
+                            <p>Tell the reviewer which hat to wear: CFO for financial analysis, auditor for a reconciliation, first-time user for a screen.</p>
+                        </div>
+
+                        <div class="key-principle" data-tip="theory-start">
                             <div class="principle-header">
                                 <span class="principle-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/><circle cx="12" cy="12" r="5"/></svg></span>
                                 <h4>Start Strong: Spell Out Everything Up Front</h4>
                             </div>
                             <p>Before Claude writes a single line, clearly describe:</p>
                             <ul>
-                                <li><strong>The need</strong> — What problem are you solving? Why does this matter?</li>
-                                <li><strong>The functionality</strong> — What should it do, step by step?</li>
-                                <li><strong>The end result</strong> — What does "done" look like? What output do you expect?</li>
-                                <li><strong>The usage</strong> — Who will use this? How? How often?</li>
+                                <li><strong>The need:</strong> what problem are you solving, and why does it matter?</li>
+                                <li><strong>The functionality:</strong> what should it do, step by step?</li>
+                                <li><strong>The end result:</strong> what does "done" look like, and what output do you expect?</li>
+                                <li><strong>The usage:</strong> who will use this, how, and how often?</li>
                             </ul>
-                            <p>For larger projects, consider writing a <strong>PRD (Product Requirements Document)</strong>. <a href="#tab-prd" class="inline-link" onclick="document.querySelector('[data-tab=prd]').click(); return false;">See PRD template →</a></p>
+                            <p>For bigger work, have Claude interview you and save the brief as SPEC.md, then build from it in a fresh conversation. <a href="#tab-prd" class="inline-link" onclick="document.querySelector('[data-tab=prd]').click(); return false;">See the Spec Template</a>.</p>
                         </div>
 
-                        <div class="key-principle">
+                        <div class="key-principle" data-tip="theory-decides">
                             <div class="principle-header">
                                 <span class="principle-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>
-                                <h4>Review Like a Manager</h4>
+                                <h4>Who Decides What</h4>
                             </div>
-                            <p>After Claude completes work, don't just accept it. Ask Claude to review its own work <em>as if it were a manager</em>:</p>
-                            <div class="example-prompt-inline">"Now review this as if you were a senior app development manager. Evaluate the design, the code quality, and the results. What would you improve?"</div>
-                            <p>Tailor the reviewer role: CFO for financial analysis, data architect for database design, UX expert for user-facing tools.</p>
+                            <p>You own the product; Claude is the engineer. Technical choices are Claude's: it decides, builds, and tells you each choice in one line with the reason. It asks you first before it deletes data or files it didn't create; pushes, deploys or publishes; sends anything to a person or another system; spends money; or changes a business rule or how a number is defined. Your personal instructions file (<a href="#step-2-4" class="inline-link">Step 2.4</a>) already says this.</p>
                         </div>
 
-                        <div class="key-principle">
+                        <div class="key-principle" data-tip="theory-partner">
                             <div class="principle-header">
                                 <span class="principle-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span>
                                 <h4>Partner, Not Yes-Man</h4>
                             </div>
-                            <p>Tell Claude explicitly: <strong>"Be my partner, not a yes-man."</strong> You want Claude to push back when something doesn't make sense, suggest better approaches, and challenge assumptions.</p>
+                            <p>Tell Claude explicitly: <strong>"Be my partner, not a yes-man."</strong> You want Claude to push back when something doesn't make sense, suggest better approaches, and challenge assumptions. A good partner tells you when you're heading the wrong way, before you've wasted hours.</p>
                         </div>
 
-                        <div class="principles-grid" style="margin-bottom: var(--space-lg);">
+                        <div class="principles-grid" data-tip="theory-grid">
                             <div class="principle-card">
-                                <h4>Never Assume</h4>
-                                <p>Tell Claude: "If you're unsure about anything, ask me rather than guessing."</p>
+                                <h4>Look It Up First</h4>
+                                <p>Claude should read the file, the data or the error before it guesses or asks you. Its questions should be ones only you can answer.</p>
                             </div>
                             <div class="principle-card">
-                                <h4>DRY — Don't Repeat Yourself</h4>
-                                <p>If Claude is duplicating logic, call it out. One piece of code, one source of truth.</p>
+                                <h4>Build It Once</h4>
+                                <p>If Claude copies the same logic into several places, call it out. One piece of logic, used everywhere, means a fix lands everywhere at once.</p>
                             </div>
                             <div class="principle-card">
-                                <h4>SSOT — Single Source of Truth</h4>
-                                <p>Data should live in one place. Insist on one authoritative source.</p>
+                                <h4>SSOT: Single Source of Truth</h4>
+                                <p>Data should live in one place. If Claude makes copies of information, they will drift apart. Insist on one official source.</p>
                             </div>
                             <div class="principle-card">
                                 <h4>Iterate and Refine</h4>
-                                <p>Say "that's close, but can you also..." to guide Claude toward exactly what you need.</p>
+                                <p>First results are rarely perfect. Say "that's close, but can you also..." to guide Claude toward exactly what you need.</p>
                             </div>
                         </div>
 
                         <hr style="border: none; border-top: 1px solid var(--border-color); margin: var(--space-lg) 0;">
 
-                        <h4>Working with Claude</h4>
+                        <h4 id="tips-working">Working with Claude</h4>
                         <div class="tip-cards">
                             <div class="tip-card">
                                 <h4>Be Specific About Quality</h4>
@@ -2997,33 +2981,35 @@ base.html with:
                                 <p class="os-specific windows" style="margin-top: 8px; font-size: 0.85em; color: var(--text-muted);"><strong>Windows tip:</strong> Use <kbd>Alt</kbd>+<kbd>V</kbd> to paste an image into Claude (plain <kbd>Ctrl</kbd>+<kbd>V</kbd> only pastes text).</p>
                             </div>
                             <div class="tip-card">
-                                <h4>Enable Audio Notifications</h4>
-                                <p>Claude stops when it has a question for you — often in Manual or Plan mode, occasionally in Auto. If you're multitasking or step away, you'll miss it and Claude sits idle. Add a notification sound in <code>~/.claude/settings.json</code> so you never miss a prompt. <a href="#step-2-4" class="inline-link">See setup instructions →</a></p>
+                                <h4>A Sound When Claude Needs You</h4>
+                                <p data-tip="sound">Claude stops when it has a question or the safety check won't approve something. In VS Code you get no alert, so a waiting Claude is easy to miss. Ask Claude to add a sound:</p>
+                                <div class="example-prompt-inline" data-tip="sound-prompt">Add a Notification hook to my user settings (~/.claude/settings.json) that plays a sound whenever you need my attention. Keep everything already in that file.</div>
                             </div>
                         </div>
 
-                        <h4 style="margin-top: 24px;">Tuning Claude's Quality</h4>
-                        <p>Beyond prompt wording, these settings directly control how hard Claude works and how much it does before checking with you. Model and effort are set with <code>/model</code> and <code>/effort</code> inside a session; the rest live in <code>~/.claude/settings.json</code>. <a href="#step-2-4" class="inline-link">See setup instructions →</a></p>
+                        <h4 id="tips-tuning" style="margin-top: 24px;">Tuning Claude's Quality</h4>
+                        <p>These control how hard Claude thinks and how much it does before checking with you. Model and effort change inside a session (<code>/model</code>, <code>/effort</code>); guardrails live in <code>~/.claude/settings.json</code>.</p>
 
                         <div class="tip-cards">
                             <div class="tip-card">
-                                <h4>Effort Level</h4>
-                                <p>Controls reasoning depth. Default to <code>high</code> for a good quality/speed balance. For complex debugging, refactoring, or architecture — type <code>/effort xhigh</code> mid-session (<code>max</code> for the rare one-off that really matters), then <code>/effort high</code> to come back.</p>
+                                <h4>Model and Effort</h4>
+                                <p data-tip="model-effort">Every paid plan starts on <strong>Opus</strong> at <strong>medium</strong> effort (how hard Claude thinks before it answers), which is right for most work. For one hard question, put the word <code>ultrathink</code> in your message: that turn thinks deeper and your setting doesn't change. For a long hard stretch, type <code>/effort xhigh</code>, then <code>/effort auto</code> to go back to the default. <strong>Fable</strong> is the most capable model: type <code>/model</code>, highlight Fable and press <kbd>s</kbd> to use it for this session only. On Max and Ultra it's included (up to half your weekly limit); on Pro every Fable message is billed as extra usage credits.</p>
                             </div>
                             <div class="tip-card">
                                 <h4>Permission Mode</h4>
-                                <p>Auto (the default on Pro/Max) keeps Claude moving; Plan makes it propose before it touches anything. <kbd>Shift</kbd>+<kbd>Tab</kbd> switches. Drop to Plan for anything risky or ambiguous. <a href="#step-2-4" class="inline-link">The four modes →</a></p>
+                                <p data-tip="permission-mode">A <strong>permission mode</strong> decides what Claude may do without asking you. New sessions start in <strong>Auto</strong>: Claude keeps working while a separate safety check reviews each action. <strong>Plan</strong> makes it propose before it changes anything. <kbd>Shift</kbd>+<kbd>Tab</kbd> switches modes; drop to Plan for anything big, unclear or risky.</p>
+                                <p><a href="#step-2-4" class="inline-link">The four modes →</a></p>
                             </div>
-                            <div class="tip-card">
+                            <div class="tip-card" id="tips-guardrails">
                                 <h4>Guardrails That Always Apply</h4>
-                                <p>A <code>deny</code> list in settings.json applies in every mode — including Auto. Deny the commands you never want run (force-pushes, recursive deletes, <code>sudo</code>) and Claude can't run them even when it isn't asking you. (<code>allow</code> rules matter in Manual and Accept Edits; in Auto mode, broad ones like <code>Bash(python:*)</code> are set aside and the safety checks decide instead.)</p>
+                                <p>A <code>deny</code> list in <code>~/.claude/settings.json</code> holds in every mode, including Auto: Claude can't do what it lists even when it isn't asking you. The example below blocks reading <code>.env</code> files (where your API keys live), recursive deletes, <code>sudo</code>, force-pushes and hard resets. Your own scripts can still read <code>.env</code>; only Claude is kept out.</p>
                             </div>
                         </div>
 
                         <div class="callout callout-info">
                             <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-info"/></svg>
                             <div class="callout-content">
-                                <strong>Recommended starting point:</strong> After setting your model and effort level with the <a href="#step-2-4" class="inline-link">Phase 2 commands</a>, add a <code>permissions</code> block as a standing guardrail. Copy the example below — it's a complete file you can paste as-is, or merge the <code>permissions</code> block into your existing settings.json alongside any hooks you've already set up. It deliberately does <em>not</em> set a <code>defaultMode</code>: a mode set here overrides Auto mode for every session, and you want <kbd>Shift</kbd>+<kbd>Tab</kbd> to stay in charge.
+                                <strong>Recommended starting point.</strong> Ask Claude to add this <code>permissions</code> block to <code>~/.claude/settings.json</code>, keeping what's already there (your sound hook lives there too). It sets no <code>defaultMode</code> on purpose: a mode set there overrides Auto for every session. On Windows, Claude can run commands in Bash or PowerShell, so keep both the <code>Bash(...)</code> and <code>PowerShell(...)</code> lines. Working in Manual mode and tired of prompts? <code>/fewer-permission-prompts</code> builds an allow list from your own history.
                             </div>
                         </div>
 
@@ -3032,21 +3018,16 @@ base.html with:
                                 <span class="code-label">~/.claude/settings.json</span>
                                 <button class="copy-btn" data-copy='{
   "permissions": {
-    "allow": [
-      "Read", "Edit", "Write", "Glob", "Grep",
-      "Bash(python:*)", "Bash(python3:*)",
-      "Bash(pip install:*)", "Bash(pip list:*)",
-      "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)",
-      "Bash(git add:*)", "Bash(git commit:*)", "Bash(git push:*)",
-      "Bash(source:*)", "Bash(ls:*)", "Bash(mkdir:*)",
-      "WebSearch"
-    ],
     "deny": [
-      "Bash(rm -rf:*)", "Bash(rm -r:*)",
-      "Bash(sudo:*)",
-      "Bash(git push --force)", "Bash(git push --force:*)",
-      "Bash(git push -f)", "Bash(git push -f:*)",
-      "Bash(git reset --hard)", "Bash(git reset --hard:*)"
+      "Read(.env)", "Read(.env.*)",
+      "Bash(rm -rf *)", "Bash(rm -r *)", "Bash(sudo *)",
+      "Bash(git push --force *)", "Bash(git push * --force*)",
+      "Bash(git push -f *)", "Bash(git push * -f*)",
+      "Bash(git reset --hard *)",
+      "PowerShell(Remove-Item -Recurse*)", "PowerShell(Remove-Item * -Recurse*)",
+      "PowerShell(git push --force*)", "PowerShell(git push * --force*)",
+      "PowerShell(git push -f*)", "PowerShell(git push * -f*)",
+      "PowerShell(git reset --hard*)"
     ]
   }
 }'>
@@ -3056,27 +3037,22 @@ base.html with:
                             </div>
                             <pre><code>{
   "permissions": {
-    "allow": [
-      "Read", "Edit", "Write", "Glob", "Grep",
-      "Bash(python:*)", "Bash(python3:*)",
-      "Bash(pip install:*)", "Bash(pip list:*)",
-      "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)",
-      "Bash(git add:*)", "Bash(git commit:*)", "Bash(git push:*)",
-      "Bash(source:*)", "Bash(ls:*)", "Bash(mkdir:*)",
-      "WebSearch"
-    ],
     "deny": [
-      "Bash(rm -rf:*)", "Bash(rm -r:*)",
-      "Bash(sudo:*)",
-      "Bash(git push --force)", "Bash(git push --force:*)",
-      "Bash(git push -f)", "Bash(git push -f:*)",
-      "Bash(git reset --hard)", "Bash(git reset --hard:*)"
+      "Read(.env)", "Read(.env.*)",
+      "Bash(rm -rf *)", "Bash(rm -r *)", "Bash(sudo *)",
+      "Bash(git push --force *)", "Bash(git push * --force*)",
+      "Bash(git push -f *)", "Bash(git push * -f*)",
+      "Bash(git reset --hard *)",
+      "PowerShell(Remove-Item -Recurse*)", "PowerShell(Remove-Item * -Recurse*)",
+      "PowerShell(git push --force*)", "PowerShell(git push * --force*)",
+      "PowerShell(git push -f*)", "PowerShell(git push * -f*)",
+      "PowerShell(git reset --hard*)"
     ]
   }
 }</code></pre>
                         </div>
 
-                        <h4 style="margin-top: 24px;">APIs and Environment Variables</h4>
+                        <h4 id="tips-apis" style="margin-top: 24px;">APIs and Environment Variables</h4>
                         <p>As you build more powerful tools, you may want to connect to external services (Airtable, HubSpot, Google Sheets, etc.). These connections use <strong>API keys</strong>—secret passwords that grant access.</p>
 
                         <div class="callout callout-warning" style="margin: 12px 0;">
@@ -3099,7 +3075,7 @@ HUBSPOT_API_KEY=your_key_here</code></pre>
 
                         <p>Your <code>.gitignore</code> file (from the templates) already includes <code>.env</code>, so it won't be uploaded to GitHub. Ask Claude to help you set up any API connections—it will use the <code>.env</code> pattern automatically.</p>
 
-                        <h4 style="margin-top: 24px;">Refactoring Existing Code</h4>
+                        <h4 id="tips-refactoring" style="margin-top: 24px;">Refactoring Existing Code</h4>
                         <p>When you need to restructure or improve an existing project, Claude can help—but refactoring requires a disciplined approach:</p>
 
                         <div class="principles-grid">
@@ -3121,36 +3097,28 @@ HUBSPOT_API_KEY=your_key_here</code></pre>
                             </div>
                         </div>
 
-                        <h4 style="margin-top: 24px;">Code Reviews & Quality Checks</h4>
-                        <p>Once your project grows beyond a few files, you'll want Claude to <strong>review</strong> its own work — not just write code and move on. The <code>CODE_REVIEW_REQUIREMENTS.md</code> file in your rules folder teaches Claude a disciplined review process:</p>
-
-                        <div class="principles-grid">
-                            <div class="principle-card">
-                                <h4>Read Every File</h4>
-                                <p>Claude must track which files it has actually read (with line counts) before making any claims about code quality.</p>
+                        <h4 id="tips-reviews" style="margin-top: 24px;">Code Reviews &amp; Quality Checks</h4>
+                        <p>For everyday changes, type <code>/code-review</code>: a fresh reviewer that didn't see your conversation checks the changes for bugs. Before you share or deploy an app, add the <strong>app-review</strong> skill, a 40-line checklist Claude loads only when you ask for a review. It traces each form from screen to database and back, checks list, new and edit screens separately, walks each screen as each kind of user, and checks every query against the real table. <a href="templates/skills/app-review/SKILL.md" download class="download-link">Download SKILL.md</a>, then ask Claude:</p>
+                        <div class="code-block example-prompt-block">
+                            <div class="code-header">
+                                <span class="code-label">Inside Claude</span>
+                                <button class="copy-btn" data-copy="Move SKILL.md from my Downloads folder to .claude/skills/app-review/SKILL.md in this project.">
+                                    <span class="copy-text">Copy</span>
+                                    <span class="copied-text">Copied!</span>
+                                </button>
                             </div>
-                            <div class="principle-card">
-                                <h4>Trace Data Flows</h4>
-                                <p>Bugs hide between files. Claude must trace what a form sends → what the backend reads → what hits the database → what comes back.</p>
-                            </div>
-                            <div class="principle-card">
-                                <h4>Review as Each User Role</h4>
-                                <p>Define your project's user roles. Claude walks through each screen as each role to catch usability gaps and missing features.</p>
-                            </div>
-                            <div class="principle-card">
-                                <h4>Log Bugs First, Fix Second</h4>
-                                <p>Claude reads everything and logs all issues before fixing anything. This prevents the "fix the first bug, stop looking" pattern.</p>
-                            </div>
+                            <pre><code>Move SKILL.md from my Downloads folder to .claude/skills/app-review/SKILL.md in this project.</code></pre>
                         </div>
+                        <p>If Claude asks to edit the project's <code>.claude</code> folder, choose Yes. From then on, say "review this app" when you want it.</p>
 
                         <div class="callout callout-info">
                             <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-info"/></svg>
                             <div class="callout-content">
-                                <strong>When to use it:</strong> Ask Claude to "review this project using the code review requirements" whenever you've built something substantial and want to catch bugs before they bite you. It's especially valuable before sharing your work or deploying. <strong>Before a big deploy,</strong> there's a heavier option: <code>/code-review ultra</code> sends your changes to a team of reviewer agents in Anthropic's cloud that independently reproduce every bug they report (research preview; Pro and Max include a few free runs, then it draws on usage credits — save it for changes that matter).
+                                <strong>Before a big release.</strong> <code>/code-review ultra</code> runs a deeper review with several reviewer agents in Anthropic's cloud. Pro, Max and Ultra include 3 free runs; after that it uses extra usage credits.
                             </div>
                         </div>
 
-                        <h4 style="margin-top: 24px;">Catching Claude's Shortcuts</h4>
+                        <h4 id="tips-shortcuts" style="margin-top: 24px;">Catching Claude's Shortcuts</h4>
                         <p>When Claude is under pressure — long session, ambiguous problem, multiple things to track — it can fall back on shortcuts that sound reasonable but aren't. Recognizing the patterns is the easiest way to stop them.</p>
 
                         <p><strong>Six common shortcut patterns:</strong></p>
@@ -3238,7 +3206,7 @@ If yes to any: stop, fix the underlying issue, then proceed.</code></pre>
                             </div>
                         </div>
 
-                        <h4 style="margin-top: 24px;">Safety Basics</h4>
+                        <h4 id="tips-safety" style="margin-top: 24px;">Safety Basics</h4>
                         <p>Claude is powerful—which means a few simple habits keep your work secure:</p>
 
                         <div class="safety-list">
