@@ -15,6 +15,8 @@
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <symbol id="icon-tip" viewBox="0 0 24 24"><path fill="currentColor" d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></symbol>
         <symbol id="icon-info" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></symbol>
+        <symbol id="icon-doc" viewBox="0 0 24 24"><path fill="currentColor" d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></symbol>
+        <symbol id="icon-build" viewBox="0 0 24 24"><path fill="currentColor" d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></symbol>
         <symbol id="icon-warning" viewBox="0 0 24 24"><path fill="currentColor" d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></symbol>
     </svg>
     <!-- Header -->
@@ -67,25 +69,23 @@
 
             <!-- Entry choice: one option per reader, decided by what they want at the end (rule owned by #two-ways) -->
             <div class="entry-doors">
-                <span class="os-label">What do you want at the end?</span>
+                <p class="entry-question">What do you want at the end?</p>
+                <p class="entry-door-note">Not sure? Start with Finished work. It works on any plan, and your account, connectors and skills carry over when you add Claude Code.</p>
                 <div class="entry-door-row">
                     <a href="#desktop" class="entry-door">
-                        <span class="entry-door-title">Finished work</span>
-                        <span class="entry-door-desc">A document, spreadsheet, deck, analysis or research, including a report you redo every week or month.</span>
-                        <span class="entry-door-sub">Desktop app · any plan · 15 min setup</span>
+                        <span class="entry-door-head"><svg class="entry-door-icon" aria-hidden="true"><use href="#icon-doc"/></svg><span class="entry-door-title">Finished work</span></span>
+                        <span class="entry-door-desc">Claude works on your files and apps: a document, spreadsheet, deck, analysis or research, including the report you redo every month.</span>
+                        <span class="entry-door-facts">Desktop app, any plan, 15 min setup</span>
+                        <span class="entry-door-action">Start with the desktop app</span>
                     </a>
                     <a href="#phase1" class="entry-door">
-                        <span class="entry-door-title">A tool</span>
-                        <span class="entry-door-desc">Software you or your team will run: a script, a dashboard, a web app.</span>
-                        <span class="entry-door-sub">Claude Code · paid plan · 90 min setup</span>
+                        <span class="entry-door-head"><svg class="entry-door-icon" aria-hidden="true"><use href="#icon-build"/></svg><span class="entry-door-title">Your own tools</span></span>
+                        <span class="entry-door-desc">Software built around how your team works, with no developer: a script that does in seconds what took hours, a live dashboard, a web app people log into.</span>
+                        <span class="entry-door-facts">Claude Code, paid plan, 90 min setup</span>
+                        <span class="entry-door-action">Set up Claude Code</span>
                     </a>
-                    <div class="entry-door">
-                        <span class="entry-door-title">Already set up?</span>
-                        <span class="entry-door-desc">Look up a topic, a command, or how to pick up where you left off.</span>
-                        <span class="entry-door-sub"><a href="#advanced">Topics (Level 2)</a> · <a href="#reference">Commands (Reference)</a></span>
-                    </div>
                 </div>
-                <p class="entry-door-note">Not sure? Choose Finished work: the desktop app works on any plan, and your account, connectors and skills carry over when you add Claude Code.</p>
+                <p class="entry-door-note">Already set up? Go to <a href="#advanced">Topics</a> or <a href="#reference">Commands</a>.</p>
             </div>
         </div>
     </section>

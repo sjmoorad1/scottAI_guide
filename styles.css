@@ -319,7 +319,7 @@ a:hover {
    ========================================================================== */
 
 .hero {
-    padding: calc(80px + var(--space-3xl)) 0 var(--space-2xl);
+    padding: calc(80px + var(--space-xl)) 0 var(--space-2xl);
     background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-blue-dark) 100%);
     color: white;
     text-align: center;
@@ -348,7 +348,7 @@ a:hover {
     flex-direction: column;
     align-items: center;
     gap: var(--space-md);
-    margin-bottom: var(--space-xl);
+    margin-bottom: var(--space-lg);
 }
 
 .os-label {
@@ -2759,69 +2759,111 @@ body[data-os="windows"] tr.os-specific.windows {
     margin-bottom: var(--space-xl);
 }
 
+.entry-question {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
 .entry-door-row {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: stretch;
-    gap: var(--space-sm);
+    gap: var(--space-lg);
     width: 100%;
-    max-width: 1060px;
 }
 
+/* A choice card: the capability card's anatomy (icon, title, text) on the hero; orange marks the action, as in the header's help button */
 .entry-door {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 4px;
-    flex: 1 1 260px;
-    max-width: 340px;
+    gap: var(--space-sm);
+    flex: 1 1 320px;
+    max-width: 440px;
     text-align: left;
-    padding: var(--space-sm) var(--space-lg);
-    border: 2px solid rgba(255, 255, 255, 0.3);
+    padding: var(--space-lg);
+    background: var(--bg-primary);
+    border: 2px solid transparent;
     border-radius: var(--radius-lg);
-    color: white;
-    transition: all var(--transition-fast);
+    box-shadow: var(--shadow-lg);
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-a.entry-door:hover {
-    color: white;
+.entry-door:hover {
     border-color: var(--brand-orange);
-    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+.entry-door:focus-visible {
+    outline: 3px solid var(--brand-orange-light);
+    outline-offset: 3px;
+}
+
+.entry-door-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.entry-door-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    color: var(--brand-orange);
 }
 
 .entry-door-title {
-    font-size: 1.0625rem;
-    font-weight: 600;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--brand-blue);
 }
 
 .entry-door-desc {
-    font-size: 0.875rem;
-    line-height: 1.4;
-    opacity: 0.9;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
 }
 
-.entry-door-sub {
+.entry-door-facts {
+    margin-top: auto;
     font-size: 0.8125rem;
     font-weight: 600;
-    opacity: 0.85;
-    margin-top: auto;
-    padding-top: 4px;
+    color: var(--text-secondary);
+}
+
+.entry-door-action {
+    margin-top: var(--space-xs);
+    padding: 10px 20px;
+    border-radius: var(--radius-md);
+    background: var(--brand-orange);
+    color: var(--brand-blue-dark);
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: background var(--transition-fast);
+}
+
+.entry-door:hover .entry-door-action {
+    background: var(--brand-orange-light);
 }
 
 .entry-door-note {
     margin: 0;
-    font-size: 0.875rem;
-    opacity: 0.85;
+    font-size: 0.9375rem;
+    opacity: 0.9;
 }
 
-.entry-door-sub a {
+.entry-door-note a {
     color: white;
+    font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 2px;
 }
 
-.entry-door-sub a:hover {
+.entry-door-note a:hover {
     color: var(--brand-orange-light);
 }
 
@@ -2894,11 +2936,14 @@ a.entry-door:hover {
     background: var(--brand-orange-light);
     color: var(--bg-primary);
 }
-[data-theme="dark"] a.entry-door,
-[data-theme="dark"] a.entry-door:hover,
-[data-theme="dark"] .entry-door-sub a {
-    color: white;
+[data-theme="dark"] .entry-door {
+    background: var(--bg-secondary);
 }
-[data-theme="dark"] .entry-door-sub a:hover {
-    color: var(--brand-orange-light);
+
+[data-theme="dark"] .entry-door-title {
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .entry-door-note a {
+    color: white;
 }
