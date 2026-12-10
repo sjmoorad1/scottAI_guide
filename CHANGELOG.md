@@ -5,6 +5,8 @@ User-facing changes to the Agentic AI Setup Guide. Internal fixes (typos, CSS tw
 ## 2026-12-09
 
 ### Added
+- [Overview] !"The first screen now asks what you want at the end: finished work (the desktop app) or a tool (Claude Code). Not sure? Start with the app" Hero entry options carry a who-line each and a not-sure default; progress bar moved to the top of Level 1.
+- [Level 1] !"No terminal? The desktop app's Code tab is Claude Code. Phase 2 shows the few steps that differ; power users stay on the terminal" Level 1 intro names both ways; Phase 2 callout for Code tab users; Phases 3 and 4 point to its terminal pane; Channels marked terminal only.
 - [Desktop App] !"New section: the Claude desktop app, for documents, spreadsheets, decks, research and repeating reports with no terminal. Install, day-one settings, connecting your apps, eight things to try, and staying safe" New top-level section between Overview and Phase 1 with Mac and Windows install blocks, settings table, connector approvals and hidden-instruction warning, uses table, hand-off and safety checkpoint.
 - [Overview] !"Which way to use Claude: a one-line rule (desktop app for documents and answers, Claude Code for software) and a Before You Start box with plans, admin rights and the privacy setting" Replaces the tools table and its callout; three entry buttons under the Mac/Windows picker; showcase and example cards tagged where they work in the desktop app.
 - [Phase 5] !"New: give Claude a check, then ask for proof. Plus who decides what, and one rule for when to continue or start fresh" First What Actually Works card; Review Like a Manager folded in; both tip copies.

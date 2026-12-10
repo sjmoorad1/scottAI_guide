@@ -420,6 +420,19 @@ a:hover {
     opacity: 0.8;
 }
 
+.progress-container.in-section {
+    max-width: none;
+    margin: 0 0 var(--space-lg) 0;
+}
+
+.progress-container.in-section .progress-bar {
+    background: var(--bg-tertiary);
+}
+
+.progress-container.in-section .progress-text {
+    color: var(--text-secondary);
+}
+
 /* ==========================================================================
    Sticky Navigation
    ========================================================================== */
@@ -2750,15 +2763,20 @@ body[data-os="windows"] tr.os-specific.windows {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: stretch;
     gap: var(--space-sm);
+    width: 100%;
+    max-width: 1060px;
 }
 
 .entry-door {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    min-width: 220px;
+    align-items: flex-start;
+    gap: 4px;
+    flex: 1 1 260px;
+    max-width: 340px;
+    text-align: left;
     padding: var(--space-sm) var(--space-lg);
     border: 2px solid rgba(255, 255, 255, 0.3);
     border-radius: var(--radius-lg);
@@ -2777,8 +2795,23 @@ a.entry-door:hover {
     font-weight: 600;
 }
 
+.entry-door-desc {
+    font-size: 0.875rem;
+    line-height: 1.4;
+    opacity: 0.9;
+}
+
 .entry-door-sub {
     font-size: 0.8125rem;
+    font-weight: 600;
+    opacity: 0.85;
+    margin-top: auto;
+    padding-top: 4px;
+}
+
+.entry-door-note {
+    margin: 0;
+    font-size: 0.875rem;
     opacity: 0.85;
 }
 

@@ -65,34 +65,27 @@
                 </div>
             </div>
 
-            <!-- Entry doors: one per reader -->
+            <!-- Entry choice: one option per reader, decided by what they want at the end (rule owned by #two-ways) -->
             <div class="entry-doors">
-                <span class="os-label">I want to:</span>
+                <span class="os-label">What do you want at the end?</span>
                 <div class="entry-door-row">
                     <a href="#desktop" class="entry-door">
-                        <span class="entry-door-title">Use Claude on my files</span>
-                        <span class="entry-door-sub">Desktop app, no terminal</span>
+                        <span class="entry-door-title">Finished work</span>
+                        <span class="entry-door-desc">A document, spreadsheet, deck, analysis or research, including a report you redo every week or month.</span>
+                        <span class="entry-door-sub">Desktop app · any plan · 15 min setup</span>
                     </a>
                     <a href="#phase1" class="entry-door">
-                        <span class="entry-door-title">Set up Claude Code</span>
-                        <span class="entry-door-sub">Level 1: Phases 1 to 5</span>
+                        <span class="entry-door-title">A tool</span>
+                        <span class="entry-door-desc">Software you or your team will run: a script, a dashboard, a web app.</span>
+                        <span class="entry-door-sub">Claude Code · paid plan · 90 min setup</span>
                     </a>
                     <div class="entry-door">
-                        <span class="entry-door-title">Look something up</span>
-                        <span class="entry-door-sub"><a href="#advanced">Level 2 topics</a> · <a href="#reference">Reference</a></span>
+                        <span class="entry-door-title">Already set up?</span>
+                        <span class="entry-door-desc">Look up a topic, a command, or how to pick up where you left off.</span>
+                        <span class="entry-door-sub"><a href="#advanced">Topics (Level 2)</a> · <a href="#reference">Commands (Reference)</a></span>
                     </div>
                 </div>
-            </div>
-
-            <!-- Progress Bar -->
-            <div class="progress-container">
-                <div class="progress-bar">
-                    <div class="progress-fill" id="progressFill"></div>
-                </div>
-                <div class="progress-text">
-                    <span id="progressPercent">0 steps</span>
-                    <span class="progress-time">Claude Code setup: ~90 min</span>
-                </div>
+                <p class="entry-door-note">Not sure? Choose Finished work: the desktop app works on any plan, and your account, connectors and skills carry over when you add Claude Code.</p>
             </div>
         </div>
     </section>
@@ -102,7 +95,7 @@
         <div class="container">
             <ul class="nav-list">
                 <li><a href="#overview" class="nav-link active">Overview<span class="nav-subtitle">&nbsp;</span></a></li>
-                <li><a href="#desktop" class="nav-link">Desktop App<span class="nav-subtitle">No terminal</span></a></li>
+                <li><a href="#desktop" class="nav-link">Desktop App<span class="nav-subtitle">Finished work</span></a></li>
                 <li class="nav-group" role="group" aria-label="Level 1: Claude Code setup">
                     <span class="nav-group-label">Level 1</span>
                     <ul class="nav-group-list">
@@ -386,7 +379,7 @@
                     </div>
                 </div>
 
-                <p class="section-intro">For documents, spreadsheets, decks, research and reports that repeat. No terminal, nothing else to install. Building software instead? Go to <a href="#phase1" class="inline-link">Level 1</a>.</p>
+                <p class="section-intro">For documents, spreadsheets, decks, research and reports that repeat. No terminal, nothing else to install. Building a tool? The Code tab in this app is Claude Code: set it up in <a href="#phase1" class="inline-link">Level 1</a>.</p>
 
                 <div class="topic-index">
                     <h4>Set Up</h4>
@@ -646,7 +639,21 @@
                     </div>
                 </div>
 
-                <p class="section-intro">Phases 1 to 5 set up Claude Code for building software. Using only the desktop app? You can stop after the <a href="#desktop" class="inline-link">Claude Desktop App</a> section. Install the basic tools. Each step ends with a version check: if a tool is already installed and its check works, skip that step. You can stop after this phase and come back later.</p>
+                <p class="section-intro">Level 1 sets up Claude Code, the Claude that builds software. It works in two places, with the same skills and settings.</p>
+                <p class="section-intro"><strong>Never used a terminal?</strong> Use the <strong>Code tab</strong> in the desktop app: Claude Code in a window, with a chat box and a preview of what it builds. Phase 2 shows the few steps that differ.</p>
+                <p class="section-intro"><strong>Building often?</strong> Use the <strong>terminal</strong>, where the full power is: sessions that keep running with nobody watching, several at once, even on a computer with no screen. This guide is written for it.</p>
+                <!-- Progress Bar -->
+                <div class="progress-container in-section">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span id="progressPercent">0 steps</span>
+                        <span class="progress-time">Level 1: about 90 minutes</span>
+                    </div>
+                </div>
+
+                <p class="section-intro">Phase 1 is the same either way: install the tools your projects run on, every command ready to copy. Each step ends with a version check: if a tool is already installed and its check works, skip that step. You can stop after this phase and come back later.</p>
 
                 <!-- Step 1.1: VS Code -->
                 <div class="step" id="step-1-1">
@@ -930,6 +937,13 @@
                 </div>
 
                 <p class="section-intro">Install Claude Code (Claude in your terminal), sign in, add your working rules once, and run your first session.</p>
+
+                <div class="callout callout-info">
+                    <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-info"/></svg>
+                    <div class="callout-content">
+                        <strong>Using the Code tab instead of a terminal?</strong> You need the desktop app on Pro or higher. Skip 2.1 and 2.3 (tick them): the app is installed and signed in. In the app, click <em>Code</em> and choose your project folder in the row under the message box. Do 2.2 and 2.4 as written: slash commands go in the message box, and the model and permission mode are in the row under it (Shift+Tab doesn't switch modes in the app). Wherever a step says <em>Terminal (outside Claude)</em>, use the Code tab's terminal pane (<kbd>Ctrl</kbd>+<kbd>`</kbd>) or ask Claude to run the command. The app tells you when a task finishes, so the sound step is optional.
+                    </div>
+                </div>
 
                 <!-- Step 2.1: Install Claude Code -->
                 <div class="step" id="step-2-1">
@@ -1221,6 +1235,13 @@
                     <div class="step-content">
                         <p>Practice working both <em>outside</em> and <em>inside</em> Claude.</p>
 
+                        <div class="callout callout-info">
+                            <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-info"/></svg>
+                            <div class="callout-content">
+                                <strong>Code tab:</strong> skip the <code>/exit</code> and <code>claude</code> lines. Make the <code>my-first-project</code> folder inside <code>projects</code> (in <span class="os-text" data-mac="Finder" data-windows="File Explorer">Finder</span>, or ask Claude), start a new session and choose that folder under the message box, then ask for hello.py. Run it in the terminal pane as Part C shows. Part D is optional.
+                            </div>
+                        </div>
+
                         <h4 style="margin: 20px 0 10px 0; color: var(--text-color);">Part A: In the terminal (outside Claude)</h4>
                         <p>Leave Claude:</p>
                         <div class="code-block">
@@ -1332,7 +1353,7 @@
                     </div>
                 </div>
 
-                <p class="section-intro">Give the project its own Python and the four short files that tell Claude (and you) what it is.</p>
+                <p class="section-intro">Give the project its own Python and the four short files that tell Claude (and you) what it is. Using the Code tab? Run the terminal commands in its terminal pane (<kbd>Ctrl</kbd>+<kbd>`</kbd>), or ask Claude to run them.</p>
 
                 <div class="callout callout-important">
                     <svg class="callout-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
@@ -1519,7 +1540,7 @@
                     </div>
                 </div>
 
-                <p class="section-intro">GitHub keeps an online copy of your project and its full history. <kbd>Esc</kbd> <kbd>Esc</kbd> undoes Claude's recent edits; Git brings back any saved version of your files, including ones a script or a helper agent changed. Don't skip this phase.</p>
+                <p class="section-intro">GitHub keeps an online copy of your project and its full history. <kbd>Esc</kbd> <kbd>Esc</kbd> undoes Claude's recent edits; Git brings back any saved version of your files, including ones a script or a helper agent changed. Don't skip this phase. Using the Code tab? Run the terminal commands in its terminal pane, or ask Claude to run them.</p>
 
                 <div class="callout callout-important">
                     <svg class="callout-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
@@ -2333,7 +2354,7 @@ by product line, with a filter for region.</code></pre>
                                 <td>Handing off a task and walking away</td>
                             </tr>
                             <tr>
-                                <td><strong>Channels</strong></td>
+                                <td><strong>Channels</strong> (terminal only)</td>
                                 <td>Message your running session through <span class="os-text" data-mac="Telegram, Discord or iMessage" data-windows="Telegram or Discord">Telegram, Discord or iMessage</span></td>
                                 <td>Quick check-ins from a chat app</td>
                             </tr>
