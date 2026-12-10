@@ -70,12 +70,12 @@
             <!-- Entry choice: one option per reader, decided by what they want at the end (rule owned by #two-ways) -->
             <div class="entry-doors">
                 <p class="entry-question">What do you want at the end?</p>
-                <p class="entry-door-note">Not sure? Start with Finished work: any plan, and your connectors and skills carry over to Claude Code.</p>
+                <p class="entry-door-note">Not sure? Start with Finished work: it's free to start, and your connectors and skills carry over to Claude Code.</p>
                 <div class="entry-door-row">
                     <a href="#desktop" class="entry-door">
                         <span class="entry-door-head"><svg class="entry-door-icon" aria-hidden="true"><use href="#icon-doc"/></svg><span class="entry-door-title">Finished work</span></span>
                         <span class="entry-door-desc">Claude works on your files and apps and hands you the result: a document, spreadsheet, deck, analysis or research, including the report you redo every month.</span>
-                        <span class="entry-door-facts">Desktop app, any plan, 15 min setup</span>
+                        <span class="entry-door-facts">Desktop app, free to start, 15 min setup</span>
                         <span class="entry-door-action">Start with the desktop app</span>
                     </a>
                     <a href="#phase1" class="entry-door">
@@ -155,7 +155,7 @@
                         <tbody>
                             <tr>
                                 <td>Admin rights</td>
-                                <td>Installing the apps in this guide needs admin rights. On a company laptop with restricted permissions, check with IT first.</td>
+                                <td>On a company laptop, check with IT first. <span class="os-text" data-mac="On a Mac, Homebrew (Step 1.3) needs an administrator account." data-windows="On Windows, Git and the GitHub CLI need admin rights (VS Code, Python and Claude Code don't): ask IT to install Git for Windows and GitHub CLI before you start.">On a Mac, Homebrew (Step 1.3) needs an administrator account.</span></td>
                             </tr>
                             <tr>
                                 <td>Which plan</td>
@@ -411,7 +411,7 @@
                         <tbody>
                             <tr>
                                 <td>Claude</td>
-                                <td>One conversation for quick questions and whole tasks. Describe the outcome and Claude plans the steps, works through them and hands back finished Excel, Word, PowerPoint or PDF files, using the folders and apps you connect. Bigger tasks run on Anthropic's servers, so they keep going when you close your laptop.</td>
+                                <td>One conversation for quick questions and whole tasks. Describe the outcome and Claude plans the steps, works through them and hands back finished Excel, Word, PowerPoint or PDF files, using the folders and apps you connect. Bigger tasks run on Anthropic's servers, so they keep going when you close your laptop, unless they use a folder on your computer.</td>
                             </tr>
                             <tr>
                                 <td>Code tab</td>
@@ -419,13 +419,15 @@
                             </tr>
                         </tbody>
                     </table>
-                    <p>Still see separate <em>Chat</em> and <em>Cowork</em> choices in the message box? Your account hasn't moved to the combined version yet. Pick Cowork for whole tasks; everything below still applies.</p>
+                    <p><strong>Your plan.</strong> Free gives you chat, file creation, connectors and 5 projects. Folders, whole tasks, scheduled tasks, Research, computer use and the Code tab need Pro or above (<a href="#before-you-start" class="inline-link">plans</a>). On Team and Enterprise plans, owners choose which of these you get.</p>
+                    <p>On a paid plan and still see separate <em>Chat</em> and <em>Cowork</em> choices in the message box? Your account hasn't moved to the combined version yet. Pick Cowork for whole tasks; everything below still applies.</p>
                     <p>Connectors, skills and plugins you add in the app also work in Claude Code. Claude Code's own settings and skills, saved on your computer, don't reach the app's conversations.</p>
                 </div>
 
                 <!-- 2. Install and sign in -->
                 <div class="content-block" id="desktop-install">
                     <h3>Install and Sign In</h3>
+                    <p>Company laptop? Check with IT first: installing may need admin rights, and your company may already have a Claude Team or Enterprise plan to sign in with.</p>
                     <ol class="step-list">
                         <li class="os-specific mac">Download Claude for macOS from <a href="https://claude.com/download" target="_blank">claude.com/download</a>. It needs macOS 13 (Ventura) or later.</li>
                         <li class="os-specific mac">Open the download and launch Claude from Applications.</li>
@@ -495,7 +497,7 @@
                     <ul>
                         <li><strong>Microsoft work account:</strong> your IT team (a Microsoft Entra Global Administrator) approves Claude once for the company. Until then, connecting shows an error.</li>
                         <li><strong>Team or Enterprise plan:</strong> an owner turns on each connector first.</li>
-                        <li><strong>Files and apps on your computer:</strong> use a desktop extension instead (Settings → Desktop app → Extensions). Extensions work in the desktop app and Claude Code only.</li>
+                        <li><strong>Files and apps on your computer:</strong> use a desktop extension instead (Settings → Desktop app → Extensions). Extensions work only in the desktop app, including its Code tab.</li>
                     </ul>
                     <div class="callout callout-warning">
                         <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
@@ -512,7 +514,7 @@
                     <p>Make one working folder for Claude and give it access to that, not all of Documents. Keep bank statements, payroll, HR records and passwords out of it, and keep backups of anything important.</p>
                     <ul>
                         <li>Claude can read, create, change and delete files there. It asks before permanently deleting one.</li>
-                        <li>It reaches the folder only while the desktop app is open on that computer.</li>
+                        <li>It reaches the folder only while that computer is awake and the desktop app is open.</li>
                         <li>A task runs on Anthropic's servers and fetches a copy of each file it needs. The Code tab works on the files on your computer. Either way, what Claude reads is sent to Anthropic to process, so the Company data setting in <a href="#before-you-start" class="inline-link">Before You Start</a> applies to both.</li>
                     </ul>
                 </div>
@@ -520,6 +522,7 @@
                 <!-- 6. Eight things to try -->
                 <div class="content-block" id="desktop-try">
                     <h3>Eight Things to Try</h3>
+                    <p>Before you run one, tell Claude how you'll check it ("every variance ties to the trial balance"), and when it says it's done, ask what it checked. More in <a href="#theory-to-reality" class="inline-link">What Actually Works</a>.</p>
                     <table class="info-table">
                         <thead>
                             <tr>
@@ -598,7 +601,6 @@
                         <li><strong>Computer use</strong> lets Claude click and type in apps you approve, one app at a time. It isn't limited to your working folder, the delete safeguard doesn't cover it, and its screenshots are saved with the chat. Block banking and health apps.</li>
                         <li class="os-specific mac">On a Mac, computer use needs macOS 14 or later and runs in the background on macOS 15 or later.</li>
                         <li><strong>Built-in browser.</strong> Claude can browse in a browser inside the app and can import your website sign-ins <span class="os-text" data-mac="from Chrome, Edge, Brave or Firefox" data-windows="from Firefox">from Chrome, Edge, Brave or Firefox</span>. Import only the sites you want Claude to use, and leave banking and medical sites out.</li>
-                        <li><strong>Your plan.</strong> Whole tasks, scheduled tasks, Research, computer use and the Code tab need Pro or above (<a href="#before-you-start" class="inline-link">plans</a>). On Team and Enterprise plans, owners choose which of these you get.</li>
                         <li>You stay responsible for what Claude does on your behalf, scheduled jobs included.</li>
                     </ul>
                     <p>More in the Claude Help Center: <a href="https://support.claude.com/en/articles/13364135-use-claude-cowork-safely" target="_blank">Use Claude Cowork safely</a>.</p>
@@ -616,7 +618,7 @@
                             <label><input type="checkbox" data-checkpoint="d-b"> Your standing instructions are written, and one area of work has its own project</label>
                         </li>
                         <li>
-                            <label><input type="checkbox" data-checkpoint="d-c"> One working folder is connected, with nothing sensitive in it</label>
+                            <label><input type="checkbox" data-checkpoint="d-c"> One working folder is connected (paid plans), with nothing sensitive in it</label>
                         </li>
                         <li>
                             <label><input type="checkbox" data-checkpoint="d-d"> Tools that send or delete are set to Always ask</label>
@@ -641,7 +643,7 @@
 
                 <p class="section-intro">Level 1 sets up Claude Code, the Claude that builds software. It works in two places, with the same skills and settings.</p>
                 <p class="section-intro"><strong>Never used a terminal?</strong> Use the <strong>Code tab</strong> in the desktop app: Claude Code in a window, with a chat box and a preview of what it builds. Phase 2 shows the few steps that differ.</p>
-                <p class="section-intro"><strong>Building often?</strong> Use the <strong>terminal</strong>, where the full power is: sessions that keep running with nobody watching, several at once, even on a computer with no screen. This guide is written for it.</p>
+                <p class="section-intro"><strong>Building often?</strong> Use the <strong>terminal</strong>, where the full power is: sessions that keep running with nobody watching, <a href="#advanced-parallel" class="inline-link">several at once</a>. This guide is written for it.</p>
                 <!-- Progress Bar -->
                 <div class="progress-container in-section">
                     <div class="progress-bar">
@@ -653,7 +655,7 @@
                     </div>
                 </div>
 
-                <p class="section-intro">Phase 1 is the same either way: install the tools your projects run on, every command ready to copy. Each step ends with a version check: if a tool is already installed and its check works, skip that step. You can stop after this phase and come back later.</p>
+                <p class="section-intro">Phase 1 is the same either way: you paste each install command into VS Code's terminal. After this phase, Claude runs commands for you. Each step ends with a version check: if a tool is already installed and its check works, skip that step. You can stop after this phase and come back later.</p>
 
                 <!-- Step 1.1: VS Code -->
                 <div class="step" id="step-1-1">
@@ -700,7 +702,7 @@
                         <h3>Step 1.3: Install Homebrew</h3>
                     </div>
                     <div class="step-content">
-                        <p><strong>Homebrew</strong> installs developer tools on a Mac with one command each. Paste this into the terminal and press Enter:</p>
+                        <p><strong>Homebrew</strong> installs developer tools on a Mac with one command each. It fully supports Apple silicon Macs on macOS 15 (Sequoia) or later; on an Intel Mac or macOS 13 or 14 it warns that it's unsupported, and installs can be slow or fail, so update macOS first if you can. Paste this into the terminal and press Enter:</p>
 
                         <div class="code-block">
                             <div class="code-header">
@@ -941,7 +943,7 @@
                 <div class="callout callout-info">
                     <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-info"/></svg>
                     <div class="callout-content">
-                        <strong>Using the Code tab instead of a terminal?</strong> You need the desktop app on Pro or higher. Skip 2.1 and 2.3 (tick them): the app is installed and signed in. In the app, click <em>Code</em> and choose your project folder in the row under the message box. Do 2.2 and 2.4 as written: slash commands go in the message box, and the model and permission mode are in the row under it (Shift+Tab doesn't switch modes in the app). Wherever a step says <em>Terminal (outside Claude)</em>, use the Code tab's terminal pane (<kbd>Ctrl</kbd>+<kbd>`</kbd>) or ask Claude to run the command. The app tells you when a task finishes, so the sound step is optional.
+                        <strong>Using the Code tab instead of a terminal?</strong> Install the desktop app now (<a href="#desktop-install" class="inline-link">Install and Sign In</a>, three steps) and sign in with a Pro or higher account, then tick 2.1 and 2.3. In the app, click <em>Code</em> and choose your project folder in the row under the message box. Do 2.2 and 2.4 as written: slash commands go in the message box, and the model and permission mode are in the row under it (Shift+Tab doesn't switch modes in the app). Wherever a step says <em>Terminal (outside Claude)</em>, use the Code tab's terminal pane (<kbd>Ctrl</kbd>+<kbd>`</kbd>) or ask Claude to run the command. The app tells you when a task finishes, so the sound step is optional. In the checkpoint, the items about <code>claude</code>, <code>/exit</code> and Shift+Tab are for the terminal.
                     </div>
                 </div>
 
@@ -1000,7 +1002,7 @@
                                 <pre><code>irm https://claude.ai/install.ps1 | iex</code></pre>
                             </div>
 
-                            <p style="margin-top: 16px;">Close and reopen VS Code, then run the check below. If it says <code>claude</code> is not recognized, add Claude's folder to your PATH (the list of folders Windows searches for commands). Run these two lines once, then reopen VS Code and check again:</p>
+                            <p style="margin-top: 16px;">The installer doesn't add Claude's folder to your PATH (the list of folders Windows searches for commands), so run these two lines once, then close and reopen VS Code and run the check below:</p>
                             <div class="code-block">
                                 <div class="code-header">
                                     <span class="code-label">PowerShell</span>
@@ -1034,7 +1036,7 @@
                                 <strong>Success:</strong> You see a version number like "2.x.x"
                             </div>
                         </div>
-                        <p class="code-note"><span class="os-text" data-mac="Still not found, installed earlier with Homebrew, or the installer is blocked?" data-windows="Still not found, or the installer is blocked?">Still not found, installed earlier with Homebrew, or the installer is blocked?</span> See <a href="#tab-troubleshoot" class="inline-link" onclick="document.querySelector('[data-tab=troubleshoot]').click(); return false;">Troubleshooting</a>, or run <code>claude doctor</code>.</p>
+                        <p class="code-note"><span class="os-text" data-mac="Still not found, installed earlier with Homebrew, or the installer is blocked?" data-windows="Still not found, or the installer is blocked?">Still not found, installed earlier with Homebrew, or the installer is blocked?</span> See <a href="#tab-troubleshoot" class="inline-link" onclick="document.querySelector('[data-tab=troubleshoot]').click(); return false;">Troubleshooting</a>.</p>
                     </div>
                 </div>
 
@@ -1056,7 +1058,7 @@
                                 <h4>Pro ($20/month)</h4>
                                 <ul>
                                     <li>Plenty for learning and lighter use</li>
-                                    <li>Fable, the top model, is billed as extra usage credits</li>
+                                    <li>Fable, the top model, is paid with usage credits</li>
                                 </ul>
                             </div>
                             <div class="plan-card">
@@ -1157,7 +1159,7 @@
                         <p class="code-note">If Claude asks to edit its <code>~/.claude</code> folder, choose Yes.<span class="os-specific mac"> If your Mac asks whether VS Code may use your Downloads folder, allow it.</span> Then type <code>/memory</code> to open the file and change any line that isn't you.</p>
 
                         <h4 style="margin: 24px 0 12px 0;">Model and effort: leave the defaults</h4>
-                        <p data-tip="model-effort">Every paid plan starts on <strong>Opus</strong> at <strong>medium</strong> effort (how hard Claude thinks before it answers), which is right for most work. For one hard question, put the word <code>ultrathink</code> in your message: that turn thinks deeper and your setting doesn't change. For a long hard stretch, type <code>/effort xhigh</code>, then <code>/effort auto</code> to go back to the default. <strong>Fable</strong> is the most capable model: type <code>/model</code>, highlight Fable and press <kbd>s</kbd> to use it for this session only. On Max and Ultra it's included (up to half your weekly limit); on Pro every Fable message is billed as extra usage credits.</p>
+                        <p data-tip="model-effort">Every paid plan starts on <strong>Opus</strong> at <strong>medium</strong> effort (how hard Claude thinks before it answers), which is right for most work. For one hard question, put the word <code>ultrathink</code> in your message: that turn thinks deeper and your setting doesn't change. For a long hard stretch, type <code>/effort xhigh</code>, then <code>/effort auto</code> to go back to the default. <strong>Fable</strong> is the most capable model: type <code>/model</code>, highlight Fable and press <kbd>s</kbd> to use it for this session only. On Max and Ultra it's included (up to half your weekly limit); on Pro every Fable message is paid with usage credits.</p>
 
                         <h4 style="margin: 24px 0 12px 0;">How Claude asks permission</h4>
                         <p data-tip="permission-mode">A <strong>permission mode</strong> decides what Claude may do without asking you. New sessions start in <strong>Auto</strong>: Claude keeps working while a separate safety check reviews each action. <strong>Plan</strong> makes it propose before it changes anything. <kbd>Shift</kbd>+<kbd>Tab</kbd> switches modes; drop to Plan for anything big, unclear or risky.</p>
@@ -1320,7 +1322,7 @@
                 <div class="callout callout-info">
                     <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-info"/></svg>
                     <div class="callout-content">
-                        <strong>Optional: the Claude Code panel in VS Code.</strong> Prefer a chat panel to the terminal? Press <kbd class="os-text" data-mac="Cmd+Shift+X" data-windows="Ctrl+Shift+X">Cmd+Shift+X</kbd>, search for <strong>Claude Code</strong>, click <strong>Install</strong>, then open a file and click the Spark icon at its top right. It uses the same settings and project rules; this guide uses the terminal throughout.
+                        <strong>Optional: the Claude Code panel in VS Code.</strong> Prefer a chat panel to the terminal? Press <kbd class="os-text" data-mac="Cmd+Shift+X" data-windows="Ctrl+Shift+X">Cmd+Shift+X</kbd>, search for <strong>Claude Code</strong>, click <strong>Install</strong>, then open a file and click the Claude icon (an orange starburst) at its top right. It uses the same settings and project rules; this guide uses the terminal throughout.
                     </div>
                 </div>
 
@@ -1540,7 +1542,7 @@
                     </div>
                 </div>
 
-                <p class="section-intro">GitHub keeps an online copy of your project and its full history. <kbd>Esc</kbd> <kbd>Esc</kbd> undoes Claude's recent edits; Git brings back any saved version of your files, including ones a script or a helper agent changed. Don't skip this phase. Using the Code tab? Run the terminal commands in its terminal pane, or ask Claude to run them.</p>
+                <p class="section-intro">GitHub keeps an online copy of your project and its full history. <kbd>Esc</kbd> <kbd>Esc</kbd> undoes Claude's recent edits; Git brings back any saved version of your files, including ones a script or a helper agent changed. Don't skip this phase. Using the Code tab? Run the terminal commands in its terminal pane, or ask Claude to run them, except <code>gh auth login</code>, which asks you questions: type that one yourself.<span class="os-text" data-mac="" data-windows=" After installing the GitHub CLI, quit and reopen the Claude app."></span></p>
 
                 <div class="callout callout-important">
                     <svg class="callout-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
@@ -1602,6 +1604,17 @@
                             </div>
                             <pre><code>git config --global user.email "your.email@example.com"</code></pre>
                         </div>
+                        <p>Then name the main branch of new projects <code>main</code>, as GitHub and Level 3 expect:</p>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-label">Terminal (outside Claude)</span>
+                                <button class="copy-btn" data-copy="git config --global init.defaultBranch main">
+                                    <span class="copy-text">Copy</span>
+                                    <span class="copied-text">Copied!</span>
+                                </button>
+                            </div>
+                            <pre><code>git config --global init.defaultBranch main</code></pre>
+                        </div>
                     </div>
                 </div>
 
@@ -1655,7 +1668,7 @@
                             <pre><code>gh auth login</code></pre>
                         </div>
 
-                        <p>Choose GitHub.com, then HTTPS, then Login with a web browser; copy the code it shows and click Authorize in the browser.</p>
+                        <p>Choose GitHub.com, then HTTPS, then Yes (sign Git in too), then Login with a web browser. Copy the code it shows, press Enter, paste the code in the browser and click Authorize.</p>
 
                         <div class="success-box">
                             <span class="success-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></span>
@@ -1688,6 +1701,7 @@
                             <pre><code class="os-text" data-mac='git init && git add . && git commit -m "Initial project setup"' data-windows='git init ; git add . ; git commit -m "Initial project setup"'>git init && git add . && git commit -m "Initial project setup"</code></pre>
                         </div>
                         <p class="code-note"><code>git init</code> starts tracking this folder, <code>git add .</code> picks up every file (except what .gitignore lists), <code>git commit</code> saves the snapshot with a message.</p>
+                        <p class="code-note os-specific windows">Warnings that LF will be replaced by CRLF are normal on Windows.</p>
 
                         <p>Create the repository on GitHub and upload it:</p>
                         <div class="code-block">
@@ -1739,6 +1753,7 @@
                         <li><strong>Describe the task:</strong> what you need, what "done" looks like, and how you'll both check it (see below).</li>
                         <li><strong>Pick a mode:</strong> <kbd>Shift</kbd>+<kbd>Tab</kbd> to Plan for anything big or unfamiliar; stay in Auto for routine work.</li>
                     </ol>
+                    <p><strong>Code tab:</strong> open the app, click <em>Code</em>, and pick the project's last session in the sidebar or start a new one on its folder; set the mode in the row under the message box.</p>
                     <p><strong>Switching projects:</strong> type <code>/exit</code>, then start again at step 1. <strong>New project:</strong> make a folder under projects and repeat Phase 3 there; a quick one-off analysis can live in an existing project that already has the data.</p>
                 </div>
 
@@ -1894,6 +1909,8 @@
                     <h4>Working While You're Away</h4>
                     <div class="topic-links">
                         <a href="#advanced-schedule">Jobs on a Schedule</a>
+                        <span class="topic-sep">·</span>
+                        <a href="#advanced-parallel">Several Sessions at Once</a>
                         <span class="topic-sep">·</span>
                         <a href="#advanced-remote">Accessing Claude from Anywhere</a>
                     </div>
@@ -2321,6 +2338,8 @@ by product line, with a filter for region.</code></pre>
                         </tbody>
                     </table>
 
+                    <p><strong>Overnight:</strong> a local task skips its run while your computer sleeps, then runs once to catch up when it wakes. Turn on <strong>Keep computer awake</strong> (Settings, Desktop app) and keep the computer plugged in with the lid open.</p>
+
                     <div class="callout callout-warning">
                         <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
                         <div class="callout-content">
@@ -2330,6 +2349,41 @@ by product line, with a filter for region.</code></pre>
                 </div>
 
                 <!-- Accessing Claude from Anywhere -->
+                <!-- Several Sessions at Once -->
+                <div class="content-block" id="advanced-parallel">
+                    <h3>Several Sessions at Once</h3>
+                    <p><strong>What it is:</strong> two Claudes in one project folder edit the same files and can undo each other's work. Give each session its own copy of the project (a worktree, on its own branch). Claude makes the copy for you.</p>
+
+                    <table class="info-table">
+                        <thead>
+                            <tr>
+                                <th style="text-align: left;">To</th>
+                                <th style="text-align: left;">In a new terminal, type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Work in a second session beside your first</td>
+                                <td><code>claude -w q4-forecast</code></td>
+                            </tr>
+                            <tr>
+                                <td>Hand off a job and close the terminal</td>
+                                <td><code>claude --bg "build the variance report from SPEC.md"</code></td>
+                            </tr>
+                            <tr>
+                                <td>See every session and which ones need you</td>
+                                <td><code>claude agents</code></td>
+                            </tr>
+                            <tr>
+                                <td>Keep a long job going until a check passes</td>
+                                <td><code>/goal the variance file ties to the trial balance</code> (inside Claude)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p>Ask Claude once per project: "Add .claude/worktrees/ to .gitignore and .env to .worktreeinclude, and tell CLAUDE.md to create the venv in a new copy first." When a session finishes, tell your main one: "Merge that session's branch into main, run the checks and show me the result." Background sessions stop when the computer shuts down or restarts, and every session draws on your plan's usage.</p>
+                </div>
+
                 <div class="content-block" id="advanced-remote">
                     <h3>Accessing Claude from Anywhere</h3>
                     <p><strong>What it is:</strong> three ways to start, check or steer Claude Code work when you're away from your desk.</p>
@@ -2361,7 +2415,7 @@ by product line, with a filter for region.</code></pre>
                         </tbody>
                     </table>
 
-                    <p><strong>Start with Remote Control:</strong> it needs no extra installs. Start Claude with <code>claude --remote-control</code> (or type <code>/remote-control</code> in a session), then scan the QR code with your phone or open the link in any browser. On Team and Enterprise plans an owner has to switch it on first.</p>
+                    <p><strong>Start with Remote Control:</strong> it needs no extra installs. Start Claude with <code>claude --remote-control</code> (or type <code>/remote-control</code> in a session), then type <code>/remote-control</code> again to show the link and QR code. Scan it with your phone or open the link in any browser. On Team and Enterprise plans an owner has to switch it on first.</p>
 
                     <p><strong>Channels</strong> are a research preview and take more setup: they need <a href="https://bun.sh" target="_blank">Bun</a> (a small program the channel plugins run on; check with <code>bun --version</code>, or ask Claude to install it), a plugin, and for Telegram or Discord a bot of your own. Follow the <a href="https://code.claude.com/docs/en/channels" target="_blank">Channels guide</a>.</p>
                     <p class="os-specific mac">iMessage needs no bot. On first use, macOS asks to give the app running Claude (VS Code or Terminal) Full Disk Access so the plugin can read your Messages: click Allow.</p>
@@ -2476,9 +2530,11 @@ by product line, with a filter for region.</code></pre>
 have a dashboard page showing key metrics, a form to add new
 records, and a table listing all records with search and filter.
 Use HTMX for interactivity and Tailwind CSS for styling. Store
-data in SQLite. Set up the standard project structure with
+data in SQLite while it runs on my computer. Set up the standard project structure with
 routes, services, and templates folders.</code></pre>
                     </div>
+
+                    <p><strong>See it running:</strong> ask Claude "Start the app and show it to me." The Code tab opens it in its browser pane; in a terminal, open the address Claude gives you (such as http://localhost:5000).</p>
 
                     <div class="callout callout-tip">
                         <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-tip"/></svg>
@@ -2559,7 +2615,7 @@ the live site and show me that it loads.</code></pre>
                     <div class="callout callout-warning">
                         <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-warning"/></svg>
                         <div class="callout-content">
-                            <strong>From here on, a push is a release.</strong> In Auto mode Claude pushes to your own repository without asking, and now each push updates the live app. Ask Claude to add a settings rule so it asks you before any <code>git push</code>. Before you say go: is anyone using the app right now, did the checks pass, and can you undo it?
+                            <strong>From here on, a push is a release.</strong> In Auto mode Claude pushes to your own repository without asking, and now each push updates the live app. Ask Claude: "Add ask rules for git push, Bash and PowerShell, to this project's .claude/settings.json." Claude then asks you before every push, even in Auto mode. Before you say go: is anyone using the app right now, did the checks pass, and can you undo it?
                         </div>
                     </div>
                 </div>
@@ -2567,7 +2623,7 @@ the live site and show me that it loads.</code></pre>
                 <!-- Authentication & Security -->
                 <div class="content-block" id="level3-auth">
                     <h3>Authentication & Security</h3>
-                    <p><strong>What it is:</strong> Once your app is on the internet, you need to control who can access it. Azure AD (now called Entra ID) lets you restrict access to people in your organization: they sign in with their company Microsoft account.</p>
+                    <p><strong>What it is:</strong> Once your app is on the internet, you need to control who can access it. Azure AD (now called Entra ID) lets you restrict access to people in your organization: they sign in with their company Microsoft account. Users without one, such as a shared tablet on the floor? Say so in SPEC.md and ask Claude for a sign-in that fits.</p>
 
                     <p><strong>Why it matters:</strong> Without authentication, anyone who finds your URL can access your app, your data, and your dashboards. Authentication isn't optional for production apps.</p>
 
@@ -2591,7 +2647,7 @@ the live site and show me that it loads.</code></pre>
                         <li><strong>Authentication</strong>: Entra ID or equivalent (never leave apps open)</li>
                         <li><strong>Secrets in App Settings</strong>: not in code, not in .env on the server</li>
                         <li><strong>Database credentials</strong>: use read-only accounts where possible, parameterized queries always</li>
-                        <li><strong>HTTPS only</strong>: Azure enforces this by default, but verify it's not disabled</li>
+                        <li><strong>HTTPS only</strong>: an app created with the Azure command-line tool starts with it off. Have Claude turn it on and check it in the portal</li>
                         <li><strong>CSRF protection</strong>: add Flask-WTF before exposing forms to real users</li>
                     </ul>
 
@@ -2846,7 +2902,7 @@ base.html with:
                         <div class="tip-cards">
                             <div class="tip-card">
                                 <h4>Model and Effort</h4>
-                                <p data-tip="model-effort">Every paid plan starts on <strong>Opus</strong> at <strong>medium</strong> effort (how hard Claude thinks before it answers), which is right for most work. For one hard question, put the word <code>ultrathink</code> in your message: that turn thinks deeper and your setting doesn't change. For a long hard stretch, type <code>/effort xhigh</code>, then <code>/effort auto</code> to go back to the default. <strong>Fable</strong> is the most capable model: type <code>/model</code>, highlight Fable and press <kbd>s</kbd> to use it for this session only. On Max and Ultra it's included (up to half your weekly limit); on Pro every Fable message is billed as extra usage credits.</p>
+                                <p data-tip="model-effort">Every paid plan starts on <strong>Opus</strong> at <strong>medium</strong> effort (how hard Claude thinks before it answers), which is right for most work. For one hard question, put the word <code>ultrathink</code> in your message: that turn thinks deeper and your setting doesn't change. For a long hard stretch, type <code>/effort xhigh</code>, then <code>/effort auto</code> to go back to the default. <strong>Fable</strong> is the most capable model: type <code>/model</code>, highlight Fable and press <kbd>s</kbd> to use it for this session only. On Max and Ultra it's included (up to half your weekly limit); on Pro every Fable message is paid with usage credits.</p>
                             </div>
                             <div class="tip-card">
                                 <h4>Permission Mode</h4>
@@ -2954,7 +3010,7 @@ base.html with:
                         <div class="callout callout-info">
                             <svg class="callout-icon" width="20" height="20" aria-hidden="true"><use href="#icon-info"/></svg>
                             <div class="callout-content">
-                                <strong>Before a big release.</strong> <code>/code-review ultra</code> runs a deeper review with several reviewer agents in Anthropic's cloud. Pro, Max and Ultra include 3 free runs; after that it uses extra usage credits.
+                                <strong>Before a big release.</strong> <code>/code-review ultra</code> runs a deeper review with several reviewer agents in Anthropic's cloud. Pro, Max and Ultra include 3 free runs; after that it's paid with usage credits.
                             </div>
                         </div>
 
@@ -3419,7 +3475,7 @@ base.html with:
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>Model (Sonnet / Opus / Fable)</strong></summary>
-                                <p>The AI brain behind a session. Opus is the default on every paid plan and right for most work; Sonnet is faster and lighter on your usage; Fable is the most capable, for the hardest problems (on Pro it's billed as extra usage credits). <code>/model</code> switches.</p>
+                                <p>The AI brain behind a session. Opus is the default on every paid plan and right for most work; Sonnet is faster and lighter on your usage; Fable is the most capable, for the hardest problems (on Pro it's paid with usage credits). <code>/model</code> switches.</p>
                             </details>
                             <details class="glossary-item">
                                 <summary><strong>PATH</strong></summary>
@@ -3497,12 +3553,13 @@ base.html with:
                                     <ul>
                                         <li><span class="os-text" data-mac="Type exit and open a fresh terminal (Ctrl+`): terminals that were already open don't see new PATH entries." data-windows="Close and reopen VS Code completely: terminals that were already open don't see new PATH entries.">Type exit and open a fresh terminal (Ctrl+`): terminals that were already open don't see new PATH entries.</span></li>
                                         <li>Still not found? Run the PATH fix in <a href="#step-2-1" class="inline-link">Step 2.1</a>, then try again.</li>
-                                        <li>Still stuck? <code>claude doctor</code> checks the installation and says what's wrong.</li>
+                                        <li class="os-specific mac">Still stuck? Run <code>~/.local/bin/claude doctor</code>: it checks the installation and says what's wrong.</li>
+                                        <li class="os-specific windows">Still stuck? Run <code>&amp; "$env:USERPROFILE\.local\bin\claude.exe" doctor</code>: it checks the installation and says what's wrong.</li>
                                     </ul>
                                 </div>
                             </details>
                             <details class="troubleshoot-item">
-                                <summary><strong>Other tools: "command not found"</strong></summary>
+                                <summary><strong class="os-text" data-mac="Other tools: &quot;command not found&quot;" data-windows="Other tools: &quot;is not recognized&quot;">Other tools: "command not found"</strong></summary>
                                 <div class="troubleshoot-content">
                                     <p>The tool isn't installed or isn't on your PATH.</p>
                                     <ul>
@@ -3532,7 +3589,7 @@ base.html with:
                             <details class="troubleshoot-item">
                                 <summary><strong>The installer is blocked on your computer</strong></summary>
                                 <div class="troubleshoot-content">
-                                    <p>Install with npm instead. It needs Node.js 22 or later: <span class="os-text" data-mac="run brew install node first." data-windows="download the LTS installer from nodejs.org, accept the defaults, then close and reopen VS Code.">run brew install node first.</span> Then:</p>
+                                    <p>Install with npm instead. It needs Node.js 22 or later: <span class="os-text" data-mac="run brew install node first." data-windows="ask IT to install the LTS version from nodejs.org (it needs admin rights), close and reopen VS Code, and run the script permission line from Step 3.1 (PowerShell blocks npm without it).">run brew install node first.</span> Then:</p>
                                     <div class="code-block">
                                         <div class="code-header">
                                             <span class="code-label">Terminal</span>
@@ -3589,7 +3646,7 @@ base.html with:
                             <details class="troubleshoot-item os-specific windows">
                                 <summary><strong>Installer fails with a certificate, SSL or proxy error</strong></summary>
                                 <div class="troubleshoot-content">
-                                    <p>Company networks often inspect web traffic, which breaks the <code>irm</code>, <code>pip</code> and <code>npm</code> downloads these tools rely on. Don't turn security off to get around it. Try again off the company network (home Wi-Fi or a phone hotspot); if it works there, ask IT to allow <code>claude.ai</code>, <code>github.com</code>, <code>pypi.org</code> and <code>python.org</code> through the proxy.</p>
+                                    <p>Company networks often inspect web traffic, which breaks the <code>irm</code>, <code>pip</code> and <code>npm</code> downloads these tools rely on. Don't turn security off to get around it. Try again off the company network (home Wi-Fi or a phone hotspot); if it works there, ask IT to allow <code>claude.ai</code>, <code>claude.com</code>, <code>downloads.claude.ai</code>, <code>api.anthropic.com</code>, <code>platform.claude.com</code>, <code>github.com</code>, <code>api.github.com</code>, <code>pypi.org</code> and <code>python.org</code> through the proxy (full list: <a href="https://code.claude.com/docs/en/network-config" target="_blank">network configuration</a>).</p>
                                 </div>
                             </details>
                             <details class="troubleshoot-item os-specific windows">
@@ -3633,10 +3690,10 @@ base.html with:
                                 <span class="resource-name">GitHub</span>
                                 <span class="resource-url">github.com</span>
                             </a>
-                            <a href="https://anthropic.skilljar.com/claude-code-in-action" target="_blank" class="resource-card">
+                            <a href="https://academy.claude.com" target="_blank" class="resource-card">
                                 <span class="resource-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg></span>
-                                <span class="resource-name">Claude Code Course</span>
-                                <span class="resource-url">anthropic.skilljar.com</span>
+                                <span class="resource-name">Claude Academy (free courses)</span>
+                                <span class="resource-url">academy.claude.com</span>
                             </a>
                             <a href="https://claude.com/download" target="_blank" class="resource-card">
                                 <span class="resource-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></span>

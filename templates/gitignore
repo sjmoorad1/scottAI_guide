@@ -36,3 +36,6 @@ Thumbs.db
 # Temporary files
 tmp/
 temp/
+
+# Claude Code session copies (worktrees)
+.claude/worktrees/

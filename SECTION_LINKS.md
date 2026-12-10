@@ -200,6 +200,9 @@ https://sjmoorad1.github.io/scottAI_guide/#advanced-artifacts
 **Jobs on a Schedule**
 https://sjmoorad1.github.io/scottAI_guide/#advanced-schedule
 
+**Several Sessions at Once**
+https://sjmoorad1.github.io/scottAI_guide/#advanced-parallel
+
 **Accessing Claude from Anywhere**
 https://sjmoorad1.github.io/scottAI_guide/#advanced-remote
 
