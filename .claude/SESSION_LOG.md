@@ -1,5 +1,11 @@
 # Agentic AI Setup Guide - Session Log
 
+## 2026-12-09: December update, first-screen chooser, second review
+- **Done:** December refresh (c6d947d); first screen asks what the reader wants at the end (desktop app or Claude Code) and Level 1 has a Code tab path; second review by four reader walk-throughs (business, Code tab, power user, Windows) plus a docs fact check, every finding verified before fixing; new Level 2 topic Several Sessions at Once.
+- **Decided:** orange on the hero marks only actions; terminal stays the guide's main path; nothing goes on the page that Anthropic's docs don't state (folder click path and Code tab slash command limits left out).
+- **Watch out:** the What's New popup shows every `!` line of the newest date (18 now); review notes live in GUIDE_AUDIT_*.md and docs/briefs/, both gitignored.
+- **Next:** none open.
+
 ## 2026-09-11: Pre-send audit + fixes for two new Windows users
 - **What was done:** Full audit (`GUIDE_AUDIT_2026-09-11.md`, supersedes GUIDE_REVIEW.md) then applied it: Phase 2 restructured (account/auth before config, Node dropped, new "How Claude Asks Permission" — auto mode is now the default), projects folder moved to ~/projects, stale versions/links/tools fixed, two new Level 2 topics (plan mode/subagents/skills; connectors/MCP), Reference tabs extended, Windows troubleshooting expanded, templates + SECTION_LINKS fixed. Verified in headless Chromium for both OS views; tag balance + anchors + external links checked.
 - **Key decisions:** New users on personal Pro (no Team plan). Native installer only (no Homebrew for Claude). Settings.json example must not set defaultMode. Callouts: only the first <strong> per callout (CSS makes later ones block-level) — use <em> for inline emphasis.
