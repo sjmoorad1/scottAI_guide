@@ -381,8 +381,9 @@ a:hover {
 }
 
 .os-btn.active {
-    border-color: var(--brand-orange);
-    background: var(--brand-orange);
+    border-color: white;
+    background: white;
+    color: var(--brand-blue-dark);
 }
 
 .os-icon {
@@ -2756,7 +2757,8 @@ body[data-os="windows"] tr.os-specific.windows {
     flex-direction: column;
     align-items: center;
     gap: var(--space-md);
-    margin-bottom: var(--space-xl);
+    max-width: 904px;
+    margin: 0 auto var(--space-xl);
 }
 
 .entry-question {
@@ -2774,7 +2776,7 @@ body[data-os="windows"] tr.os-specific.windows {
     width: 100%;
 }
 
-/* A choice card: the capability card's anatomy (icon, title, text) on the hero; orange marks the action, as in the header's help button */
+/* A choice card: the capability card's anatomy (icon, title, text) on the hero; on this screen orange marks only actions */
 .entry-door {
     display: flex;
     flex-direction: column;
@@ -2813,7 +2815,7 @@ body[data-os="windows"] tr.os-specific.windows {
     width: 24px;
     height: 24px;
     flex-shrink: 0;
-    color: var(--brand-orange);
+    color: var(--brand-blue);
 }
 
 .entry-door-title {
@@ -2940,6 +2942,7 @@ body[data-os="windows"] tr.os-specific.windows {
     background: var(--bg-secondary);
 }
 
+[data-theme="dark"] .entry-door-icon,
 [data-theme="dark"] .entry-door-title {
     color: var(--text-primary);
 }
